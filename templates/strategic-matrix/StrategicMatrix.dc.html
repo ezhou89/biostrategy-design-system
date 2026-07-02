@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Strategic 2×2 Matrix" description="Attractiveness × right-to-win bubble matrix sized by value, with an evidence rail that decomposes each position into driver sub-scores." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-screen-label="Strategic Matrix" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <div style="position:absolute; left:64px; right:64px; top:60px; bottom:60px; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);"><span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}</div>
+        <h1 style="font-family:var(--font-display); font-weight:400; font-size:29px; line-height:1.16; letter-spacing:-0.01em; margin:12px 0 0; max-width:56ch; color:var(--text-primary);">{{ title }}</h1>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex:none; padding-top:2px;">
+        <span style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">{{ classification }}</span>
+        <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:0.08em; color:var(--accent-text); padding:3px 9px; border:1px solid var(--accent); border-radius:999px;">{{ exhibitNo }}</span>
+      </div>
+    </div>
+    <p style="font-size:15px; line-height:1.45; color:var(--text-secondary); margin:8px 0 0; max-width:96ch;">{{ support }}</p>
+
+    <div style="margin-top:14px; flex:1; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; min-height:0;">
+      <div style="min-width:0;">{{ plot }}</div>
+      <div style="min-width:0;">{{ rail }}</div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:14px; margin-top:14px; background:var(--accent-soft); border-radius:8px; padding:12px 18px;">
+      <span style="font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none;">Takeaway</span>
+      <span style="font-size:15px; line-height:1.4; color:var(--text-primary); font-weight:500;">{{ takeaway }}</span>
+    </div>
+  </div>
+  <div style="position:absolute; left:64px; right:64px; bottom:24px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--border-subtle); padding-top:10px;">
+    <div style="font-family:var(--font-mono); font-size:10.5px; line-height:1.4; color:var(--text-muted);">{{ footnote }}</div>
+    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); flex:none;">{{ pageNo }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Prioritization · Indication Portfolio&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Only plaque psoriasis sits in the invest quadrant — attractive and winnable today&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;support&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Each indication scored on market attractiveness and right to win.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;takeaway&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Concentrate investment behind the lead now; hold the adjacency as a data-gated fast-follow and the rest as watch items.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;items&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ label: string; abbr: string; x: number; y: number; size: number; verdict: \&quot;go\&quot;|\&quot;caution\&quot;|\&quot;stop\&quot;; verdictLabel?: string; rev: string; att: number; rtw: number; attWhy: string; rtwWhy: string; color?: string }[] — x/y 0–1 (0.5 = quadrant line); attWhy/rtwWhy are the justification copy shown in the rail&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;yAxis&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Market attractiveness&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;xAxis&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Right to win&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;attLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Attractiveness&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;rtwLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Right to win&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;quadTL&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Selective&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;quadTR&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Invest — lead&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;quadBL&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Avoid&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;quadBR&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Build capability&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;classification&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Confidential&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;exhibitNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Exhibit 8&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;footnote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Source: Eugene Zhou scoring model · Axes: weighted 1–5 composites · Bubble: risk-adjusted peak revenue&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;pageNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;21&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  buildPlot(p, items, opts) {
+    const H = 288;                                  // plot height
+    const PAD = 0.10, SCALE = 0.84;                 // edge inset (center-preserving) + bubble scale
+    const mapC = (c) => (PAD + (c ?? 0.5) * (1 - 2 * PAD)) * 100;
+    const grid = "linear-gradient(var(--border-subtle) 1px, transparent 1px) 0 0 / 100% 25%, linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px) 0 0 / 25% 100%";
+    const shade = `<div style="position:absolute; left:50%; top:0; right:0; height:50%; background:var(--accent-soft);"></div>`
+      + `<div style="position:absolute; left:50%; top:0; right:0; height:50%; border-left:1.5px dashed var(--accent); border-bottom:1.5px dashed var(--accent);"></div>`;
+    const quad = (txt, css, col) => `<span style="position:absolute; ${css} font-size:11px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; white-space:nowrap; color:${col};">${txt}</span>`;
+    const quads =
+      quad(opts.quadTL, "top:10px; left:12px;", "var(--text-muted)") +
+      quad(opts.quadTR, "top:10px; right:12px;", "var(--accent-text)") +
+      quad(opts.quadBL, "bottom:10px; left:12px;", "var(--text-muted)") +
+      quad(opts.quadBR, "bottom:10px; right:12px;", "var(--text-muted)");
+    const bubbles = items.map((it) => {
+      const sz = Math.round((it.size || 80) * SCALE);
+      const bub = `<div style="position:absolute; left:${mapC(it.x)}%; bottom:${mapC(it.y)}%; width:${sz}px; height:${sz}px; transform:translate(-50%,50%); border-radius:999px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:13px; background:${it.color}; box-shadow:var(--shadow-md);">${it.abbr}</div>`;
+      const lab = `<div style="position:absolute; left:${mapC(it.x)}%; bottom:calc(${mapC(it.y)}% - ${sz / 2}px - 4px); transform:translate(-50%,100%); font-size:10px; font-weight:600; color:var(--text-secondary); white-space:nowrap; text-align:center;">${it.label}</div>`;
+      return bub + lab;
+    }).join("");
+    const html = `
+      <div style="position:relative; padding-left:36px;">
+        <div style="position:absolute; left:-4px; top:calc(50% - 26px); transform:rotate(-90deg) translateX(50%); transform-origin:left center; font-size:12.5px; font-weight:600; color:var(--text-secondary); white-space:nowrap;">${opts.yAxis} →</div>
+        <div style="position:relative; height:${H}px; background:${grid}; border-left:2px solid var(--border-strong); border-bottom:2px solid var(--border-strong);">
+          ${shade}${quads}${bubbles}
+        </div>
+        <div style="position:relative; margin-top:9px; margin-left:0; text-align:center; font-size:12.5px; font-weight:600; color:var(--text-secondary);">${opts.xAxis} →
+          <span style="position:absolute; left:0; font-family:var(--font-mono); font-size:10px; font-weight:400; color:var(--text-muted); text-transform:uppercase;">low</span>
+          <span style="position:absolute; right:0; font-family:var(--font-mono); font-size:10px; font-weight:400; color:var(--text-muted); text-transform:uppercase;">high</span>
+        </div>
+      </div>`;
+    return React.createElement("div", { dangerouslySetInnerHTML: { __html: html } });
+  }
+
+  buildRail(items) {
+    const axisRow = (name, val, dot, why) => `
+      <div style="display:grid; grid-template-columns:128px 1fr; align-items:baseline; gap:6px 12px; margin-top:7px;">
+        <span style="font-size:11px; color:var(--text-secondary); white-space:nowrap;"><span style="display:inline-block; width:7px; height:7px; border-radius:999px; background:${dot}; margin-right:6px;"></span>${name} <b style="font-family:var(--font-mono); color:var(--text-primary); font-size:12px;">${val}</b></span>
+        <span style="font-size:11.5px; line-height:1.4; color:var(--text-secondary);">${why}</span>
+      </div>`;
+    const cards = items.map((it) => {
+      const [vbg, vfg] = it.tone;
+      return `
+      <div style="padding:11px 15px; border-radius:9px; border:1px solid ${it.lead ? "var(--accent)" : "var(--border-subtle)"}; background:${it.lead ? "var(--accent-soft)" : "var(--bg-raised)"};">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="width:13px; height:13px; border-radius:999px; background:${it.color}; flex:none;"></span>
+          <span style="font-size:14.5px; font-weight:600; white-space:nowrap; color:${it.lead ? "var(--accent-text)" : "var(--text-primary)"};">${it.label}</span>
+          <span style="font-family:var(--font-mono); font-size:10px; color:var(--text-muted);">${it.rev}</span>
+          <span style="margin-left:auto; font-size:9.5px; font-weight:700; letter-spacing:0.04em; padding:3px 9px; border-radius:999px; background:${vbg}; color:${vfg}; flex:none;">${it.verdict}</span>
+        </div>
+        ${axisRow(it.attLabel, it.att, "var(--accent-2)", it.attWhy)}
+        ${axisRow(it.rtwLabel, it.rtw, "var(--accent)", it.rtwWhy)}
+      </div>`;
+    }).join("");
+    const html = `<div style="display:flex; flex-direction:column; gap:9px;">${cards}</div>`;
+    return React.createElement("div", { dangerouslySetInnerHTML: { __html: html } });
+  }
+
+  renderVals() {
+    const p = this.props || {};
+    const tone = {
+      go: ["var(--c-go-100)", "var(--c-go-600)"],
+      caution: ["var(--c-caution-100)", "var(--c-caution-600)"],
+      stop: ["var(--c-stop-100)", "var(--c-stop-600)"],
+    };
+    const cat = ["var(--cat-1)", "var(--cat-2)", "var(--cat-7)", "var(--cat-3)", "var(--cat-4)"];
+    const yAxis = p.yAxis ?? "Market attractiveness";
+    const xAxis = p.xAxis ?? "Right to win";
+    const items = (Array.isArray(p.items) && p.items.length) ? p.items : [
+      { label: "Plaque psoriasis", abbr: "PsO", x: 0.80, y: 0.78, size: 108, verdict: "go", verdictLabel: "GO", rev: "~$0.9B", att: 4.6, rtw: 4.4,
+        attWhy: "Large moderate-to-severe population, mid-single-digit growth, and high residual unmet need despite crowded biologics.",
+        rtwWhy: "Q12W dosing bests the Q8W standard on a clean safety label; the one soft spot is formulary access at parity, not preferred." },
+      { label: "Psoriatic arthritis", abbr: "PsA", x: 0.56, y: 0.56, size: 78, verdict: "caution", verdictLabel: "COND.", rev: "~$0.5B", att: 3.4, rtw: 3.2,
+        attWhy: "Sizable adjacent market with steady growth, but unmet need is moderate against several entrenched options.",
+        rtwWhy: "Shared mechanism supports a label-extension path; right to win hinges on the still-unproven joint-domain readout." },
+      { label: "IBD", abbr: "IBD", x: 0.30, y: 0.64, size: 90, verdict: "stop", verdictLabel: "NO-GO", rev: "~$0.7B", att: 3.8, rtw: 1.9,
+        attWhy: "Large and growing market — attractive on size alone — but unmet need is diluted by established biologics.",
+        rtwWhy: "No mechanistic edge today; both trial feasibility and access position are weak until a biomarker-defined strategy exists." },
+    ];
+    const enriched = items.map((it, i) => ({
+      ...it,
+      color: it.color || cat[i] || "var(--cat-7)",
+      lead: it.verdict === "go",
+      tone: tone[it.verdict] || tone.go,
+      verdict: it.verdictLabel || (it.verdict || "go").toUpperCase(),
+      attLabel: p.attLabel ?? "Attractiveness",
+      rtwLabel: p.rtwLabel ?? "Right to win",
+    }));
+    const opts = {
+      yAxis, xAxis,
+      quadTL: p.quadTL ?? "Selective",
+      quadTR: p.quadTR ?? "Invest — lead",
+      quadBL: p.quadBL ?? "Avoid",
+      quadBR: p.quadBR ?? "Build capability",
+    };
+    return {
+      theme: p.theme || "immunology",
+      eyebrow: p.eyebrow ?? "Prioritization · Indication Portfolio",
+      title: p.title ?? "Only plaque psoriasis sits in the invest quadrant — attractive and winnable today",
+      classification: p.classification ?? "Confidential",
+      exhibitNo: p.exhibitNo ?? "Exhibit 8",
+      support: p.support ?? "Each indication scored on market attractiveness (size, growth, unmet need) and right to win (differentiation, feasibility, access). Bubble area is risk-adjusted peak revenue.",
+      takeaway: p.takeaway ?? "Concentrate investment behind the lead now; hold the adjacency as a data-gated fast-follow and the rest as watch items — sequencing beats parallel bets.",
+      footnote: p.footnote ?? "Source: Eugene Zhou scoring model; internal & KOL inputs · Axes: weighted 1–5 composites · Bubble: risk-adjusted peak revenue",
+      pageNo: p.pageNo ?? "21",
+      plot: this.buildPlot(p, enriched, opts),
+      rail: this.buildRail(enriched),
+    };
+  }
+}
+</script>
+</body>
+</html>

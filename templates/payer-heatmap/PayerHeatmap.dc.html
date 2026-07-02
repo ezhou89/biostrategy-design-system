@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Payer / Access Heatmap" description="Access landscape grid — segments × dimensions rated favorable→restrictive, with a legend and takeaway." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-screen-label="Payer Heatmap" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <div style="position:absolute; left:64px; right:64px; top:64px; bottom:64px; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);"><span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}</div>
+        <h1 style="font-family:var(--font-display); font-weight:400; font-size:30px; line-height:1.14; letter-spacing:-0.01em; margin:13px 0 0; max-width:52ch; color:var(--text-primary);">{{ title }}</h1>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex:none; padding-top:2px;">
+        <span style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">{{ classification }}</span>
+        <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:0.08em; color:var(--accent-text); padding:3px 9px; border:1px solid var(--accent); border-radius:999px;">{{ exhibitNo }}</span>
+      </div>
+    </div>
+    <p style="font-size:16px; line-height:1.45; color:var(--text-secondary); margin:9px 0 0; max-width:92ch;">{{ support }}</p>
+
+    <div style="margin-top:18px; flex:1; display:flex; flex-direction:column; min-height:0;">
+      <div style="display:grid; grid-template-columns:190px 1fr 1fr 1fr 1fr; gap:8px; margin-bottom:8px;">
+        <div></div>
+        <sc-for list="{{ dimensions }}" as="d" hint-placeholder-count="4">
+          <div style="font-size:11.5px; font-weight:600; letter-spacing:0.03em; color:var(--text-secondary); text-align:center; line-height:1.25;">{{ d }}</div>
+        </sc-for>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+          <div style="display:grid; grid-template-columns:190px 1fr 1fr 1fr 1fr; gap:8px; flex:1;">
+            <div style="display:flex; flex-direction:column; justify-content:center;"><div style="font-size:14px; font-weight:600; color:var(--text-primary);">Commercial</div><div style="font-size:11px; color:var(--text-muted);">~55% of lives</div></div>
+            <div style="border-radius:6px; background:var(--c-caution-100); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:var(--c-caution-600);">Neutral</span><span style="font-size:10.5px; color:var(--c-caution-600); opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">Parity likely</span></div>
+            <div style="border-radius:6px; background:#F6E3D6; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:#B85C1E;">Guarded</span><span style="font-size:10.5px; color:#B85C1E; opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">1 step</span></div>
+            <div style="border-radius:6px; background:var(--c-caution-100); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:var(--c-caution-600);">Neutral</span><span style="font-size:10.5px; color:var(--c-caution-600); opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">Standard</span></div>
+            <div style="border-radius:6px; background:var(--c-caution-100); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:var(--c-caution-600);">Neutral</span><span style="font-size:10.5px; color:var(--c-caution-600); opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">Moderate</span></div>
+          </div>
+          <div style="display:grid; grid-template-columns:190px 1fr 1fr 1fr 1fr; gap:8px; flex:1;">
+            <div style="display:flex; flex-direction:column; justify-content:center;"><div style="font-size:14px; font-weight:600; color:var(--text-primary);">Medicare Part D</div><div style="font-size:11px; color:var(--text-muted);">~22% of lives</div></div>
+            <div style="border-radius:6px; background:#F6E3D6; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:#B85C1E;">Guarded</span><span style="font-size:10.5px; color:#B85C1E; opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">Non-pref.</span></div>
+            <div style="border-radius:6px; background:var(--c-stop-100); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:var(--c-stop-600);">Restrictive</span><span style="font-size:10.5px; color:var(--c-stop-600); opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">2 steps</span></div>
+            <div style="border-radius:6px; background:#F6E3D6; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:#B85C1E;">Guarded</span><span style="font-size:10.5px; color:#B85C1E; opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">Documented</span></div>
+            <div style="border-radius:6px; background:#F6E3D6; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:#B85C1E;">Guarded</span><span style="font-size:10.5px; color:#B85C1E; opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">Rising</span></div>
+          </div>
+          <div style="display:grid; grid-template-columns:190px 1fr 1fr 1fr 1fr; gap:8px; flex:1;">
+            <div style="display:flex; flex-direction:column; justify-content:center;"><div style="font-size:14px; font-weight:600; color:var(--text-primary);">Medicaid</div><div style="font-size:11px; color:var(--text-muted);">~14% of lives</div></div>
+            <div style="border-radius:6px; background:var(--c-stop-100); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:var(--c-stop-600);">Restrictive</span><span style="font-size:10.5px; color:var(--c-stop-600); opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">Restricted</span></div>
+            <div style="border-radius:6px; background:var(--c-stop-100); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:var(--c-stop-600);">Restrictive</span><span style="font-size:10.5px; color:var(--c-stop-600); opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">Strict</span></div>
+            <div style="border-radius:6px; background:var(--c-stop-100); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:var(--c-stop-600);">Restrictive</span><span style="font-size:10.5px; color:var(--c-stop-600); opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">Heavy</span></div>
+            <div style="border-radius:6px; background:var(--c-stop-100); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:var(--c-stop-600);">Restrictive</span><span style="font-size:10.5px; color:var(--c-stop-600); opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">High rebate</span></div>
+          </div>
+          <div style="display:grid; grid-template-columns:190px 1fr 1fr 1fr 1fr; gap:8px; flex:1;">
+            <div style="display:flex; flex-direction:column; justify-content:center;"><div style="font-size:14px; font-weight:600; color:var(--text-primary);">Integrated / IDN</div><div style="font-size:11px; color:var(--text-muted);">~9% of lives</div></div>
+            <div style="border-radius:6px; background:var(--c-caution-100); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:var(--c-caution-600);">Neutral</span><span style="font-size:10.5px; color:var(--c-caution-600); opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">Protocol</span></div>
+            <div style="border-radius:6px; background:var(--c-caution-100); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:var(--c-caution-600);">Neutral</span><span style="font-size:10.5px; color:var(--c-caution-600); opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">Pathway</span></div>
+            <div style="border-radius:6px; background:var(--c-go-100); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:var(--c-go-600);">Favorable</span><span style="font-size:10.5px; color:var(--c-go-600); opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">Light</span></div>
+            <div style="border-radius:6px; background:var(--c-caution-100); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; min-height:0;"><span style="font-size:14px; font-weight:700; color:var(--c-caution-600);">Neutral</span><span style="font-size:10.5px; color:var(--c-caution-600); opacity:0.85; text-align:center; line-height:1.2; margin-top:2px;">Value-based</span></div>
+          </div>
+      </div>
+      <div style="display:flex; gap:16px; margin-top:10px; align-items:center;">
+        <span style="font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Access:</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:14px; height:14px; border-radius:3px; background:var(--c-go-100);"></span>Favorable</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:14px; height:14px; border-radius:3px; background:var(--c-caution-100);"></span>Neutral</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:14px; height:14px; border-radius:3px; background:#F6E3D6;"></span>Guarded</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:14px; height:14px; border-radius:3px; background:var(--c-stop-100);"></span>Restrictive</span>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:14px; margin-top:14px; background:var(--accent-soft); border-radius:8px; padding:13px 18px;">
+      <span style="font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none;">Takeaway</span>
+      <span style="font-size:15.5px; line-height:1.4; color:var(--text-primary); font-weight:500;">{{ takeaway }}</span>
+    </div>
+  </div>
+  <div style="position:absolute; left:64px; right:64px; bottom:26px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--border-subtle); padding-top:10px;">
+    <div style="font-family:var(--font-mono); font-size:10.5px; line-height:1.4; color:var(--text-muted);">{{ footnote }}</div>
+    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); flex:none;">{{ pageNo }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Market Access · Payer Landscape&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Access is workable in commercial and IDN channels; government segments are the constraint&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;support&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Anticipated access posture by payer segment across four dimensions.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;dimensions&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;string[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;rows&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ segment: string; sub: string; cells: { r: 1 | 2 | 3 | 4; note: string }[] }[] — r: 1 favorable … 4 restrictive&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;takeaway&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Prioritize commercial and IDN pull-through at launch.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;footnote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Source: payer research; Eugene Zhou access model&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;classification&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Confidential&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;exhibitNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Exhibit 14&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;pageNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;20&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props || {};
+    // rating 1=favorable .. 4=restrictive
+    const scale = {
+      1: ["var(--c-go-100)", "var(--c-go-600)", "Favorable"],
+      2: ["var(--c-caution-100)", "var(--c-caution-600)", "Neutral"],
+      3: ["#F6E3D6", "#B85C1E", "Guarded"],
+      4: ["var(--c-stop-100)", "var(--c-stop-600)", "Restrictive"],
+    };
+    const dimensions = (Array.isArray(p.dimensions) && p.dimensions.length) ? p.dimensions : [
+      "Formulary tier", "Step therapy", "Prior auth", "Net price pressure",
+    ];
+    const rows = (Array.isArray(p.rows) && p.rows.length) ? p.rows : [
+      { segment: "Commercial", sub: "~55% of lives", cells: [{ r: 2, note: "Parity likely" }, { r: 3, note: "1 step" }, { r: 2, note: "Standard" }, { r: 2, note: "Moderate" }] },
+      { segment: "Medicare Part D", sub: "~22% of lives", cells: [{ r: 3, note: "Non-pref." }, { r: 4, note: "2 steps" }, { r: 3, note: "Documented" }, { r: 3, note: "Rising" }] },
+      { segment: "Medicaid", sub: "~14% of lives", cells: [{ r: 4, note: "Restricted" }, { r: 4, note: "Strict" }, { r: 4, note: "Heavy" }, { r: 4, note: "High rebate" }] },
+      { segment: "Integrated / IDN", sub: "~9% of lives", cells: [{ r: 2, note: "Protocol" }, { r: 2, note: "Pathway" }, { r: 1, note: "Light" }, { r: 2, note: "Value-based" }] },
+    ];
+    const nDim = dimensions.length;
+    return {
+      theme: p.theme || "immunology",
+      eyebrow: p.eyebrow ?? "Market Access · Payer Landscape",
+      title: p.title ?? "Access is workable in commercial and IDN channels; government segments are the constraint",
+      classification: p.classification ?? "Confidential",
+      exhibitNo: p.exhibitNo ?? "Exhibit 14",
+      support: p.support ?? "Anticipated access posture by payer segment across four dimensions. Commercial and integrated networks are navigable; Medicaid and Part D impose the heaviest restrictions.",
+      takeaway: p.takeaway ?? "Prioritize commercial and IDN pull-through at launch, where access is most favorable; treat government channels as a phase-two access workstream with a dedicated evidence package.",
+      footnote: p.footnote ?? "Source: payer research (n=12 plans); Eugene Zhou access model · ratings are pre-launch projections",
+      pageNo: p.pageNo ?? "20",
+      gridCols: "190px " + Array(nDim).fill("1fr").join(" "),
+      dimensions,
+      rows: rows.map((row) => ({
+        segment: row.segment, sub: row.sub,
+        cells: row.cells.map((c) => { const [bg, fg, lab] = scale[c.r] || scale[2]; return { bg, fg, rating: lab, note: c.note || "" }; }),
+      })),
+      legend: [1, 2, 3, 4].map((r) => ({ bg: scale[r][0], label: scale[r][2] })),
+    };
+  }
+}
+</script>
+</body>
+</html>

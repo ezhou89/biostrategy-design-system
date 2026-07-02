@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Title Slide" description="Cover slide — wordmark, eyebrow, title, subtitle, engagement metadata. Theme + dark/light variant." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-surface="{{ surface }}" data-screen-label="Cover" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <svg viewBox="0 0 64 64" fill="none" style="position:absolute; right:-110px; top:50%; transform:translateY(-50%); width:600px; height:600px; opacity:0.10; color:var(--accent);">
+    <path d="M2 46 C7 46 8 41 10 41 C12 41 13 46 15 46 C19 46 21 30 24 30 C27 30 28 46 31 46 C34 46 38 12 42 12 C46 12 48 46 51 46 C54 46 55 39 57 39 C59 39 60 46 62 46" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="32" y1="7" x2="32" y2="57" stroke="currentColor" stroke-width="1"></line>
+    <line x1="7" y1="32" x2="57" y2="32" stroke="currentColor" stroke-width="1"></line>
+  </svg>
+  <div style="position:absolute; inset:64px; display:flex; flex-direction:column; justify-content:center;">
+    <svg viewBox="0 0 280 64" fill="none" preserveAspectRatio="xMinYMid meet" style="height:30px; width:131px; color:var(--text-primary);">
+      <path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="4" fill="var(--accent)"/>
+      <text x="78" y="34" font-family="'IBM Plex Sans'" font-size="23" font-weight="600" letter-spacing="2.5" fill="currentColor">EUGENE ZHOU</text>
+      <text x="79" y="50" font-family="'IBM Plex Mono'" font-size="10" font-weight="500" letter-spacing="3.6" fill="var(--accent-text)">BIOSTRATEGY</text>
+    </svg>
+    <div style="margin-top:48px; display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);">
+      <span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}
+    </div>
+    <h1 style="font-family:var(--font-display); font-weight:300; font-size:56px; line-height:1.08; letter-spacing:-0.02em; margin:20px 0 0; max-width:21ch; color:var(--text-primary);">{{ title }}</h1>
+    <p style="font-size:19px; line-height:1.45; color:var(--text-secondary); margin:18px 0 0; max-width:48ch;">{{ subtitle }}</p>
+    <div style="display:flex; gap:40px; margin-top:38px;">
+      <div><div style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:5px;">Prepared for</div><div style="font-size:15px; font-weight:500; color:var(--text-primary);">{{ preparedFor }}</div></div>
+      <div><div style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:5px;">Engagement</div><div style="font-size:15px; font-weight:500; color:var(--text-primary);">{{ engagement }}</div></div>
+      <div><div style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-muted); margin-bottom:5px;">Date</div><div style="font-size:15px; font-weight:500; color:var(--text-primary);">{{ date }}</div></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Dark&quot;,&quot;Light&quot;],&quot;default&quot;:&quot;Dark&quot;,&quot;tsType&quot;:&quot;\&quot;Dark\&quot; | \&quot;Light\&quot;&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Opportunity Assessment&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Indication strategy for an anti-IL-23 asset in immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;subtitle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;A go/no-go assessment of three candidate indications, with sizing, competitive timing, and a recommended sequence.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;preparedFor&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Board &amp; Executive Committee&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;engagement&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Portfolio Strategy&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;date&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Q2 2026 · Confidential&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props || {};
+    const variant = p.variant || "Dark";
+    return {
+      theme: p.theme || "immunology",
+      surface: variant === "Light" ? "" : "dark",
+      eyebrow: p.eyebrow ?? "Opportunity Assessment",
+      title: p.title ?? "Indication strategy for an anti-IL-23 asset in immunology",
+      subtitle: p.subtitle ?? "A go/no-go assessment of three candidate indications, with sizing, competitive timing, and a recommended sequence.",
+      preparedFor: p.preparedFor ?? "Board & Executive Committee",
+      engagement: p.engagement ?? "Portfolio Strategy",
+      date: p.date ?? "Q2 2026 · Confidential",
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Disease Backgrounder" description="Disease context one-pager. Variant: Narrative, Burden-forward, Mechanism flow, Fact sheet, or Comorbidity map." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-screen-label="Disease Backgrounder" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <div style="position:absolute; left:64px; right:64px; top:64px; bottom:64px; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);"><span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}</div>
+        <h1 style="font-family:var(--font-display); font-weight:400; font-size:30px; line-height:1.14; letter-spacing:-0.01em; margin:13px 0 0; max-width:52ch; color:var(--text-primary);">{{ title }}</h1>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex:none; padding-top:2px;">
+        <span style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">{{ classification }}</span>
+        <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:0.08em; color:var(--accent-text); padding:3px 9px; border:1px solid var(--accent); border-radius:999px;">{{ exhibitNo }}</span>
+      </div>
+    </div>
+    <p style="font-size:16px; line-height:1.45; color:var(--text-secondary); margin:9px 0 0; max-width:92ch;">{{ support }}</p>
+
+    <!-- VARIANT: Narrative -->
+    <sc-if value="{{ isNarrative }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:18px; flex:1; display:grid; grid-template-columns:1fr 360px; gap:40px; min-height:0;">
+        <div style="display:flex; flex-direction:column; gap:16px; min-height:0;">
+          <sc-for list="{{ narrativeBlocks }}" as="b" hint-placeholder-count="3">
+            <div style="border-left:3px solid var(--accent); padding:2px 0 2px 16px;">
+              <div style="font-size:12px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--accent-text); margin-bottom:5px;">{{ b.heading }}</div>
+              <div style="font-size:14.5px; line-height:1.5; color:var(--text-primary);">{{ b.body }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="border:1px solid var(--border-subtle); border-radius:10px; background:var(--bg-raised); padding:22px 24px; display:flex; flex-direction:column;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-text); margin-bottom:14px;">Burden at a glance</div>
+          <sc-for list="{{ railStats }}" as="s" hint-placeholder-count="4">
+            <div style="padding:12px 0; border-top:1px solid var(--border-subtle);">
+              <div style="font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:30px; font-weight:500; letter-spacing:-0.01em; color:var(--accent);">{{ s.value }}</div>
+              <div style="font-size:13px; color:var(--text-secondary); margin-top:3px; line-height:1.35;">{{ s.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- VARIANT: Burden-forward -->
+    <sc-if value="{{ isBurden }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:24px; flex:1; display:flex; flex-direction:column; justify-content:center;">
+        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:20px;">
+          <sc-for list="{{ burdenStats }}" as="s" hint-placeholder-count="4">
+            <div style="border-top:3px solid var(--accent); padding:18px 0 0;">
+              <div style="font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-size:56px; font-weight:500; line-height:0.95; letter-spacing:-0.02em; color:var(--accent);">{{ s.value }}</div>
+              <div style="font-size:15px; font-weight:600; color:var(--text-primary); margin-top:14px; line-height:1.25;">{{ s.label }}</div>
+              <div style="font-size:12.5px; color:var(--text-muted); margin-top:6px; line-height:1.4;">{{ s.sub }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- VARIANT: Mechanism flow -->
+    <sc-if value="{{ isMechanism }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:24px; flex:1; display:flex; align-items:center; gap:8px;">
+        <sc-for list="{{ mechanismSteps }}" as="m" hint-placeholder-count="4">
+          <sc-if value="{{ m.isTarget }}" hint-placeholder-val="{{ true }}">
+            <div style="flex:1; align-self:stretch; background:var(--accent); border-radius:10px; padding:20px 18px; display:flex; flex-direction:column; justify-content:center; box-shadow:var(--shadow-md);">
+              <div style="font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:rgba(255,255,255,0.8); margin-bottom:8px;">{{ m.kicker }}</div>
+              <div style="font-size:17px; font-weight:600; color:#fff; line-height:1.2;">{{ m.heading }}</div>
+              <div style="font-size:13px; color:rgba(255,255,255,0.9); margin-top:8px; line-height:1.45;">{{ m.body }}</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ m.isStep }}" hint-placeholder-val="{{ true }}">
+            <div style="flex:1; align-self:stretch; background:var(--bg-raised); border:1px solid var(--border-subtle); border-top:3px solid var(--accent); border-radius:10px; padding:20px 18px; display:flex; flex-direction:column; justify-content:center;">
+              <div style="font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-text); margin-bottom:8px;">{{ m.kicker }}</div>
+              <div style="font-size:16px; font-weight:600; color:var(--text-primary); line-height:1.2;">{{ m.heading }}</div>
+              <div style="font-size:13px; color:var(--text-secondary); margin-top:8px; line-height:1.45;">{{ m.body }}</div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ m.hasArrow }}" hint-placeholder-val="{{ true }}">
+            <div style="flex:none; color:var(--accent); font-size:24px; font-weight:700;">→</div>
+          </sc-if>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- VARIANT: Fact sheet -->
+    <sc-if value="{{ isFactsheet }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:18px; flex:1; display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:1fr; gap:0 40px; min-height:0;">
+        <sc-for list="{{ factRows }}" as="f" hint-placeholder-count="6">
+          <div style="display:flex; flex-direction:column; justify-content:center; padding:14px 0; border-top:1px solid var(--border-subtle);">
+            <div style="font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--accent-text); margin-bottom:6px;">{{ f.label }}</div>
+            <div style="font-size:14.5px; line-height:1.45; color:var(--text-primary);">{{ f.value }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- VARIANT: Comorbidity map -->
+    <sc-if value="{{ isComorbidity }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:14px; flex:1; display:flex; flex-direction:column; min-height:0;">
+        <div style="display:flex; justify-content:center; margin-bottom:18px;">
+          <div style="display:inline-flex; flex-direction:column; align-items:center; gap:4px; background:var(--c-ink-900); color:#fff; border-radius:12px; padding:14px 28px;">
+            <span style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.65);">Index disease</span>
+            <span style="font-size:18px; font-weight:600;">{{ centralLabel }}</span>
+          </div>
+        </div>
+        <div style="flex:1; display:grid; grid-template-columns:repeat(3, 1fr); grid-auto-rows:1fr; gap:14px; min-height:0;">
+          <sc-for list="{{ comorbidities }}" as="c" hint-placeholder-count="6">
+            <div style="border:1px solid var(--border-subtle); border-left:3px solid var(--accent); border-radius:8px; background:var(--bg-raised); padding:14px 16px; display:flex; flex-direction:column; justify-content:center;">
+              <div style="font-size:14.5px; font-weight:600; color:var(--text-primary);">{{ c.system }}</div>
+              <div style="font-size:12.5px; color:var(--text-secondary); margin-top:4px; line-height:1.4;">{{ c.impact }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="display:flex; align-items:center; gap:14px; margin-top:14px; background:var(--accent-soft); border-radius:8px; padding:13px 18px;">
+      <span style="font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none;">Why it matters</span>
+      <span style="font-size:15.5px; line-height:1.4; color:var(--text-primary); font-weight:500;">{{ takeaway }}</span>
+    </div>
+  </div>
+  <div style="position:absolute; left:64px; right:64px; bottom:26px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--border-subtle); padding-top:10px;">
+    <div style="font-family:var(--font-mono); font-size:10.5px; line-height:1.4; color:var(--text-muted);">{{ footnote }}</div>
+    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); flex:none;">{{ pageNo }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Narrative&quot;,&quot;Burden-forward&quot;,&quot;Mechanism flow&quot;,&quot;Fact sheet&quot;,&quot;Comorbidity map&quot;],&quot;default&quot;:&quot;Narrative&quot;,&quot;tsType&quot;:&quot;\&quot;Narrative\&quot; | \&quot;Burden-forward\&quot; | \&quot;Mechanism flow\&quot; | \&quot;Fact sheet\&quot; | \&quot;Comorbidity map\&quot;&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;support&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;narrativeBlocks&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ heading: string; body: string }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;railStats&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ value: string; label: string }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;burdenStats&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ value: string; label: string; sub: string }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;mechanismSteps&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ kicker: string; heading: string; body: string; target?: boolean }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;factRows&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ label: string; value: string }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;comorbidities&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ system: string; impact: string }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;centralLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Plaque psoriasis&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;takeaway&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;footnote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Source: published epidemiology; Eugene Zhou synthesis&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;classification&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Confidential&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;exhibitNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Exhibit 2&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;pageNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;04&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props || {};
+    const variant = p.variant || "Narrative";
+    const copy = {
+      "Narrative": { eyebrow: "Disease Context · Backgrounder", title: "A chronic immune-mediated disease with burden well beyond the skin", support: "Setting the clinical and human context before the strategic assessment: what the disease is, who it affects, and why the need is urgent." },
+      "Burden-forward": { eyebrow: "Disease Context · Burden of Illness", title: "Large, lifelong, and systemic — the scale of the problem in four numbers", support: "Quantifying the clinical and human burden that defines the opportunity." },
+      "Mechanism flow": { eyebrow: "Disease Context · Pathophysiology", title: "An IL-23–driven cascade that a single upstream target can interrupt", support: "The IL-23/IL-17 axis is the central driver — understanding where to intervene defines the asset's mechanistic edge." },
+      "Fact sheet": { eyebrow: "Disease Context · Fact Sheet", title: "The disease at a glance — a reference for the assessment that follows", support: "A scannable reference summary across etiology, epidemiology, diagnosis, and prognosis." },
+      "Comorbidity map": { eyebrow: "Disease Context · Systemic Impact", title: "The disease reaches well beyond the skin", support: "Comorbidity burden compounds clinical severity, cost, and the urgency of effective control." },
+    };
+    const c = copy[variant] || copy["Narrative"];
+    const narrativeBlocks = (Array.isArray(p.narrativeBlocks) && p.narrativeBlocks.length) ? p.narrativeBlocks : [
+      { heading: "What it is", body: "A chronic, immune-mediated inflammatory disease of the skin, driven by dysregulated IL-23/IL-17 signaling and characterized by relapsing-remitting plaques." },
+      { heading: "Who it affects", body: "Onset typically between 15–35 years; roughly equal across sexes. Strong genetic component, with environmental and metabolic triggers modulating severity." },
+      { heading: "Course & comorbidity", body: "Lifelong with flares; ~30% develop psoriatic arthritis. Elevated cardiometabolic and psychosocial burden compound the disease's impact beyond the skin." },
+    ];
+    const railStats = (Array.isArray(p.railStats) && p.railStats.length) ? p.railStats : [
+      { value: "125M", label: "People affected worldwide" },
+      { value: "3.2M", label: "Diagnosed prevalence (US)" },
+      { value: "~30%", label: "Progress to psoriatic arthritis" },
+      { value: "3.2 yr", label: "Median lag to advanced therapy" },
+    ];
+    const burdenStats = (Array.isArray(p.burdenStats) && p.burdenStats.length) ? p.burdenStats : [
+      { value: "3.2M", label: "Diagnosed prevalence (US)", sub: "Rising fastest in the 45–64 cohort" },
+      { value: "~30%", label: "Develop psoriatic arthritis", sub: "Irreversible joint damage if untreated" },
+      { value: "2.6×", label: "Higher cardiovascular risk", sub: "Systemic inflammation drives comorbidity" },
+      { value: "$12K", label: "Annual cost per patient", sub: "Direct + indirect, advanced disease" },
+    ];
+    const rawMech = (Array.isArray(p.mechanismSteps) && p.mechanismSteps.length) ? p.mechanismSteps : [
+      { kicker: "Trigger", heading: "Dendritic cell activation", body: "Genetic susceptibility plus environmental triggers activate dendritic cells, which release IL-23." },
+      { kicker: "Amplification", heading: "IL-23 → Th17 axis", body: "IL-23 drives Th17 differentiation and IL-17A production, sustaining the inflammatory loop." },
+      { kicker: "Manifestation", heading: "Keratinocyte hyperproliferation", body: "IL-17A signaling produces the scaling plaques and chronic skin inflammation." },
+      { kicker: "Intervention", heading: "Selective IL-23p19 blockade", body: "Blocking the upstream cytokine silences the cascade at its source — our asset's mechanism.", target: true },
+    ];
+    const factRows = (Array.isArray(p.factRows) && p.factRows.length) ? p.factRows : [
+      { label: "Etiology", value: "Polygenic immune dysregulation; IL-23/IL-17 axis central. Environmental and metabolic modifiers." },
+      { label: "Epidemiology", value: "~3.2M diagnosed (US); onset 15–35; ~4% global lifetime risk." },
+      { label: "Diagnosis", value: "Clinical, by morphology and distribution; severity by BSA / PASI / DLQI." },
+      { label: "Prognosis", value: "Chronic, relapsing-remitting; no cure. Controllable with advanced therapy." },
+      { label: "Comorbidities", value: "Psoriatic arthritis (~30%), cardiometabolic disease, depression." },
+      { label: "Standard of care", value: "Topicals → phototherapy/conventional systemics → biologics (IL-23/IL-17)." },
+    ];
+    const comorbidities = (Array.isArray(p.comorbidities) && p.comorbidities.length) ? p.comorbidities : [
+      { system: "Psoriatic arthritis", impact: "~30% of patients; irreversible joint damage" },
+      { system: "Cardiovascular", impact: "2.6× MI/stroke risk from systemic inflammation" },
+      { system: "Metabolic", impact: "Higher obesity, T2D, and NAFLD prevalence" },
+      { system: "Mental health", impact: "Depression and anxiety; major QoL burden" },
+      { system: "Uveitis & IBD", impact: "Shared inflammatory pathways" },
+      { system: "Mortality", impact: "Reduced life expectancy in severe disease" },
+    ];
+    return {
+      theme: p.theme || "immunology",
+      isNarrative: variant === "Narrative",
+      isBurden: variant === "Burden-forward",
+      isMechanism: variant === "Mechanism flow",
+      isFactsheet: variant === "Fact sheet",
+      isComorbidity: variant === "Comorbidity map",
+      eyebrow: p.eyebrow || c.eyebrow,
+      title: p.title || c.title,
+      support: p.support || c.support,
+      classification: p.classification ?? "Confidential",
+      exhibitNo: p.exhibitNo ?? "Exhibit 2",
+      takeaway: p.takeaway || "The combination of high prevalence, lifelong course, and systemic comorbidity makes this a large, durable, and under-served opportunity.",
+      footnote: p.footnote ?? "Source: published epidemiology; disease-area literature; Eugene Zhou synthesis",
+      pageNo: p.pageNo ?? "04",
+      narrativeBlocks, railStats, burdenStats, factRows, comorbidities,
+      centralLabel: p.centralLabel ?? "Plaque psoriasis",
+      mechanismSteps: rawMech.map((m, i) => ({
+        kicker: m.kicker, heading: m.heading, body: m.body,
+        isTarget: !!m.target, isStep: !m.target,
+        hasArrow: i < rawMech.length - 1,
+      })),
+    };
+  }
+}
+</script>
+</body>
+</html>

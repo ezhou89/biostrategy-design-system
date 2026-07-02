@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="design_doc_mode" content="canvas">
+<title>Patient Segmentation — Narrative Explorations</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin:0; background:#20303a; font-family:var(--font-sans); }
+  .frame { position:absolute; width:1280px; height:720px; background:var(--bg-page);
+    color:var(--text-primary); overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  .pad { position:absolute; inset:56px 64px 52px; display:flex; flex-direction:column; }
+  .eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); }
+  .eyebrow::before { content:""; width:24px; height:3px; border-radius:2px; background:var(--accent); }
+  .h1 { font-family:var(--font-display); font-weight:400; font-size:28px; line-height:1.15;
+    letter-spacing:-.01em; margin:12px 0 0; max-width:56ch; }
+  .h1 b { font-weight:600; color:var(--accent-text); }
+  .sub { font-size:15px; line-height:1.45; color:var(--text-secondary); margin:8px 0 0; max-width:96ch; }
+  .badge-tag { position:absolute; top:56px; right:64px; font-family:var(--font-mono); font-size:10.5px;
+    font-weight:600; letter-spacing:.08em; color:var(--accent-text); padding:3px 9px;
+    border:1px solid var(--accent); border-radius:999px; }
+  .vlabel { position:absolute; top:-30px; left:0; font-family:var(--font-mono); font-size:13px;
+    color:#9fb0ba; letter-spacing:.04em; }
+  .vnote { position:absolute; top:-30px; left:250px; font-family:var(--font-mono); font-size:12px;
+    color:#6f828d; letter-spacing:.02em; }
+  .takeaway { display:flex; align-items:center; gap:14px; background:var(--accent-soft); border-radius:8px;
+    padding:12px 18px; }
+  .takeaway .lab { font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.12em;
+    text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none; }
+  .takeaway .txt { font-size:14.5px; line-height:1.4; font-weight:500; }
+  .takeaway .txt b { color:var(--accent-text); }
+  .foot { position:absolute; left:64px; right:64px; bottom:20px; display:flex; justify-content:space-between;
+    align-items:center; border-top:1px solid var(--border-subtle); padding-top:10px; }
+  .foot .src { font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted); }
+  .foot .pg { font-family:var(--font-mono); font-size:11px; color:var(--text-muted); }
+
+  /* ===== A — bubble grid ===== */
+  .plotwrap { flex:1; display:grid; grid-template-columns:1fr 300px; gap:34px; min-height:0; margin-top:16px; }
+  .plot { position:relative; margin:8px 0 26px 30px; border-left:1.5px solid var(--border-strong);
+    border-bottom:1.5px solid var(--border-strong); }
+  .plot .zone { position:absolute; left:50%; top:0; right:0; bottom:50%;
+    background:var(--accent-soft); border:1px dashed var(--accent);
+    border-right:none; border-top:none; }
+  .plot .zone-lab { position:absolute; right:12px; top:12px; font-family:var(--font-mono); font-size:10.5px;
+    font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-text); }
+  .plot .grid-mid-v { position:absolute; left:50%; top:0; bottom:0; border-left:1px dotted var(--border-subtle); }
+  .plot .grid-mid-h { position:absolute; left:0; right:0; top:50%; border-top:1px dotted var(--border-subtle); }
+  .bub { position:absolute; transform:translate(-50%,-50%); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    box-shadow:var(--shadow-sm); border:2px solid rgba(255,255,255,.7); }
+  .bub .bn { font-size:11.5px; font-weight:700; line-height:1.15; color:#fff; padding:0 6px; }
+  .bub .bs { font-family:var(--font-mono); font-size:10px; color:rgba(255,255,255,.85); margin-top:2px; }
+  .bub.ghost { background:var(--bg-muted); border-color:var(--border-strong); }
+  .bub.ghost .bn { color:var(--text-secondary); }
+  .bub.ghost .bs { color:var(--text-muted); }
+  .axlab-x { position:absolute; bottom:-22px; left:50%; transform:translateX(-50%);
+    font-family:var(--font-mono); font-size:11px; letter-spacing:.04em; color:var(--text-muted); }
+  .axlab-x .lo { position:absolute; left:-50%; bottom:0; white-space:nowrap; }
+  .axlab-y { position:absolute; left:-30px; top:50%; transform:rotate(-90deg) translateX(50%);
+    transform-origin:left center; font-family:var(--font-mono); font-size:11px; letter-spacing:.04em;
+    color:var(--text-muted); white-space:nowrap; }
+  .endcap { position:absolute; font-family:var(--font-mono); font-size:9.5px; color:var(--text-muted); }
+
+  .rail { display:flex; flex-direction:column; gap:12px; align-self:center; }
+  .rail-h { font-family:var(--font-mono); font-size:10.5px; font-weight:700; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--text-muted); }
+  .tcard { border:1px solid var(--border-subtle); border-left:3px solid var(--accent); border-radius:8px;
+    background:var(--bg-raised); padding:12px 14px; }
+  .tcard .tn { font-size:14.5px; font-weight:600; }
+  .tcard .tm { font-family:var(--font-mono); font-size:11.5px; color:var(--text-muted); margin-top:2px; }
+  .tcard .td { font-size:12px; line-height:1.35; color:var(--text-secondary); margin-top:7px; }
+  .bigstat { background:var(--accent-soft); border-radius:8px; padding:13px 15px; }
+  .bigstat .n { font-family:var(--font-display); font-size:26px; font-weight:600; color:var(--accent-text); line-height:1; }
+  .bigstat .l { font-size:12px; color:var(--text-secondary); margin-top:5px; line-height:1.35; }
+
+  /* ===== B — value concentration ===== */
+  .concwrap { flex:1; display:flex; flex-direction:column; margin-top:18px; min-height:0; }
+  .conc-head { display:grid; grid-template-columns:230px 1fr 128px; gap:18px; align-items:end;
+    font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--text-muted); padding:0 0 8px; border-bottom:1px solid var(--border-subtle); }
+  .crow { display:grid; grid-template-columns:230px 1fr 128px; gap:18px; align-items:center;
+    padding:12px 0; border-bottom:1px solid var(--border-subtle); position:relative; }
+  .crow .cname { font-size:14px; font-weight:600; }
+  .crow .cname .cm { font-family:var(--font-mono); font-size:11px; color:var(--text-muted); font-weight:400; margin-top:2px; }
+  .barpair { display:flex; flex-direction:column; gap:6px; }
+  .barline { display:flex; align-items:center; gap:9px; }
+  .barline .k { font-family:var(--font-mono); font-size:9px; font-weight:700; letter-spacing:.06em;
+    color:var(--text-muted); width:58px; flex:none; text-align:right; }
+  .track { flex:1; height:15px; background:var(--bg-muted); border-radius:4px; overflow:hidden; }
+  .fill { height:100%; border-radius:4px; display:flex; align-items:center; justify-content:flex-end;
+    padding-right:7px; font-family:var(--font-mono); font-size:9.5px; font-weight:700; color:#fff; }
+  .fill.pat { background:var(--c-fog-300); color:var(--text-secondary); }
+  .fill.val { background:var(--accent); }
+  .verdict { font-family:var(--font-mono); font-size:10.5px; font-weight:700; letter-spacing:.04em;
+    text-align:right; }
+  .verdict.go { color:var(--c-go-600); }
+  .verdict.mon { color:var(--text-muted); }
+  .brk { position:absolute; left:-14px; width:5px; border-radius:3px; background:var(--accent); }
+  .conc-foot { display:flex; align-items:center; gap:16px; margin-top:14px; }
+  .conc-foot .arrowstat { display:flex; align-items:baseline; gap:10px; background:var(--accent-soft);
+    border-radius:8px; padding:12px 18px; }
+  .conc-foot .arrowstat b { font-family:var(--font-display); font-size:22px; font-weight:600; color:var(--accent-text); }
+  .conc-foot .arrowstat span { font-size:13px; color:var(--text-secondary); }
+
+  /* ===== C — decision tiering ===== */
+  .tierwrap { flex:1; display:flex; flex-direction:column; gap:14px; margin-top:18px; min-height:0; }
+  .tier { display:grid; grid-template-columns:150px 1fr; gap:20px; }
+  .tier-spine { border-radius:10px; padding:14px 15px; display:flex; flex-direction:column; justify-content:center; }
+  .tier-spine.pursue { background:var(--accent); color:#fff; }
+  .tier-spine.defer { background:var(--bg-muted); border:1px solid var(--border-subtle); }
+  .tier-spine .tk { font-family:var(--font-mono); font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  .tier-spine.pursue .tk { color:#fff; }
+  .tier-spine.defer .tk { color:var(--text-secondary); }
+  .tier-spine .tstat { font-family:var(--font-display); font-size:23px; font-weight:600; margin-top:6px; line-height:1; }
+  .tier-spine .tsub { font-size:11px; margin-top:5px; line-height:1.3; opacity:.85; }
+  .tier-rows { display:flex; flex-direction:column; gap:10px; }
+  .drow { display:grid; grid-template-columns:210px 118px 1fr 88px; gap:16px; align-items:center;
+    border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-raised); padding:11px 15px; }
+  .drow.lead { border-color:var(--accent); border-left:3px solid var(--accent); }
+  .drow .dn { font-size:14px; font-weight:600; }
+  .drow .dn .dm { font-family:var(--font-mono); font-size:11px; color:var(--text-muted); font-weight:400; margin-top:2px; }
+  .popbar { height:14px; background:var(--bg-muted); border-radius:4px; overflow:hidden; }
+  .popbar > i { display:block; height:100%; border-radius:4px; }
+  .dwhy { font-size:12.5px; line-height:1.35; color:var(--text-secondary); }
+  .dwhy b { color:var(--text-primary); font-weight:600; }
+  .dact { font-family:var(--font-mono); font-size:10.5px; font-weight:700; letter-spacing:.03em; text-align:right; }
+  .dact.go { color:var(--c-go-600); }
+  .dact.watch { color:var(--c-caution-700); }
+  .dact.mon { color:var(--text-muted); }
+  .intent { display:inline-flex; gap:3px; margin-top:5px; }
+  .intent i { width:7px; height:7px; border-radius:50%; background:var(--border-strong); }
+  .intent i.on { background:var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- ============ A — Bubble grid (WHY) ============ -->
+<div class="frame" data-brand="meridian" data-theme="immunology" style="left:0; top:0;">
+  <span class="vlabel">Direction A · Why they win</span>
+  <span class="vnote">severity × intent — targets fall in a visible sweet-spot; bubble = population</span>
+  <span class="badge-tag">Exhibit 8</span>
+  <div class="pad">
+    <div class="eyebrow">Patient Segmentation · Diagnosed Pool</div>
+    <h1 class="h1">Value concentrates where <b>high unmet need meets willingness to escalate</b> — two segments, 44% of patients</h1>
+    <p class="sub">Each segment plotted by clinical severity against readiness to move to advanced therapy. The upper-right sweet-spot is where a differentiated biologic wins.</p>
+    <div class="plotwrap">
+      <div class="plot">
+        <div class="zone"></div>
+        <span class="zone-lab">Target zone</span>
+        <div class="grid-mid-v"></div>
+        <div class="grid-mid-h"></div>
+        <!-- bubbles: left% = intent, top% = 100-severity -->
+        <div class="bub" style="left:66%; top:30%; width:112px; height:112px; background:var(--cat-2);">
+          <div><div class="bn">Escalating</div><div class="bs">0.84M · 26%</div></div>
+        </div>
+        <div class="bub" style="left:81%; top:15%; width:94px; height:94px; background:var(--cat-3);">
+          <div><div class="bn">Severe</div><div class="bs">0.58M · 18%</div></div>
+        </div>
+        <div class="bub ghost" style="left:25%; top:70%; width:130px; height:130px;">
+          <div><div class="bn">Moderate,<br>stable</div><div class="bs">1.10M · 34%</div></div>
+        </div>
+        <div class="bub ghost" style="left:27%; top:44%; width:106px; height:106px;">
+          <div><div class="bn">Undiagnosed</div><div class="bs">0.72M · 22%</div></div>
+        </div>
+        <span class="axlab-x">Willingness to escalate&nbsp;→</span>
+        <span class="endcap" style="left:0; bottom:-20px;">Low</span>
+        <span class="endcap" style="right:0; bottom:-20px;">High</span>
+        <span class="axlab-y">Clinical severity &amp; unmet need&nbsp;→</span>
+      </div>
+      <div class="rail">
+        <div class="rail-h">Primary targets</div>
+        <div class="tcard">
+          <div class="tn">Moderate-severe, escalating</div>
+          <div class="tm">0.84M · 26% · specialist-led</div>
+          <div class="td">Actively seeking advanced therapy; won on efficacy and dosing interval.</div>
+        </div>
+        <div class="tcard">
+          <div class="tn">Severe / high-impact</div>
+          <div class="tm">0.58M · 18% · highest intent</div>
+          <div class="td">Extensive disease, comorbid PsA; won on speed and durability of response.</div>
+        </div>
+        <div class="bigstat">
+          <div class="n">44% <span style="font-size:14px; color:var(--text-muted);">of patients</span></div>
+          <div class="l">carry <b style="color:var(--accent-text);">71%</b> of addressable biologic value</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="src">Source: claims-based segmentation; physician survey (n=212); Eugene Zhou model · bubble area = share of diagnosed pool</span>
+      <span class="pg">08</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ B — Value concentration (SO WHAT) ============ -->
+<div class="frame" data-brand="meridian" data-theme="immunology" style="left:1380px; top:0;">
+  <span class="vlabel">Direction B · So what</span>
+  <span class="vnote">patients ≠ value — the two targets aren't the biggest, but hold the value</span>
+  <span class="badge-tag">Exhibit 8</span>
+  <div class="pad">
+    <div class="eyebrow">Patient Segmentation · Diagnosed Pool</div>
+    <h1 class="h1">The two target segments are <b>not the largest</b> — but they hold <b>71% of the addressable value</b></h1>
+    <p class="sub">Share of patients versus share of addressable biologic value, by segment. Value tracks severity and escalation, not headcount.</p>
+    <div class="concwrap">
+      <div class="conc-head"><div>Segment</div><div>Share of patients&nbsp;·&nbsp;share of value</div><div style="text-align:right;">Priority</div></div>
+
+      <div class="crow">
+        <div class="brk" style="top:6px; height:calc(200% - 12px);"></div>
+        <div class="cname">Severe / high-impact<div class="cm">0.58M diagnosed</div></div>
+        <div class="barpair">
+          <div class="barline"><span class="k">Patients</span><div class="track"><div class="fill pat" style="width:18%;">18%</div></div></div>
+          <div class="barline"><span class="k">Value</span><div class="track"><div class="fill val" style="width:37%;">37%</div></div></div>
+        </div>
+        <div class="verdict go">Primary target</div>
+      </div>
+
+      <div class="crow">
+        <div class="cname">Moderate-severe, escalating<div class="cm">0.84M diagnosed</div></div>
+        <div class="barpair">
+          <div class="barline"><span class="k">Patients</span><div class="track"><div class="fill pat" style="width:26%;">26%</div></div></div>
+          <div class="barline"><span class="k">Value</span><div class="track"><div class="fill val" style="width:34%;">34%</div></div></div>
+        </div>
+        <div class="verdict go">Primary target</div>
+      </div>
+
+      <div class="crow">
+        <div class="cname">Moderate, stable<div class="cm">1.10M diagnosed</div></div>
+        <div class="barpair">
+          <div class="barline"><span class="k">Patients</span><div class="track"><div class="fill pat" style="width:34%;">34%</div></div></div>
+          <div class="barline"><span class="k">Value</span><div class="track"><div class="fill val" style="width:16%;">16%</div></div></div>
+        </div>
+        <div class="verdict mon">Secondary</div>
+      </div>
+
+      <div class="crow">
+        <div class="cname">Undiagnosed / undertreated<div class="cm">0.72M diagnosed</div></div>
+        <div class="barpair">
+          <div class="barline"><span class="k">Patients</span><div class="track"><div class="fill pat" style="width:22%;">22%</div></div></div>
+          <div class="barline"><span class="k">Value</span><div class="track"><div class="fill val" style="width:13%;">13%</div></div></div>
+        </div>
+        <div class="verdict mon">Monitor</div>
+      </div>
+
+      <div class="conc-foot">
+        <div class="arrowstat"><b>44%</b><span>of patients</span><span style="color:var(--accent); font-size:18px;">→</span><b>71%</b><span>of addressable value</span></div>
+        <div style="font-size:13px; line-height:1.4; color:var(--text-secondary); max-width:34ch;">Concentration is the argument: chase value density, not headcount.</div>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="src">Source: claims segmentation; net-price × eligible × treated model; Eugene Zhou analysis · value = share of addressable biologic revenue</span>
+      <span class="pg">08</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ C — Decision tiering (WHAT TO DO) ============ -->
+<div class="frame" data-brand="meridian" data-theme="immunology" style="left:2760px; top:0;">
+  <span class="vlabel">Direction C · What to do</span>
+  <span class="vnote">the pool sorted into pursue vs defer, each row carrying its reason</span>
+  <span class="badge-tag">Exhibit 8</span>
+  <div class="pad">
+    <div class="eyebrow">Patient Segmentation · Diagnosed Pool</div>
+    <h1 class="h1">Pursue the <b>two escalating segments</b> now; defer the rest until diagnosis and access mature</h1>
+    <p class="sub">The diagnosed pool sorts cleanly into two we pursue at launch and two we hold — each with the reason it lands there.</p>
+    <div class="tierwrap">
+      <div class="tier">
+        <div class="tier-spine pursue">
+          <div class="tk">Pursue · launch</div>
+          <div class="tstat">44%</div>
+          <div class="tsub">1.42M patients · 71% of value</div>
+        </div>
+        <div class="tier-rows">
+          <div class="drow lead">
+            <div class="dn">Severe / high-impact<div class="dm">0.58M · 18%</div></div>
+            <div><div class="popbar"><i style="width:41%; background:var(--cat-3);"></i></div><div class="intent"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+            <div class="dwhy"><b>Highest intent, highest value.</b> Extensive disease, comorbid PsA; wins on speed + durability.</div>
+            <div class="dact go">Lead target</div>
+          </div>
+          <div class="drow lead">
+            <div class="dn">Moderate-severe, escalating<div class="dm">0.84M · 26%</div></div>
+            <div><div class="popbar"><i style="width:60%; background:var(--cat-2);"></i></div><div class="intent"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+            <div class="dwhy"><b>Largest branded pool.</b> Actively seeking advanced therapy; wins on efficacy + dosing interval.</div>
+            <div class="dact go">Core target</div>
+          </div>
+        </div>
+      </div>
+      <div class="tier">
+        <div class="tier-spine defer">
+          <div class="tk">Defer · watch</div>
+          <div class="tstat" style="color:var(--text-secondary);">56%</div>
+          <div class="tsub" style="color:var(--text-muted);">1.82M patients · 29% of value</div>
+        </div>
+        <div class="tier-rows">
+          <div class="drow">
+            <div class="dn">Undiagnosed / undertreated<div class="dm">0.72M · 22%</div></div>
+            <div><div class="popbar"><i style="width:52%; background:var(--cat-7);"></i></div><div class="intent"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+            <div class="dwhy"><b>Gated by diagnosis, not product.</b> Symptomatic but lost in primary care — a disease-awareness play.</div>
+            <div class="dact watch">Unlock via Dx</div>
+          </div>
+          <div class="drow">
+            <div class="dn">Moderate, stable<div class="dm">1.10M · 34%</div></div>
+            <div><div class="popbar"><i style="width:80%; background:var(--cat-1);"></i></div><div class="intent"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="dwhy"><b>Large but low-intent.</b> Controlled on conventional therapy; high step-therapy friction to escalate.</div>
+            <div class="dact mon">Monitor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      <span class="src">Source: claims segmentation; physician survey; Eugene Zhou model · dots = mean willingness-to-escalate (1–5)</span>
+      <span class="pg">08</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Revenue Forecast" description="Scenario-band revenue forecast (base/bull/bear) with peak marker, LoE cliff, assumptions rail and takeaway." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-screen-label="Revenue Forecast" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <div style="position:absolute; left:64px; right:64px; top:64px; bottom:64px; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);"><span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}</div>
+        <h1 style="font-family:var(--font-display); font-weight:400; font-size:30px; line-height:1.14; letter-spacing:-0.01em; margin:14px 0 0; max-width:50ch; color:var(--text-primary);">{{ title }}</h1>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex:none; padding-top:2px;">
+        <span style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">{{ classification }}</span>
+        <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:0.08em; color:var(--accent-text); padding:3px 9px; border:1px solid var(--accent); border-radius:999px;">{{ exhibitNo }}</span>
+      </div>
+    </div>
+    <p style="font-size:16px; line-height:1.45; color:var(--text-secondary); margin:9px 0 0; max-width:92ch;">{{ support }}</p>
+
+    <div style="margin-top:18px; flex:1; display:grid; grid-template-columns:1fr 250px; gap:36px; min-height:0;">
+      <div style="display:flex; flex-direction:column; min-width:0;">
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px;">{{ exhibitCap }}</div>
+        <div style="flex:1; min-height:0;">{{ chart }}</div>
+        <div style="display:flex; gap:16px; margin-top:6px;">
+          <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:13px; height:13px; border-radius:3px; background:var(--accent);"></span>Base case</span>
+          <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:13px; height:13px; border-radius:3px; background:var(--seq-3);"></span>Bull–bear range</span>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-text); display:flex; align-items:center; gap:9px;"><span style="width:18px; height:2px; background:var(--accent); border-radius:2px;"></span>Key assumptions</div>
+        <div style="border:1px solid var(--border-subtle); border-radius:8px; overflow:hidden;">
+          <div style="background:var(--bg-sunken); font-size:10.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); padding:8px 13px;">Base case · risk-adjusted</div>
+          <sc-for list="{{ assumptions }}" as="a" hint-placeholder-count="5">
+            <div style="display:flex; justify-content:space-between; gap:10px; padding:8px 13px; border-top:1px solid var(--border-subtle); font-size:12.5px;"><span style="color:var(--text-secondary);">{{ a.k }}</span><span style="font-family:var(--font-mono); font-weight:600; color:var(--text-primary);">{{ a.v }}</span></div>
+          </sc-for>
+        </div>
+        <div style="border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-raised); padding:12px 14px;"><div style="font-family:var(--font-mono); font-size:24px; font-weight:500; line-height:1; color:var(--accent);">{{ statValue }}</div><div style="font-size:12px; color:var(--text-secondary); margin-top:5px; line-height:1.35;">{{ statLabel }}</div></div>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:14px; margin-top:14px; background:var(--accent-soft); border-radius:8px; padding:11px 18px;">
+      <span style="font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none;">Takeaway</span>
+      <span style="font-size:15px; line-height:1.4; color:var(--text-primary); font-weight:500;">{{ takeaway }}</span>
+    </div>
+  </div>
+  <div style="position:absolute; left:64px; right:64px; bottom:26px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--border-subtle); padding-top:10px;">
+    <div style="font-family:var(--font-mono); font-size:10.5px; line-height:1.4; color:var(--text-muted);">{{ footnote }}</div>
+    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); flex:none;">{{ pageNo }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Market Model · US Net Revenue&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Base case peaks at $0.92B in 2032; the bull–bear range spans $0.73B&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;support&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Risk-adjusted to a 68% Phase III probability of success.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;years&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;number[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;base&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;number[] — $B per year&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;bull&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;number[] — $B per year&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;bear&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;number[] — $B per year&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;yMax&quot;:{&quot;editor&quot;:&quot;float&quot;,&quot;default&quot;:1.4,&quot;min&quot;:0.1,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;peakIdx&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:4,&quot;min&quot;:0,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;loeIdx&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:9,&quot;min&quot;:0,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;statValue&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;29%&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;statLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Bull-case uplift over base at peak&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;takeaway&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Even the bear case clears $0.58B peak — financeable across scenarios.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;footnote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Source · Method · Scenarios&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;classification&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Confidential&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;exhibitNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Exhibit 10&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;pageNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;15&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  buildChart(years, base, bull, bear, yMax, peakIdx, loeIdx) {
+    const W = 740, H = 330, m = { t: 20, r: 18, b: 38, l: 46 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const x = (i) => m.l + (i / (years.length - 1)) * iw;
+    const y = (v) => m.t + ih - (v / yMax) * ih;
+    const f = (n) => (+n).toFixed(1);
+    let s = "";
+    for (let v = 0; v <= yMax + 0.001; v += yMax / 7) {
+      const yy = f(y(v));
+      s += `<line x1="${m.l}" y1="${yy}" x2="${W - m.r}" y2="${yy}" stroke="var(--border-subtle)" stroke-width="1"/>`;
+      s += `<text x="${m.l - 8}" y="${(+yy + 4)}" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--text-muted)">$${v.toFixed(1)}</text>`;
+    }
+    years.forEach((yr, i) => { s += `<text x="${f(x(i))}" y="${H - m.b + 18}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-muted)">'${String(yr).slice(2)}</text>`; });
+    let band = "M";
+    bull.forEach((v, i) => band += `${i ? "L" : ""}${f(x(i))},${f(y(v))} `);
+    for (let i = bear.length - 1; i >= 0; i--) band += `L${f(x(i))},${f(y(bear[i]))} `;
+    band += "Z";
+    s += `<path d="${band}" fill="var(--seq-3)" opacity="0.40"/>`;
+    let area = "M" + f(x(0)) + "," + f(y(0)) + " ";
+    base.forEach((v, i) => area += `L${f(x(i))},${f(y(v))} `);
+    area += `L${f(x(base.length - 1))},${f(y(0))} Z`;
+    s += `<path d="${area}" fill="var(--accent)" opacity="0.12"/>`;
+    const dpath = (arr) => { let p = ""; arr.forEach((v, i) => p += `${i ? "L" : "M"}${f(x(i))},${f(y(v))} `); return p; };
+    s += `<path d="${dpath(bull)}" fill="none" stroke="var(--seq-5)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.8"/>`;
+    s += `<path d="${dpath(bear)}" fill="none" stroke="var(--seq-5)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.8"/>`;
+    s += `<path d="${dpath(base)}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+    if (peakIdx != null) {
+      s += `<line x1="${f(x(peakIdx))}" y1="${f(y(base[peakIdx]))}" x2="${f(x(peakIdx))}" y2="${f(y(0))}" stroke="var(--c-azure-600)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+      s += `<circle cx="${f(x(peakIdx))}" cy="${f(y(base[peakIdx]))}" r="5" fill="var(--c-azure-600)" stroke="#fff" stroke-width="2"/>`;
+      s += `<rect x="${f(x(peakIdx) - 44)}" y="${f(y(base[peakIdx]) - 34)}" width="88" height="22" rx="4" fill="var(--c-azure-600)"/>`;
+      s += `<text x="${f(x(peakIdx))}" y="${f(y(base[peakIdx]) - 19)}" text-anchor="middle" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="#fff">Peak $${base[peakIdx].toFixed(2)}B</text>`;
+    }
+    if (loeIdx != null) {
+      s += `<line x1="${f(x(loeIdx))}" y1="${m.t}" x2="${f(x(loeIdx))}" y2="${f(y(0))}" stroke="var(--c-stop-600)" stroke-width="1.5" stroke-dasharray="2 2" opacity="0.7"/>`;
+      s += `<rect x="${f(x(loeIdx) - 84)}" y="${m.t + 2}" width="82" height="20" rx="4" fill="#fff" stroke="var(--c-stop-600)" stroke-width="1"/>`;
+      s += `<text x="${f(x(loeIdx) - 43)}" y="${m.t + 15}" text-anchor="middle" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--c-stop-600)">LoE ${years[loeIdx]}</text>`;
+    }
+    s += `<line x1="${m.l}" y1="${f(y(0))}" x2="${W - m.r}" y2="${f(y(0))}" stroke="var(--border-default)" stroke-width="1.5"/>`;
+    return React.createElement("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "xMidYMid meet", style: { display: "block", width: "100%", height: "100%" }, dangerouslySetInnerHTML: { __html: s } });
+  }
+  renderVals() {
+    const p = this.props || {};
+    const years = (Array.isArray(p.years) && p.years.length) ? p.years : [2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2036, 2037];
+    const base = (Array.isArray(p.base) && p.base.length) ? p.base : [0.04, 0.18, 0.42, 0.71, 0.92, 0.90, 0.86, 0.80, 0.74, 0.30];
+    const bull = (Array.isArray(p.bull) && p.bull.length) ? p.bull : [0.06, 0.27, 0.62, 1.02, 1.31, 1.30, 1.26, 1.19, 1.10, 0.46];
+    const bear = (Array.isArray(p.bear) && p.bear.length) ? p.bear : [0.02, 0.10, 0.24, 0.41, 0.55, 0.58, 0.56, 0.53, 0.49, 0.20];
+    const yMax = p.yMax || 1.4;
+    const peakIdx = p.peakIdx == null ? base.indexOf(Math.max(...base)) : p.peakIdx;
+    const loeIdx = p.loeIdx == null ? years.length - 1 : p.loeIdx;
+    const assumptions = (Array.isArray(p.assumptions) && p.assumptions.length) ? p.assumptions : [
+      { k: "Peak share (advanced Tx)", v: "22%" },
+      { k: "Time to broad access", v: "24 mo" },
+      { k: "Net price / patient / yr", v: "$38K" },
+      { k: "Phase III PoS", v: "68%" },
+      { k: "Persistence (yr 2+)", v: "71%" },
+    ];
+    return {
+      theme: p.theme || "immunology",
+      eyebrow: p.eyebrow ?? "Market Model · US Net Revenue",
+      title: p.title ?? "Base case peaks at $0.92B in 2032; the bull–bear range spans $0.73B",
+      classification: p.classification ?? "Confidential",
+      exhibitNo: p.exhibitNo ?? "Exhibit 10",
+      support: p.support ?? "Risk-adjusted to a 68% Phase III probability of success. Upside is driven by faster access and higher peak share; downside by a delayed launch and step-therapy restrictions.",
+      exhibitCap: p.exhibitCap ?? "Net revenue by scenario · $B, US, risk-adjusted",
+      statValue: p.statValue ?? "29%",
+      statLabel: p.statLabel ?? "Bull-case uplift over base at peak",
+      takeaway: p.takeaway ?? "Even the bear case clears $0.58B peak — the asset is financeable across scenarios; the strategic question is how aggressively to fund access and share capture.",
+      footnote: p.footnote ?? "Source: Eugene Zhou patient-flow & pricing model · Method: bottom-up; risk-adjusted at 68% PoS · Scenarios: P10 / base / P90",
+      pageNo: p.pageNo ?? "15",
+      assumptions,
+      chart: this.buildChart(years, base, bull, bear, yMax, peakIdx, loeIdx),
+    };
+  }
+}
+</script>
+</body>
+</html>

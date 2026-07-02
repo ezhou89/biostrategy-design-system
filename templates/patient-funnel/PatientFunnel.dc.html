@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Patient Funnel" description="Epidemiology funnel — diagnosed to branded-eligible with conversions and losses. 2 layouts: vertical funnel or horizontal Sankey-lite flow." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-screen-label="Patient Funnel" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <div style="position:absolute; left:64px; right:64px; top:64px; bottom:64px; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);"><span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}</div>
+        <h1 style="font-family:var(--font-display); font-weight:400; font-size:30px; line-height:1.14; letter-spacing:-0.01em; margin:14px 0 0; max-width:46ch; color:var(--text-primary);">{{ title }}</h1>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex:none; padding-top:2px;">
+        <span style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">{{ classification }}</span>
+        <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:0.08em; color:var(--accent-text); padding:3px 9px; border:1px solid var(--accent); border-radius:999px;">{{ exhibitNo }}</span>
+      </div>
+    </div>
+    <p style="font-size:16px; line-height:1.45; color:var(--text-secondary); margin:9px 0 0; max-width:92ch;">{{ support }}</p>
+
+    <sc-if value="{{ isVertical }}" hint-placeholder-val="{{ true }}">
+    <div style="margin-top:20px; flex:1; display:grid; grid-template-columns:1fr 372px; gap:40px; min-height:0;">
+      <div style="display:flex; flex-direction:column;">
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); margin-bottom:10px;">{{ exhibitCap }}</div>
+        <div style="display:flex; flex-direction:column; flex:1; justify-content:center;">
+          <div style="display:grid; grid-template-columns:1fr 132px; align-items:center;">
+            <div style="height:50px; border-radius:5px; display:flex; align-items:center; padding:0 18px; color:#fff; background:var(--seq-6); width:100%; position:relative;"><span style="font-size:15px; font-weight:600;">Diagnosed prevalence</span><span style="position:absolute; right:14px; font-family:var(--font-mono); font-size:12px; opacity:0.8;">100%</span></div>
+            <div style="font-family:var(--font-mono); font-size:23px; font-weight:500; text-align:right; white-space:nowrap;">3.20M<span style="display:block; font-size:10.5px; color:var(--text-muted); font-weight:400; margin-top:1px;">of 3.20M</span></div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 132px; align-items:center; padding:4px 0;">
+            <span style="display:inline-flex; align-items:center; gap:9px; padding-left:18px; font-family:var(--font-mono); font-size:11.5px; color:var(--text-secondary);">↓ 72% receive any systemic treatment</span>
+            <span style="text-align:right; font-family:var(--font-mono); font-size:11.5px; font-weight:600; color:var(--c-stop-600); white-space:nowrap;">−0.90M</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 132px; align-items:center;">
+            <div style="height:50px; border-radius:5px; display:flex; align-items:center; padding:0 18px; color:#fff; background:var(--seq-5); width:72%; position:relative;"><span style="font-size:15px; font-weight:600;">Systemically treated</span><span style="position:absolute; right:14px; font-family:var(--font-mono); font-size:12px; opacity:0.8;">72%</span></div>
+            <div style="font-family:var(--font-mono); font-size:23px; font-weight:500; text-align:right; white-space:nowrap;">2.30M<span style="display:block; font-size:10.5px; color:var(--text-muted); font-weight:400; margin-top:1px;">of 3.20M</span></div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 132px; align-items:center; padding:4px 0;">
+            <span style="display:inline-flex; align-items:center; gap:9px; padding-left:18px; font-family:var(--font-mono); font-size:11.5px; color:var(--c-stop-600);">↓ 61% escalate to advanced-therapy eligibility</span>
+            <span style="text-align:right; font-family:var(--font-mono); font-size:11.5px; font-weight:600; color:var(--c-stop-600); white-space:nowrap;">−0.90M</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 132px; align-items:center;">
+            <div style="height:50px; border-radius:5px; display:flex; align-items:center; padding:0 18px; color:#fff; background:var(--seq-4); width:44%; position:relative;"><span style="font-size:15px; font-weight:600;">Advanced-therapy eligible</span><span style="position:absolute; right:14px; font-family:var(--font-mono); font-size:12px; opacity:0.8;">44%</span></div>
+            <div style="font-family:var(--font-mono); font-size:23px; font-weight:500; text-align:right; white-space:nowrap;">1.40M<span style="display:block; font-size:10.5px; color:var(--text-muted); font-weight:400; margin-top:1px;">of 3.20M</span></div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 132px; align-items:center; padding:4px 0;">
+            <span style="display:inline-flex; align-items:center; gap:9px; padding-left:18px; font-family:var(--font-mono); font-size:11.5px; color:var(--text-secondary);">↓ Realistic branded capture ceiling (access + adoption)</span>
+            <span style="text-align:right; font-family:var(--font-mono); font-size:11.5px; font-weight:600; color:var(--c-stop-600); white-space:nowrap;">−1.19M</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 132px; align-items:center;">
+            <div style="height:50px; border-radius:5px; display:flex; align-items:center; padding:0 18px; color:var(--c-ink-900); background:var(--seq-3); width:20%; position:relative;"><span style="font-size:15px; font-weight:600;">Branded-eligible (SOM)</span><span style="position:absolute; right:14px; font-family:var(--font-mono); font-size:12px; opacity:0.8;">7%</span></div>
+            <div style="font-family:var(--font-mono); font-size:23px; font-weight:500; text-align:right; white-space:nowrap;">210K<span style="display:block; font-size:10.5px; color:var(--text-muted); font-weight:400; margin-top:1px;">of 3.20M</span></div>
+          </div>
+        </div>
+        <div style="font-family:var(--font-sans); font-size:11.5px; color:var(--text-muted); font-style:italic; margin-top:8px;">▸ {{ readNote }}</div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div style="font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-text); display:flex; align-items:center; gap:9px;"><span style="width:18px; height:2px; background:var(--accent); border-radius:2px;"></span>What this means</div>
+        <sc-for list="{{ findings }}" as="f" hint-placeholder-count="3">
+          <div style="display:grid; grid-template-columns:22px 1fr; gap:11px; align-items:start;"><span style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--accent); line-height:1.5;">{{ f.mk }}</span><span style="font-size:13.5px; line-height:1.46; color:var(--text-primary);">{{ f.text }}</span></div>
+        </sc-for>
+        <div style="border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-raised); padding:13px 15px;"><div style="font-family:var(--font-mono); font-size:27px; font-weight:500; letter-spacing:-0.01em; line-height:1; color:var(--accent);">{{ statValue }}</div><div style="font-size:12.5px; color:var(--text-secondary); margin-top:6px; line-height:1.35;">{{ statLabel }}</div></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isHorizontal }}" hint-placeholder-val="{{ true }}">
+    <div style="margin-top:16px; flex:1; display:flex; flex-direction:column; min-height:0;">
+      <div style="font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted);">{{ exhibitCap }}</div>
+      <div style="flex:1; min-height:0; display:flex; align-items:center;">{{ sankey }}</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr 158px; gap:22px; align-items:center; margin-top:6px;">
+        <sc-for list="{{ findings }}" as="f" hint-placeholder-count="3">
+          <div style="display:grid; grid-template-columns:20px 1fr; gap:9px; align-items:start;"><span style="font-family:var(--font-mono); font-size:11.5px; font-weight:700; color:var(--accent); line-height:1.5;">{{ f.mk }}</span><span style="font-size:12.5px; line-height:1.42; color:var(--text-primary);">{{ f.text }}</span></div>
+        </sc-for>
+        <div style="border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-raised); padding:11px 14px; justify-self:end; width:100%;"><div style="font-family:var(--font-mono); font-size:24px; font-weight:500; line-height:1; color:var(--accent);">{{ statValue }}</div><div style="font-size:11.5px; color:var(--text-secondary); margin-top:5px; line-height:1.3;">{{ statLabel }}</div></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isSankey }}" hint-placeholder-val="{{ true }}">
+    <div style="margin-top:16px; flex:1; display:flex; flex-direction:column; min-height:0;">
+      <div style="font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted);">{{ exhibitCap }}</div>
+      <div style="flex:1; min-height:0; display:flex; align-items:center;">{{ realSankey }}</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr 158px; gap:22px; align-items:center; margin-top:6px;">
+        <sc-for list="{{ findings }}" as="f" hint-placeholder-count="3">
+          <div style="display:grid; grid-template-columns:20px 1fr; gap:9px; align-items:start;"><span style="font-family:var(--font-mono); font-size:11.5px; font-weight:700; color:var(--accent); line-height:1.5;">{{ f.mk }}</span><span style="font-size:12.5px; line-height:1.42; color:var(--text-primary);">{{ f.text }}</span></div>
+        </sc-for>
+        <div style="border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-raised); padding:11px 14px; justify-self:end; width:100%;"><div style="font-family:var(--font-mono); font-size:24px; font-weight:500; line-height:1; color:var(--accent);">{{ statValue }}</div><div style="font-size:11.5px; color:var(--text-secondary); margin-top:5px; line-height:1.3;">{{ statLabel }}</div></div>
+      </div>
+    </div>
+    </sc-if>
+
+    <div style="display:flex; align-items:center; gap:14px; margin-top:16px; background:var(--accent-soft); border-radius:8px; padding:13px 18px;">
+      <span style="font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none;">Takeaway</span>
+      <span style="font-size:15.5px; line-height:1.4; color:var(--text-primary); font-weight:500;">{{ takeaway }}</span>
+    </div>
+  </div>
+  <div style="position:absolute; left:64px; right:64px; bottom:26px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--border-subtle); padding-top:10px;">
+    <div style="font-family:var(--font-mono); font-size:10.5px; line-height:1.4; color:var(--text-muted);">{{ footnote }}</div>
+    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); flex:none;">{{ pageNo }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Vertical funnel&quot;,&quot;options&quot;:[&quot;Vertical funnel&quot;,&quot;Horizontal flow&quot;,&quot;Sankey diagram&quot;],&quot;tsType&quot;:&quot;\&quot;Vertical funnel\&quot; | \&quot;Horizontal flow\&quot; | \&quot;Sankey diagram\&quot;&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Epidemiology · US Patient Flow&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Only 7% of diagnosed patients are realistically branded-eligible today&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;support&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Of 3.2M diagnosed US patients, two-thirds fall out before advanced therapy.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;stages&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ label: string; value: number; valueLabel: string; conv?: string; loss?: string; chipNote?: string; big?: boolean }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;findings&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ mk: string; text: string }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;statValue&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;+70K&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;statLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Branded-eligible patients added per +5pp escalation lift&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;takeaway&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;This is a market-shaping opportunity, not a share-stealing one — value is created by widening the funnel, not fighting incumbents over the existing pool.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;classification&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Confidential&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;exhibitNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Exhibit 4&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;exhibitCap&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;readNote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Bar width = share of top of funnel; red figures = patients lost at each transition&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;footnote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Source: SEER 2024; IQVIA claims 2022–24; Eugene Zhou patient-flow model · Method: bottom-up, US only · n = 4,210 charts&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;pageNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;07&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  buildRealSankey(stages, top) {
+    const n = stages.length;
+    const W = 1152, nodeW = 20, Ttop = 30, maxH = 208, gapV = 24;
+    const scale = maxH / top;
+    const h = (v) => Math.max(v * scale, 3);
+    const colX = []; for (let i = 0; i < n; i++) colX.push(Math.round(i * (W - nodeW) / (n - 1)));
+    const seq = ["var(--seq-6)", "var(--seq-5)", "var(--seq-4)", "var(--seq-3)", "var(--seq-2)"];
+    const band = (sx, sTop, sBot, tx, tTop, tBot) => {
+      const mx = (sx + tx) / 2;
+      return `M${sx},${sTop.toFixed(1)} C${mx},${sTop.toFixed(1)} ${mx},${tTop.toFixed(1)} ${tx},${tTop.toFixed(1)} L${tx},${tBot.toFixed(1)} C${mx},${tBot.toFixed(1)} ${mx},${sBot.toFixed(1)} ${sx},${sBot.toFixed(1)} Z`;
+    };
+    let ribbons = "", sinks = "", nodes = "", labels = "";
+    for (let i = 0; i < n - 1; i++) {
+      const rH = h(stages[i + 1].value);
+      const lossVal = stages[i].value - stages[i + 1].value;
+      const lH = h(lossVal);
+      const sx = colX[i] + nodeW, tx = colX[i + 1];
+      // retained ribbon (top slot -> next node top)
+      ribbons += `<path d="${band(sx, Ttop, Ttop + rH, tx, Ttop, Ttop + rH)}" fill="var(--accent)" fill-opacity="0.24"/>`;
+      // loss ribbon (below retained slot -> sink below next node)
+      const sTop = Ttop + rH, sBot = Ttop + rH + lH;
+      const sinkTop = Ttop + rH + gapV, sinkBot = sinkTop + lH;
+      ribbons += `<path d="${band(sx, sTop, sBot, tx, sinkTop, sinkBot)}" fill="var(--c-stop-600)" fill-opacity="0.13"/>`;
+      // sink node
+      sinks += `<rect x="${colX[i + 1]}" y="${sinkTop.toFixed(1)}" width="${nodeW}" height="${lH.toFixed(1)}" rx="2" fill="var(--text-muted)" fill-opacity="0.55"/>`;
+      // sink label (below sink)
+      const lx = colX[i + 1], ly = sinkBot + 15;
+      labels += `<text x="${lx}" y="${ly}" font-family="var(--font-mono)" font-size="12.5" font-weight="600" fill="var(--c-stop-600)">${this.esc(stages[i].loss || "")}</text>`;
+      labels += `<text x="${lx}" y="${ly + 15}" font-family="var(--font-sans)" font-size="10.5" fill="var(--text-secondary)">${this.esc(stages[i].chipNote || "")}</text>`;
+    }
+    // retained nodes + top labels
+    stages.forEach((st, i) => {
+      const nh = h(st.value), pct = Math.round(st.value / top * 100) + "%";
+      nodes += `<rect x="${colX[i]}" y="${Ttop}" width="${nodeW}" height="${nh.toFixed(1)}" rx="2" fill="${seq[i] || "var(--seq-2)"}"/>`;
+      labels += `<text x="${colX[i]}" y="${Ttop - 15}" font-family="var(--font-mono)" font-size="17" font-weight="500" fill="var(--text-primary)">${this.esc(st.valueLabel)}</text>`;
+      labels += `<text x="${colX[i] + String(st.valueLabel).length * 10 + 7}" y="${Ttop - 15}" font-family="var(--font-mono)" font-size="11" fill="var(--text-muted)">${pct}</text>`;
+      labels += `<text x="${colX[i]}" y="${Ttop - 2}" font-family="var(--font-sans)" font-size="11.5" font-weight="600" fill="var(--text-secondary)">${this.esc(st.label)}</text>`;
+    });
+    const s = ribbons + sinks + nodes + labels;
+    return React.createElement("svg", { viewBox: `0 0 ${W} 320`, preserveAspectRatio: "xMidYMid meet", style: { display: "block", width: "100%", height: "100%" }, dangerouslySetInnerHTML: { __html: s } });
+  }
+
+  buildSankey(stages, top) {
+    const W = 1152, Ttop = 42, maxH = 150, nw = 134, minVis = 16;
+    const n = stages.length;
+    const gap = n > 1 ? (W - n * nw) / (n - 1) : 0;
+    const xs = []; for (let i = 0; i < n; i++) xs.push(Math.round(i * (nw + gap)));
+    const H = (v) => Math.max(v / top * maxH, minVis);
+    const seq = ["var(--seq-6)", "var(--seq-5)", "var(--seq-4)", "var(--seq-3)", "var(--seq-2)"];
+    const chipY = 214, chipH = 40, chipW = 152;
+    let s = "";
+    // retained ribbons (top-aligned)
+    for (let i = 0; i < n - 1; i++) {
+      const h = H(stages[i + 1].value);
+      s += `<rect x="${xs[i] + nw}" y="${Ttop}" width="${xs[i + 1] - (xs[i] + nw)}" height="${h.toFixed(1)}" fill="var(--accent)" fill-opacity="0.13"/>`;
+    }
+    // loss wedges + chips
+    for (let i = 0; i < n - 1; i++) {
+      if (!stages[i].loss) continue;
+      const yTop = Ttop + H(stages[i + 1].value), yBot = Ttop + H(stages[i].value);
+      if (yBot - yTop < 1) continue;
+      const xEdge = xs[i] + nw, xc = xEdge + (xs[i + 1] - xEdge) * 0.52;
+      const cx0 = xc - chipW / 2, cx1 = xc + chipW / 2;
+      s += `<path d="M ${xEdge} ${yTop.toFixed(1)} L ${xEdge} ${yBot.toFixed(1)} L ${cx1.toFixed(1)} ${chipY} L ${cx0.toFixed(1)} ${chipY} Z" fill="var(--text-muted)" fill-opacity="0.15"/>`;
+      s += `<rect x="${cx0.toFixed(1)}" y="${chipY}" width="${chipW}" height="${chipH}" rx="6" fill="var(--bg-raised)" stroke="var(--border-subtle)"/>`;
+      s += `<text x="${xc.toFixed(1)}" y="${chipY + 17}" text-anchor="middle" font-family="var(--font-mono)" font-size="13.5" font-weight="600" fill="var(--c-stop-600)">${this.esc(stages[i].loss)}</text>`;
+      s += `<text x="${xc.toFixed(1)}" y="${chipY + 32}" text-anchor="middle" font-family="var(--font-sans)" font-size="10" fill="var(--text-secondary)">${this.esc(stages[i].chipNote || "")}</text>`;
+    }
+    // nodes + labels
+    stages.forEach((st, i) => {
+      const h = H(st.value), pct = Math.round(st.value / top * 100) + "%";
+      s += `<rect x="${xs[i]}" y="${Ttop}" width="${nw}" height="${h.toFixed(1)}" rx="4" fill="${seq[i] || "var(--seq-2)"}"/>`;
+      s += `<text x="${xs[i]}" y="16" font-family="var(--font-mono)" font-size="19" font-weight="500" fill="var(--text-primary)">${this.esc(st.valueLabel)}</text>`;
+      s += `<text x="${xs[i] + String(st.valueLabel).length * 11 + 8}" y="16" font-family="var(--font-mono)" font-size="11.5" fill="var(--text-muted)">${pct}</text>`;
+      s += `<text x="${xs[i]}" y="33" font-family="var(--font-sans)" font-size="12" font-weight="600" fill="var(--text-secondary)">${this.esc(st.label)}</text>`;
+      if (h > 30) s += `<text x="${xs[i] + nw / 2}" y="${(Ttop + h / 2 + 5).toFixed(1)}" text-anchor="middle" font-family="var(--font-mono)" font-size="12.5" font-weight="600" fill="${i >= 3 ? "var(--c-ink-900)" : "#fff"}" opacity="0.85">${pct}</text>`;
+    });
+    return React.createElement("svg", { viewBox: `0 0 ${W} ${chipY + chipH + 6}`, preserveAspectRatio: "xMidYMid meet", style: { display: "block", width: "100%", height: "100%" }, dangerouslySetInnerHTML: { __html: s } });
+  }
+
+  renderVals() {
+    const p = this.props || {};
+    const variant = p.variant || "Vertical funnel";
+    const isHorizontal = variant === "Horizontal flow";
+    const isSankey = variant === "Sankey diagram";
+    const stages = (Array.isArray(p.stages) && p.stages.length) ? p.stages : [
+      { label: "Diagnosed prevalence", value: 3200000, valueLabel: "3.20M", conv: "72% receive any systemic treatment", loss: "−0.90M", chipNote: "No systemic treatment" },
+      { label: "Systemically treated", value: 2300000, valueLabel: "2.30M", conv: "61% escalate to advanced-therapy eligibility", loss: "−0.90M", big: true, chipNote: "Not escalated to advanced Rx" },
+      { label: "Advanced-therapy eligible", value: 1400000, valueLabel: "1.40M", conv: "Realistic branded capture ceiling (access + adoption)", loss: "−1.19M", chipNote: "Access + adoption ceiling" },
+      { label: "Branded-eligible (SOM)", value: 210000, valueLabel: "210K" },
+    ];
+    const findings = (Array.isArray(p.findings) && p.findings.length) ? p.findings : [
+      { mk: "01", text: "The largest controllable loss is the escalation step — a policy and referral gate, not a biology gate." },
+      { mk: "02", text: "Median time from diagnosis to advanced therapy is 3.2 years, compounding the drop-off." },
+      { mk: "03", text: "Each +5pp lift in the escalation rate adds ~70K branded-eligible patients." },
+    ];
+    const top = stages[0] ? stages[0].value : 1;
+    return {
+      theme: p.theme || "immunology",
+      variant,
+      isVertical: !isHorizontal && !isSankey,
+      isHorizontal,
+      isSankey,
+      eyebrow: p.eyebrow ?? "Epidemiology · US Patient Flow",
+      title: p.title ?? "Only 7% of diagnosed patients are realistically branded-eligible today",
+      classification: p.classification ?? "Confidential",
+      exhibitNo: p.exhibitNo ?? "Exhibit 4",
+      support: p.support ?? "Of 3.2M diagnosed US patients, two-thirds fall out before advanced therapy. The largest drop-off is the escalation step — gated by step-therapy rules and referral inertia, not clinical eligibility.",
+      exhibitCap: p.exhibitCap ?? ((isHorizontal || isSankey)
+        ? "Patient flow — diagnosed → branded-eligible · patients (US) · band height = cohort size"
+        : "Patient funnel — diagnosed to branded-eligible · patients (US)"),
+      readNote: p.readNote ?? "Bar width = share of top of funnel; red figures = patients lost at each transition",
+      statValue: p.statValue ?? "+70K",
+      statLabel: p.statLabel ?? ((isHorizontal || isSankey) ? "Branded-eligible added per +5pp escalation lift" : "Branded-eligible patients added per +5pp escalation lift"),
+      takeaway: p.takeaway ?? "This is a market-shaping opportunity, not a share-stealing one — value is created by widening the funnel, not fighting incumbents over the existing pool.",
+      footnote: p.footnote ?? "Source: SEER 2024; IQVIA claims 2022–24; Eugene Zhou patient-flow model · Method: bottom-up, US only · n = 4,210 charts",
+      pageNo: p.pageNo ?? "07",
+      findings,
+      sankey: this.buildSankey(stages, top),
+      realSankey: this.buildRealSankey(stages, top),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="design_doc_mode" content="canvas">
+<title>Target Product Profile — Narrative Explorations</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin:0; background:#20303a; font-family:var(--font-sans); }
+  .frame { position:absolute; width:1280px; height:720px; background:var(--bg-page);
+    color:var(--text-primary); overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  .pad { position:absolute; inset:56px 64px 52px; display:flex; flex-direction:column; }
+  .eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); }
+  .eyebrow::before { content:""; width:24px; height:3px; border-radius:2px; background:var(--accent); }
+  .h1 { font-family:var(--font-display); font-weight:400; font-size:27px; line-height:1.15;
+    letter-spacing:-.01em; margin:11px 0 0; max-width:60ch; }
+  .h1 b { font-weight:600; color:var(--accent-text); }
+  .sub { font-size:14.5px; line-height:1.45; color:var(--text-secondary); margin:7px 0 0; max-width:98ch; }
+  .badge-tag { position:absolute; top:56px; right:64px; font-family:var(--font-mono); font-size:10.5px;
+    font-weight:600; letter-spacing:.08em; color:var(--accent-text); padding:3px 9px;
+    border:1px solid var(--accent); border-radius:999px; }
+  .vlabel { position:absolute; top:-30px; left:0; font-family:var(--font-mono); font-size:13px;
+    color:#9fb0ba; letter-spacing:.04em; }
+  .vnote { position:absolute; top:-30px; left:280px; font-family:var(--font-mono); font-size:12px;
+    color:#6f828d; letter-spacing:.02em; }
+  .takeaway { display:flex; align-items:center; gap:14px; background:var(--accent-soft); border-radius:8px;
+    padding:12px 18px; }
+  .takeaway .lab { font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.12em;
+    text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none; }
+  .takeaway .txt { font-size:14.5px; line-height:1.4; font-weight:500; }
+  .takeaway .txt b { color:var(--accent-text); }
+  .foot { position:absolute; left:64px; right:64px; bottom:20px; display:flex; justify-content:space-between;
+    align-items:center; border-top:1px solid var(--border-subtle); padding-top:10px; }
+  .foot .src { font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted); }
+  .foot .pg { font-family:var(--font-mono); font-size:11px; color:var(--text-muted); }
+  .mono { font-family:var(--font-mono); }
+</style>
+</head>
+<body data-brand="meridian" data-theme="immunology">
+
+<!-- ============ FRAME A — SCORED COMPARISON TABLE (current, fixed) ============ -->
+<div class="frame" style="left:80px; top:120px;">
+  <div class="vlabel">A · Scored comparison table</div>
+  <div class="vnote">current pattern — attribute rows, RAG dots vs each rival</div>
+  <div class="badge-tag">Exhibit 9</div>
+  <div class="pad">
+    <div class="eyebrow">Target Product Profile</div>
+    <h1 class="h1">MB-101 <b>meets or beats target on every attribute except access</b> — the one to build</h1>
+    <div id="A_table" style="margin-top:18px;"></div>
+    <div style="display:flex; gap:16px; margin-top:13px;">
+      <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:9px;height:9px;border-radius:999px;background:var(--c-go-600);"></span>Meets / beats target</span>
+      <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:9px;height:9px;border-radius:999px;background:var(--c-caution-600);"></span>Partial</span>
+      <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:9px;height:9px;border-radius:999px;background:var(--c-stop-600);"></span>Below target</span>
+    </div>
+    <div class="takeaway" style="margin-top:auto;">
+      <span class="lab">Takeaway</span>
+      <span class="txt">The profile is competitive on clinical and convenience; <b>the gap to close is access</b> — formulary parity is the priority pre-launch workstream.</span>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Source: TPP vs labels &amp; Phase III data; Eugene Zhou assessment</span><span class="pg">10</span></div>
+</div>
+
+<!-- ============ FRAME B — DIFFERENTIATION LADDER ============ -->
+<div class="frame" style="left:1520px; top:120px;">
+  <div class="vlabel">B · Differentiation ladder</div>
+  <div class="vnote">attributes ranked by strategic weight; our position vs the market benchmark</div>
+  <div class="badge-tag">Exhibit 9</div>
+  <div class="pad">
+    <div class="eyebrow">Target Product Profile</div>
+    <h1 class="h1">We win on <b>the attributes that carry the most weight</b> — and concede only the lowest</h1>
+    <div id="B_ladder" style="flex:1; margin-top:20px; display:flex; flex-direction:column; justify-content:center;"></div>
+    <div class="takeaway" style="margin-top:6px;">
+      <span class="lab">Takeaway</span>
+      <span class="txt">Advantage is <b>concentrated where it counts</b>: the three highest-weight attributes are all wins. Route parity is an acceptable trade.</span>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Source: TPP vs market benchmark (SoC); attribute weights from payer &amp; KOL research</span><span class="pg">10</span></div>
+</div>
+
+<!-- ============ FRAME C — TPP RADAR OVERLAY ============ -->
+<div class="frame" style="left:2960px; top:120px;">
+  <div class="vlabel">C · Profile envelope (radar)</div>
+  <div class="vnote">our polygon vs standard of care, against the target-minimum ring</div>
+  <div class="badge-tag">Exhibit 9</div>
+  <div class="pad">
+    <div class="eyebrow">Target Product Profile</div>
+    <h1 class="h1">Our profile <b>envelopes the standard of care</b> and clears the target on every axis but one</h1>
+    <div style="flex:1; display:grid; grid-template-columns:1fr 300px; gap:30px; min-height:0; margin-top:8px;">
+      <div id="C_radar" style="position:relative; display:flex; align-items:center; justify-content:center;"></div>
+      <div id="C_legend" style="align-self:center;"></div>
+    </div>
+    <div class="takeaway" style="margin-top:4px;">
+      <span class="lab">Takeaway</span>
+      <span class="txt">The shape tells the story: <b>bigger everywhere that matters clinically</b>, with the single dent — access — the workstream to close.</span>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Source: normalized attribute scores (0–100) vs target-minimum threshold</span><span class="pg">10</span></div>
+</div>
+
+<!-- ============ FRAME D — HEAD-TO-HEAD SCOREBOARD ============ -->
+<div class="frame" style="left:4400px; top:120px;">
+  <div class="vlabel">D · Head-to-head verdict</div>
+  <div class="vnote">us vs the one rival that matters; win / tie / lag per attribute + tally</div>
+  <div class="badge-tag">Exhibit 9</div>
+  <div class="pad">
+    <div class="eyebrow">Target Product Profile</div>
+    <h1 class="h1">Head-to-head vs the standard of care: <b>four wins, one tie</b> — and one gap we already know</h1>
+    <div id="D_h2h" style="flex:1; margin-top:16px; display:flex; flex-direction:column;"></div>
+    <div class="takeaway" style="margin-top:6px;">
+      <span class="lab">Takeaway</span>
+      <span class="txt">On a like-for-like switch decision, <b>there is no attribute where a prescriber trades down</b> — the clinical case to switch is unambiguous.</span>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Source: MB-101 TPP vs Incumbent A label &amp; Phase III; blinded to price</span><span class="pg">10</span></div>
+</div>
+
+<script>
+/* ===================== SHARED DATA ===================== */
+// rating: win = meets/beats target, tie = parity, lag = below target
+// ours vs market benchmark (standard of care); score 0-100 for radar
+const ATTRS = [
+  { attr:"Efficacy (PASI 90)", weight:5, ours:"≥65%", oursR:"win",  soc:"62%",           socR:"tie", target:60, oursScore:82, socScore:74 },
+  { attr:"Dosing interval",    weight:5, ours:"Q12W",     oursR:"win",  soc:"Q8W",           socR:"tie", target:70, oursScore:90, socScore:62 },
+  { attr:"Safety / label",     weight:4, ours:"Clean",    oursR:"win",  soc:"Clean",         socR:"tie", target:70, oursScore:85, socScore:78 },
+  { attr:"Onset",              weight:3, ours:"≤12 wks", oursR:"win", soc:"12 wks",     socR:"tie", target:65, oursScore:78, socScore:70 },
+  { attr:"Route",              weight:2, ours:"SC auto-inj", oursR:"tie", soc:"SC",          socR:"tie", target:60, oursScore:72, socScore:72 },
+  { attr:"Access position",    weight:5, ours:"Parity",   oursR:"lag",  soc:"Preferred",     socR:"win", target:75, oursScore:52, socScore:80 },
+];
+const COL = { win:"var(--c-go-600)", tie:"var(--c-caution-600)", lag:"var(--c-stop-600)" };
+const COLSOFT = { win:"var(--c-go-100)", tie:"var(--c-caution-100)", lag:"var(--c-stop-100)" };
+const el = (t,a,p)=>{ const e=document.createElementNS('http://www.w3.org/2000/svg',t); for(const k in a) e.setAttribute(k,a[k]); if(p)p.appendChild(e); return e; };
+
+/* ===================== A — SCORED TABLE ===================== */
+(function(){
+  const wrap = document.getElementById('A_table');
+  const cols = '30% 1fr 1fr 1fr';
+  const dot = r => `<span style="width:9px;height:9px;border-radius:999px;background:${COL[r]};flex:none;"></span>`;
+  let html = `<div style="display:grid;grid-template-columns:${cols};padding:0 0 9px;align-items:end;border-bottom:1.5px solid var(--border-strong);">
+    <div style="font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);padding-left:4px;">Attribute</div>
+    <div style="padding-left:14px;"><div style="font-size:14px;font-weight:700;color:var(--accent-text);">MB-101</div><div class="mono" style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">Target</div></div>
+    <div style="padding-left:14px;"><div style="font-size:14px;font-weight:600;">Incumbent A</div><div class="mono" style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">Approved</div></div>
+    <div style="padding-left:14px;"><div style="font-size:14px;font-weight:600;">Oral TYK2</div><div class="mono" style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">Phase III</div></div>
+  </div>`;
+  const third = ["Oral QD:lag","48%:lag","Boxed:lag","16 wks:tie","Oral:win","Unknown:tie"];
+  ATTRS.forEach((r,i)=>{
+    const [t3,r3] = third[i].split(':');
+    html += `<div style="display:grid;grid-template-columns:${cols};align-items:center;padding:10px 0;border-bottom:1px solid var(--border-subtle);">
+      <div style="font-size:13px;font-weight:600;padding-left:4px;">${r.attr}</div>
+      <div style="padding-left:14px;display:flex;align-items:center;gap:9px;">${dot(r.oursR)}<span style="font-size:13px;font-weight:600;">${r.ours}</span></div>
+      <div style="padding-left:14px;display:flex;align-items:center;gap:9px;">${dot(r.socR)}<span style="font-size:13px;color:var(--text-secondary);">${r.soc}</span></div>
+      <div style="padding-left:14px;display:flex;align-items:center;gap:9px;">${dot(r3)}<span style="font-size:13px;color:var(--text-secondary);">${t3}</span></div>
+    </div>`;
+  });
+  wrap.innerHTML = html;
+})();
+
+/* ===================== B — DIFFERENTIATION LADDER ===================== */
+(function(){
+  const wrap = document.getElementById('B_ladder');
+  const rows = [...ATTRS].sort((a,b)=> b.weight - a.weight);
+  // scale: benchmark (soc) at center-ish; plot ours relative. Use oursScore & socScore 0-100.
+  rows.forEach(r=>{
+    const adv = r.oursScore - r.socScore; // + = we lead
+    const row = document.createElement('div');
+    row.style.cssText = 'display:grid;grid-template-columns:186px 1fr 66px;align-items:center;gap:16px;padding:7px 0;';
+    // weight pips
+    const pips = Array.from({length:5},(_,k)=>`<span style="width:5px;height:5px;border-radius:999px;background:${k<r.weight?'var(--accent)':'var(--c-mist-200)'}"></span>`).join('');
+    // track: center line = benchmark; bar extends left(red)/right(green)
+    const half = 50; // % half-width
+    const mag = Math.min(Math.abs(adv), 40) / 40 * half; // px-independent %
+    const lead = adv >= 0;
+    const barColor = lead ? 'var(--c-go-600)' : 'var(--c-stop-600)';
+    const track = `<div style="position:relative;height:26px;">
+      <div style="position:absolute;left:0;right:0;top:50%;height:1px;background:var(--border-subtle);"></div>
+      <div style="position:absolute;left:50%;top:2px;bottom:2px;width:1.5px;background:var(--border-strong);transform:translateX(-50%);"></div>
+      <div style="position:absolute;top:50%;height:11px;transform:translateY(-50%);border-radius:3px;background:${barColor};
+        ${lead? `left:50%;width:${mag}%;` : `right:50%;width:${mag}%;`}"></div>
+      <div title="market benchmark" style="position:absolute;left:50%;top:50%;width:11px;height:11px;border-radius:999px;background:var(--bg-page);border:2px solid var(--text-secondary);transform:translate(-50%,-50%);"></div>
+    </div>`;
+    const advTxt = (lead?'+':'') + adv;
+    row.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:3px;">
+        <span style="font-size:13px;font-weight:600;">${r.attr}</span>
+        <span style="display:flex;gap:3px;align-items:center;">${pips}</span>
+      </div>
+      ${track}
+      <span class="mono" style="font-size:13px;font-weight:600;text-align:right;color:${lead?'var(--c-go-700)':'var(--c-stop-700)'};">${advTxt}</span>`;
+    wrap.appendChild(row);
+  });
+  // axis caption
+  const cap = document.createElement('div');
+  cap.style.cssText = 'display:grid;grid-template-columns:186px 1fr 66px;gap:16px;margin-top:6px;';
+  cap.innerHTML = `<span></span><div style="display:flex;justify-content:space-between;" class="mono">
+    <span style="font-size:10px;color:var(--c-stop-700);text-transform:uppercase;letter-spacing:.06em;">◀ behind benchmark</span>
+    <span style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;">standard of care</span>
+    <span style="font-size:10px;color:var(--c-go-700);text-transform:uppercase;letter-spacing:.06em;">ahead ▶</span></div><span></span>`;
+  wrap.appendChild(cap);
+})();
+
+/* ===================== C — RADAR OVERLAY ===================== */
+(function(){
+  const host = document.getElementById('C_radar');
+  const W=430, H=356, cx=W/2, cy=172, R=118;
+  const svg = el('svg',{viewBox:`0 0 ${W} ${H}`, style:'width:100%; max-height:322px;'}, host);
+  const N = ATTRS.length;
+  const ang = i => (-Math.PI/2) + i*(2*Math.PI/N);
+  const pt = (i,r)=>[cx + Math.cos(ang(i))*r, cy + Math.sin(ang(i))*r];
+  // rings
+  [0.25,0.5,0.75,1].forEach(f=>{
+    let d='';
+    for(let i=0;i<N;i++){ const [x,y]=pt(i,R*f); d += (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1); }
+    el('path',{d:d+'Z', fill:'none', stroke:'var(--border-subtle)', 'stroke-width':1}, svg);
+  });
+  // spokes + labels
+  ATTRS.forEach((a,i)=>{
+    const [x,y]=pt(i,R); el('line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'var(--border-subtle)','stroke-width':1},svg);
+    const [lx,ly]=pt(i,R+22);
+    const t=el('text',{x:lx.toFixed(1),y:ly.toFixed(1),'font-size':10.5,'font-weight':600,fill:'var(--text-secondary)','text-anchor': Math.abs(lx-cx)<12?'middle':(lx>cx?'start':'end'),'dominant-baseline':'middle'},svg);
+    t.textContent = a.attr.replace(/ \(.*\)/,'');
+  });
+  const poly = (key,color,fill,w,dash)=>{
+    let d='';
+    ATTRS.forEach((a,i)=>{ const [x,y]=pt(i, R*(a[key]/100)); d += (i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1); });
+    el('path',{d:d+'Z', fill:fill, stroke:color, 'stroke-width':w, ...(dash?{'stroke-dasharray':dash}:{}) }, svg);
+    if(!dash) ATTRS.forEach((a,i)=>{ const [x,y]=pt(i,R*(a[key]/100)); el('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:3,fill:color},svg); });
+  };
+  // target-minimum ring (threshold)
+  let dt=''; ATTRS.forEach((a,i)=>{ const [x,y]=pt(i,R*(a.target/100)); dt+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1); });
+  el('path',{d:dt+'Z', fill:'none', stroke:'var(--text-muted)','stroke-width':1.5,'stroke-dasharray':'4 4'},svg);
+  poly('socScore','var(--text-secondary)','none',1.75);
+  poly('oursScore','var(--accent)','color-mix(in srgb, var(--accent) 16%, transparent)',2.25);
+
+  const leg = document.getElementById('C_legend');
+  leg.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;gap:11px;align-items:flex-start;"><span style="width:22px;height:11px;border-radius:2px;background:color-mix(in srgb, var(--accent) 22%, transparent);border:2px solid var(--accent);flex:none;margin-top:2px;"></span><div><div style="font-size:13.5px;font-weight:700;color:var(--accent-text);">MB-101</div><div style="font-size:11.5px;color:var(--text-muted);">our target product profile</div></div></div>
+      <div style="display:flex;gap:11px;align-items:flex-start;"><span style="width:22px;height:0;border-top:2px solid var(--text-secondary);flex:none;margin-top:8px;"></span><div><div style="font-size:13.5px;font-weight:600;">Incumbent A</div><div style="font-size:11.5px;color:var(--text-muted);">standard of care</div></div></div>
+      <div style="display:flex;gap:11px;align-items:flex-start;"><span style="width:22px;height:0;border-top:2px dashed var(--text-muted);flex:none;margin-top:8px;"></span><div><div style="font-size:13.5px;font-weight:600;">Target minimum</div><div style="font-size:11.5px;color:var(--text-muted);">must clear to compete</div></div></div>
+    </div>
+    <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--border-subtle);font-size:12px;line-height:1.5;color:var(--text-secondary);">Beyond the dashed ring = <b style="color:var(--text-primary);">margin above the bar</b>. The one axis inside a rival's is <b style="color:var(--c-stop-700);">access</b>.</div>`;
+})();
+
+/* ===================== D — HEAD-TO-HEAD SCOREBOARD ===================== */
+(function(){
+  const wrap = document.getElementById('D_h2h');
+  const verdict = { win:'WIN', tie:'TIE', lag:'LAG' };
+  let wins=0,ties=0,lags=0;
+  ATTRS.forEach(r=>{ if(r.oursR==='win')wins++; else if(r.oursR==='tie')ties++; else lags++; });
+  const head = document.createElement('div');
+  head.style.cssText='display:grid;grid-template-columns:1fr 128px 1fr;align-items:center;padding-bottom:9px;border-bottom:1.5px solid var(--border-strong);';
+  head.innerHTML = `
+    <div style="text-align:right;padding-right:18px;"><div style="font-size:15px;font-weight:700;color:var(--accent-text);">MB-101</div><div class="mono" style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">our asset</div></div>
+    <div style="text-align:center;font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;" class="mono">attribute</div>
+    <div style="padding-left:18px;"><div style="font-size:15px;font-weight:600;">Incumbent A</div><div class="mono" style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">standard of care</div></div>`;
+  wrap.appendChild(head);
+  ATTRS.forEach(r=>{
+    const winLeft = r.oursR!=='lag';
+    const row = document.createElement('div');
+    row.style.cssText='display:grid;grid-template-columns:1fr 128px 1fr;align-items:center;padding:9px 0;border-bottom:1px solid var(--border-subtle);';
+    row.innerHTML = `
+      <div style="text-align:right;padding-right:18px;display:flex;align-items:center;justify-content:flex-end;gap:10px;">
+        <span style="font-size:14px;font-weight:${winLeft?700:500};color:${winLeft?'var(--text-primary)':'var(--text-muted)'};">${r.ours}</span>
+        ${winLeft?'<span style="width:6px;height:16px;border-radius:2px;background:var(--c-go-600);"></span>':'<span style="width:6px;height:16px;"></span>'}
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">${r.attr}</div>
+        <span class="mono" style="font-size:10px;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:999px;color:${COL[r.oursR]};background:${COLSOFT[r.oursR]};">${verdict[r.oursR]}</span>
+      </div>
+      <div style="padding-left:18px;display:flex;align-items:center;gap:10px;">
+        ${!winLeft?'<span style="width:6px;height:16px;border-radius:2px;background:var(--c-go-600);"></span>':'<span style="width:6px;height:16px;"></span>'}
+        <span style="font-size:14px;font-weight:${!winLeft?700:500};color:${!winLeft?'var(--text-primary)':'var(--text-muted)'};">${r.soc}</span>
+      </div>`;
+    wrap.appendChild(row);
+  });
+  const score = document.createElement('div');
+  score.style.cssText='display:flex;justify-content:center;gap:26px;margin-top:12px;';
+  const chip=(n,l,c)=>`<div style="text-align:center;"><div class="mono" style="font-size:26px;font-weight:600;color:${c};line-height:1;">${n}</div><div style="font-size:10.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-top:3px;">${l}</div></div>`;
+  score.innerHTML = chip(wins,'Wins','var(--c-go-700)') + chip(ties,'Ties','var(--c-caution-700)') + chip(lags,'Lags','var(--c-stop-700)');
+  wrap.appendChild(score);
+})();
+</script>
+</body>
+</html>

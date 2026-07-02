@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="NPV Value Bridge" description="Waterfall from an anchor through driver deltas to a total, with DCF assumptions, a stat, and takeaway." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-screen-label="NPV Value Bridge" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <div style="position:absolute; left:64px; right:64px; top:64px; bottom:64px; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);"><span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}</div>
+        <h1 style="font-family:var(--font-display); font-weight:400; font-size:30px; line-height:1.14; letter-spacing:-0.01em; margin:14px 0 0; max-width:54ch; color:var(--text-primary);">{{ title }}</h1>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex:none; padding-top:2px;">
+        <span style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">{{ classification }}</span>
+        <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:0.08em; color:var(--accent-text); padding:3px 9px; border:1px solid var(--accent); border-radius:999px;">{{ exhibitNo }}</span>
+      </div>
+    </div>
+    <p style="font-size:16px; line-height:1.45; color:var(--text-secondary); margin:9px 0 0; max-width:92ch;">{{ support }}</p>
+
+    <div style="margin-top:12px; flex:1; display:flex; flex-direction:column; min-height:0;">
+      <div style="font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px;">{{ exhibitCap }}</div>
+      <div style="flex:1; display:grid; grid-template-columns:1fr 250px; gap:36px; min-height:0;">
+        <div style="min-height:0;">{{ chart }}</div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="border:1px solid var(--border-subtle); border-radius:8px; overflow:hidden;">
+            <div style="background:var(--bg-sunken); font-size:10.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); padding:8px 13px;">DCF assumptions</div>
+            <sc-for list="{{ assumptions }}" as="a" hint-placeholder-count="4">
+              <div style="display:flex; justify-content:space-between; gap:10px; padding:7px 13px; border-top:1px solid var(--border-subtle); font-size:12.5px;"><span style="color:var(--text-secondary);">{{ a.k }}</span><span style="font-family:var(--font-mono); font-weight:600; color:var(--text-primary);">{{ a.v }}</span></div>
+            </sc-for>
+          </div>
+          <div style="border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-raised); padding:12px 14px;"><div style="font-family:var(--font-mono); font-size:26px; font-weight:500; line-height:1; color:var(--accent);">{{ statValue }}</div><div style="font-size:12px; color:var(--text-secondary); margin-top:5px; line-height:1.35;">{{ statLabel }}</div></div>
+        </div>
+      </div>
+      <div style="display:flex; gap:18px; margin-top:6px;">
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:12px; height:12px; border-radius:3px; background:var(--c-ink-800);"></span>Anchor</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:12px; height:12px; border-radius:3px; background:var(--c-go-600);"></span>Value added</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:12px; height:12px; border-radius:3px; background:var(--c-stop-600);"></span>Value lost</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:12px; height:12px; border-radius:3px; background:var(--accent);"></span>Net NPV</span>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:14px; margin-top:12px; background:var(--accent-soft); border-radius:8px; padding:11px 18px;">
+      <span style="font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none;">Takeaway</span>
+      <span style="font-size:15px; line-height:1.4; color:var(--text-primary); font-weight:500;">{{ takeaway }}</span>
+    </div>
+  </div>
+  <div style="position:absolute; left:64px; right:64px; bottom:26px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--border-subtle); padding-top:10px;">
+    <div style="font-family:var(--font-mono); font-size:10.5px; line-height:1.4; color:var(--text-muted);">{{ footnote }}</div>
+    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); flex:none;">{{ pageNo }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Valuation · Risk-Adjusted NPV&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;$6.4B of revenue converts to a $1.8B NPV — a 29% value-capture rate&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;support&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Discounting and probability adjustment remove $2.0B of nominal value.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;steps&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ t: \&quot;anchor\&quot; | \&quot;delta\&quot; | \&quot;total\&quot;; l: string; v: number }[] — l may contain \\n&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;yMax&quot;:{&quot;editor&quot;:&quot;float&quot;,&quot;default&quot;:7,&quot;min&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;assumptions&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ k: string; v: string }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;statValue&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;29%&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;statLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;NPV as a share of cumulative revenue&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;takeaway&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;The asset is value-accretive across the bridge.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;footnote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Source · Method · Base case&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;classification&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Confidential&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;exhibitNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Exhibit 11&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;pageNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;16&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  buildChart(steps, yMax) {
+    const W = 600, H = 320, m = { t: 26, r: 12, b: 46, l: 40 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const y = (v) => m.t + ih - (v / yMax) * ih;
+    const f = (n) => (+n).toFixed(1);
+    const n = steps.length, gap = 12;
+    const bw = (iw - gap * (n - 1)) / n;
+    const bx = (i) => m.l + i * (bw + gap);
+    let s = "";
+    for (let v = 0; v <= yMax + 0.001; v += yMax / 7) {
+      const yy = f(y(v));
+      s += `<line x1="${m.l}" y1="${yy}" x2="${W - m.r}" y2="${yy}" stroke="var(--border-subtle)" stroke-width="1"/>`;
+      s += `<text x="${m.l - 7}" y="${(+yy + 4)}" text-anchor="end" font-family="var(--font-mono)" font-size="10.5" fill="var(--text-muted)">$${v.toFixed(0)}</text>`;
+    }
+    let cum = 0;
+    steps.forEach((st, i) => {
+      let y0, y1, fill;
+      if (st.t === "anchor") { y0 = y(0); y1 = y(st.v); cum = st.v; fill = "var(--c-ink-800)"; }
+      else if (st.t === "total") { y0 = y(0); y1 = y(st.v); fill = "var(--accent)"; }
+      else { const start = cum, end = cum + st.v; cum = end; y0 = y(Math.min(start, end)); y1 = y(Math.max(start, end)); fill = st.v >= 0 ? "var(--c-go-600)" : "var(--c-stop-600)"; }
+      const top = Math.min(y0, y1), h = Math.abs(y1 - y0), xx = bx(i);
+      s += `<rect x="${f(xx)}" y="${f(top)}" width="${f(bw)}" height="${f(Math.max(2, h))}" rx="2" fill="${fill}"/>`;
+      const vtxt = (st.v > 0 && st.t === "delta" ? "+" : "") + "$" + st.v.toFixed(2);
+      const vc = st.t === "delta" ? (st.v >= 0 ? "var(--c-go-600)" : "var(--c-stop-600)") : "var(--text-primary)";
+      s += `<text x="${f(xx + bw / 2)}" y="${f(top - 7)}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="${vc}">${vtxt}</text>`;
+      String(st.l).split("\n").forEach((ln, k) => { s += `<text x="${f(xx + bw / 2)}" y="${(H - m.b + 16 + k * 13)}" text-anchor="middle" font-family="var(--font-sans)" font-size="10.5" font-weight="500" fill="var(--text-secondary)">${ln}</text>`; });
+    });
+    let run = 0;
+    steps.forEach((st, i) => {
+      if (st.t === "anchor") run = st.v; else if (st.t === "delta") run = run + st.v; else run = st.v;
+      if (i < n - 1) s += `<line x1="${f(bx(i) + bw)}" y1="${f(y(run))}" x2="${f(bx(i + 1))}" y2="${f(y(run))}" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="2 2" opacity="0.6"/>`;
+    });
+    s += `<line x1="${m.l}" y1="${f(y(0))}" x2="${W - m.r}" y2="${f(y(0))}" stroke="var(--border-default)" stroke-width="1.5"/>`;
+    return React.createElement("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "xMidYMid meet", style: { display: "block", width: "100%", height: "100%" }, dangerouslySetInnerHTML: { __html: s } });
+  }
+  renderVals() {
+    const p = this.props || {};
+    const steps = (Array.isArray(p.steps) && p.steps.length) ? p.steps : [
+      { t: "anchor", l: "Cumulative\nrevenue", v: 6.40 },
+      { t: "delta", l: "COGS &\nroyalties", v: -1.45 },
+      { t: "delta", l: "SG&A &\nlaunch", v: -1.20 },
+      { t: "delta", l: "R&D to\nmarket", v: -0.85 },
+      { t: "delta", l: "Lifecycle\nexpansion", v: 0.95 },
+      { t: "delta", l: "Discounting\n(10% WACC)", v: -1.35 },
+      { t: "delta", l: "PoS adj.\n(68%)", v: -0.65 },
+      { t: "total", l: "Risk-adj.\nNPV", v: 1.85 },
+    ];
+    const yMax = p.yMax || 7;
+    const assumptions = (Array.isArray(p.assumptions) && p.assumptions.length) ? p.assumptions : [
+      { k: "WACC", v: "10%" }, { k: "Phase III PoS", v: "68%" }, { k: "Terminal / LoE", v: "2037" }, { k: "Tax rate", v: "21%" },
+    ];
+    return {
+      theme: p.theme || "immunology",
+      eyebrow: p.eyebrow ?? "Valuation · Risk-Adjusted NPV",
+      title: p.title ?? "$6.4B of revenue converts to a $1.8B NPV — a 29% value-capture rate",
+      classification: p.classification ?? "Confidential",
+      exhibitNo: p.exhibitNo ?? "Exhibit 11",
+      support: p.support ?? "Discounting and probability adjustment remove $2.0B of nominal value; lifecycle expansion adds $0.95B back. The result is robustly positive but sensitive to WACC and PoS.",
+      exhibitCap: p.exhibitCap ?? "Value bridge — cumulative revenue to risk-adjusted NPV · $B",
+      statValue: p.statValue ?? "29%",
+      statLabel: p.statLabel ?? "NPV as a share of cumulative revenue — value-capture rate",
+      takeaway: p.takeaway ?? "The asset is value-accretive across the bridge; the levers that most move NPV are WACC and probability of success — accelerating the Phase III readout compounds value fastest.",
+      footnote: p.footnote ?? "Source: Eugene Zhou DCF model · Method: nominal cash flows, risk-adjusted at 68% PoS, discounted at 10% WACC · Base case · US",
+      pageNo: p.pageNo ?? "16",
+      assumptions,
+      chart: this.buildChart(steps, yMax),
+    };
+  }
+}
+</script>
+</body>
+</html>

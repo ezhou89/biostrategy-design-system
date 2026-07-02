@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="design_doc_mode" content="canvas">
+<title>Why We Win — Mechanism → Differentiation (Explorations)</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin: 0; background: #20303a; font-family: var(--font-sans); }
+  .frame { position: absolute; width: 1280px; height: 720px; background: var(--bg-page);
+           color: var(--text-primary); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .pad { position: absolute; inset: 56px 64px 52px; display: flex; flex-direction: column; }
+  .eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); }
+  .eyebrow::before { content:""; width:24px; height:3px; border-radius:2px; background:var(--accent); }
+  .h1 { font-family:var(--font-display); font-weight:400; font-size:29px; line-height:1.14;
+    letter-spacing:-.01em; margin:12px 0 0; max-width:54ch; }
+  .sub { font-size:15px; line-height:1.45; color:var(--text-secondary); margin:8px 0 0; max-width:96ch; }
+  .badge-tag { position:absolute; top:56px; right:64px; font-family:var(--font-mono); font-size:10.5px;
+    font-weight:600; letter-spacing:.08em; color:var(--accent-text); padding:3px 9px;
+    border:1px solid var(--accent); border-radius:999px; }
+  .vlabel { position:absolute; top:-30px; left:0; font-family:var(--font-mono); font-size:13px;
+    color:#9fb0ba; letter-spacing:.04em; }
+  .vnote { position:absolute; top:-30px; left:230px; font-family:var(--font-mono); font-size:12px;
+    color:#6f828d; letter-spacing:.02em; }
+  .takeaway { display:flex; align-items:center; gap:14px; background:var(--accent-soft); border-radius:8px;
+    padding:12px 18px; }
+  .takeaway .lab { font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.12em;
+    text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none; }
+  .takeaway .txt { font-size:14.5px; line-height:1.4; font-weight:500; }
+  .takeaway .txt b { color:var(--accent-text); }
+  .foot { position:absolute; left:64px; right:64px; bottom:20px; display:flex; justify-content:space-between;
+    align-items:center; border-top:1px solid var(--border-subtle); padding-top:10px; }
+  .foot .mark { display:inline-flex; align-items:center; gap:9px; font-size:11px; font-weight:600;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--text-muted); }
+  .foot .pg { font-family:var(--font-mono); font-size:11px; color:var(--text-muted); }
+
+  /* ---- shared chain grammar ---- */
+  .stage-cap { font-family:var(--font-mono); font-size:10.5px; font-weight:700; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--text-muted); }
+  .vschip { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600;
+    color:var(--c-go-600); background:var(--c-go-100); border-radius:999px; padding:4px 10px; }
+  .vschip.warn { color:var(--c-caution-700); background:var(--c-caution-100); }
+  .chainarrow { align-self:center; color:var(--accent); font-size:26px; flex:none; }
+
+  /* node */
+  .tnode { border-radius:14px; border:2px solid var(--accent); background:var(--bg-raised);
+    padding:14px 16px; box-shadow:var(--shadow-sm); }
+  .tnode .nm { font-family:var(--font-mono); font-size:15px; font-weight:700; color:var(--accent-text); }
+  .tnode .ds { font-size:12px; color:var(--text-secondary); margin-top:4px; line-height:1.35; }
+
+  /* ===== Variant A: causal chain ===== */
+  .chainA { margin-top:auto; margin-bottom:18px; display:grid;
+    grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr; align-items:stretch; gap:0; }
+  .colA { display:flex; flex-direction:column; gap:9px; }
+  .cardA { flex:1; border:1px solid var(--border-default); border-radius:12px; background:var(--bg-raised);
+    padding:15px 16px; display:flex; flex-direction:column; }
+  .cardA.lead { border-color:var(--accent); border-width:2px; background:var(--accent-soft); }
+  .cardA .big { font-family:var(--font-mono); font-size:17px; font-weight:700; color:var(--text-primary); }
+  .cardA.lead .big { color:var(--accent-text); }
+  .cardA .txt { font-size:12.5px; line-height:1.4; color:var(--text-secondary); margin-top:7px; }
+  .cardA .txt b { color:var(--text-primary); font-weight:600; }
+  .cardA .foot-chip { margin-top:auto; padding-top:10px; }
+
+  /* ===== Variant B: decision + payoff ===== */
+  .splitB { margin-top:18px; flex:1; display:grid; grid-template-columns:430px 1fr; gap:38px; min-height:0; }
+  .mtx { border:1px solid var(--border-default); border-radius:12px; overflow:hidden; align-self:start; width:100%; }
+  .mtx .hd, .mtx .rw { display:grid; grid-template-columns:1.55fr .7fr .7fr .7fr; }
+  .mtx .hd { background:var(--c-ink-900); }
+  .mtx .hd div { padding:9px 10px; font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    color:#fff; text-align:center; }
+  .mtx .hd div:first-child { text-align:left; color:#c7d2d8; }
+  .mtx .rw { border-top:1px solid var(--border-subtle); }
+  .mtx .rw.sel { background:var(--accent-soft); }
+  .mtx .rw > div { padding:11px 10px; display:flex; align-items:center; justify-content:center; }
+  .mtx .rw .lbl { justify-content:flex-start; flex-direction:column; align-items:flex-start; gap:2px; }
+  .mtx .rw .lbl b { font-family:var(--font-mono); font-size:13.5px; font-weight:700; color:var(--text-primary); white-space:nowrap; }
+  .mtx .rw.sel .lbl b { color:var(--accent-text); }
+  .mtx .rw .lbl span { font-size:10.5px; color:var(--text-muted); }
+  .dot { width:11px; height:11px; border-radius:999px; }
+  .dot.hi { background:var(--c-go-600); } .dot.md { background:var(--c-caution-500); } .dot.lo { background:var(--border-strong); }
+  .selflag { font-family:var(--font-mono); font-size:9.5px; font-weight:700; letter-spacing:.08em; color:#fff;
+    background:var(--accent); padding:3px 7px; border-radius:999px; }
+  .payoff { display:flex; flex-direction:column; gap:12px; justify-content:center; }
+  .prow { display:grid; grid-template-columns:128px 26px 1fr; align-items:center; gap:0; }
+  .prow .k { font-family:var(--font-mono); font-size:10.5px; font-weight:700; letter-spacing:.08em;
+    text-transform:uppercase; color:var(--text-muted); }
+  .prow .v { border:1px solid var(--border-default); border-left:3px solid var(--accent); border-radius:8px;
+    background:var(--bg-raised); padding:11px 14px; font-size:13.5px; line-height:1.38; }
+  .prow .v b { color:var(--accent-text); font-weight:600; }
+  .pconn { color:var(--accent); font-size:18px; text-align:center; }
+
+  /* ===== Variant C: bridge ===== */
+  .topC { margin-top:16px; display:flex; justify-content:center; gap:26px; align-items:flex-end; height:150px; }
+  .cand { width:188px; border-radius:14px; border:1.5px solid var(--border-default); background:var(--bg-raised);
+    padding:13px 15px; text-align:center; opacity:.62; }
+  .cand.win { opacity:1; border-color:var(--accent); border-width:2.5px; background:var(--accent-soft);
+    transform:translateY(-22px); box-shadow:var(--shadow-md); }
+  .cand .nm { font-family:var(--font-mono); font-size:15px; font-weight:700; color:var(--text-primary); }
+  .cand.win .nm { color:var(--accent-text); }
+  .cand .why { font-size:11px; color:var(--text-secondary); margin-top:5px; line-height:1.3; }
+  .cand .tag { display:inline-block; margin-top:8px; font-family:var(--font-mono); font-size:9px; font-weight:700;
+    letter-spacing:.04em; text-transform:uppercase; padding:3px 8px; border-radius:999px; white-space:nowrap; }
+  .cand.win .tag { background:var(--accent); color:#fff; }
+  .cand .tag.out { background:var(--bg-sunken); color:var(--text-muted); }
+  .bridgeC { position:relative; height:34px; }
+  .pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-bottom:16px; }
+  .pillar { border:1px solid var(--border-default); border-top:3px solid var(--accent); border-radius:10px;
+    background:var(--bg-raised); padding:14px 16px; }
+  .pillar .ph { display:flex; align-items:baseline; justify-content:space-between; }
+  .pillar .pt { font-family:var(--font-display); font-size:18px; color:var(--text-primary); }
+  .pillar .pm { font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--accent-text); white-space:nowrap; }
+  .pillar .pb { font-size:12px; line-height:1.4; color:var(--text-secondary); margin-top:7px; }
+  .pillar .pb b { color:var(--text-primary); font-weight:600; }
+
+  /* ---- evidence layer ---- */
+  .evcap { font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--text-muted); display:flex; align-items:center; gap:10px; }
+  .evcap::after { content:""; flex:1; height:1px; background:var(--border-subtle); }
+  .evrail { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .evcell { border:1px dashed var(--border-strong); border-radius:9px; background:var(--bg-sunken);
+    padding:9px 11px; display:flex; flex-direction:column; gap:6px; }
+  .evhd { display:flex; align-items:center; gap:6px; }
+  .evtype { font-family:var(--font-mono); font-size:8px; font-weight:700; letter-spacing:.07em;
+    text-transform:uppercase; padding:2px 6px; border-radius:4px; flex:none; }
+  .evtype.trial { color:var(--accent-text); background:var(--accent-soft); }
+  .evtype.rwe { color:var(--c-go-700); background:var(--c-go-100); }
+  .evtype.kol { color:var(--c-caution-700); background:var(--c-caution-100); }
+  .evtype.bench { color:var(--text-secondary); background:var(--bg-raised); border:1px solid var(--border-default); }
+  .evn { font-family:var(--font-mono); font-size:9px; font-weight:700; color:var(--text-muted); margin-left:auto; }
+  .evtxt { font-size:10.5px; line-height:1.34; color:var(--text-secondary); }
+  .evtxt b { color:var(--text-primary); font-weight:600; }
+  .evtxt i { color:var(--text-muted); font-style:italic; }
+  sup.cite { font-family:var(--font-mono); font-size:8.5px; font-weight:700; color:var(--accent-text);
+    vertical-align:super; line-height:0; margin-left:1px; }
+  .pevid { margin-top:10px; padding-top:9px; border-top:1px dashed var(--border-strong);
+    display:flex; align-items:center; gap:8px; }
+  /* fit adjustments for evidence layer */
+  .chainA { margin-top:24px; margin-bottom:14px; }
+  .topC { height:132px; }
+  .cand.win { transform:translateY(-18px); }
+  .pillars { margin-bottom:12px; }
+</style>
+</head>
+<body>
+
+<!-- ============ VARIANT A — Causal chain (hero) ============ -->
+<div class="frame" data-brand="meridian" style="left:0; top:0;">
+  <span class="vlabel">Variant A · Causal chain</span>
+  <span class="vnote">target choice → property → clinical → commercial, read left to right</span>
+  <span class="badge-tag">Differentiation</span>
+  <div class="pad">
+    <div class="eyebrow">Why We Win · Mechanism Rationale</div>
+    <div class="h1">We chose IL-23 because selective upstream blockade is exactly what wins the class</div>
+    <div class="sub">The target decision is the premise; durable efficacy, quarterly dosing, and a clean label are the payoff.</div>
+
+    <div class="chainA">
+      <div class="colA">
+        <div class="stage-cap">① Target chosen</div>
+        <div class="cardA lead">
+          <div class="big">IL-23p19</div>
+          <div class="txt">Selected over <b>IL-17</b> and <b>TYK2</b> — blocks the cascade <b>upstream</b> of the IL-17 effector axis.</div>
+          <div class="foot-chip"><span class="vschip">Most selective node<sup class="cite">1</sup></span></div>
+        </div>
+      </div>
+      <div class="chainarrow">→</div>
+      <div class="colA">
+        <div class="stage-cap">② Mechanistic property</div>
+        <div class="cardA">
+          <div class="big">Durable pathway reset</div>
+          <div class="txt">Upstream blockade <b>normalises the inflammatory loop</b> without hitting IL-17 host-defence biology.</div>
+          <div class="foot-chip"><span class="vschip">No IL-17 off-target<sup class="cite">2</sup></span></div>
+        </div>
+      </div>
+      <div class="chainarrow">→</div>
+      <div class="colA">
+        <div class="stage-cap">③ Clinical differentiation</div>
+        <div class="cardA">
+          <div class="big">Q12W · PASI 100</div>
+          <div class="txt"><b>Quarterly maintenance</b>, market-leading complete-clearance rates, and a <b>clean safety label</b>.</div>
+          <div class="foot-chip"><span class="vschip">+11pp PASI 100 vs class<sup class="cite">3</sup></span></div>
+        </div>
+      </div>
+      <div class="chainarrow">→</div>
+      <div class="colA">
+        <div class="stage-cap">④ Commercial advantage</div>
+        <div class="cardA lead">
+          <div class="big">Right to win</div>
+          <div class="txt"><b>Premium price</b>, formulary preference on durability, and <b>stickier share</b> from fewer infusions.</div>
+          <div class="foot-chip"><span class="vschip">Defensible 22% peak<sup class="cite">4</sup></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:14px;">
+      <div class="evcap" style="margin-bottom:8px;">Supporting evidence — to populate</div>
+      <div class="evrail">
+        <div class="evcell"><div class="evhd"><span class="evtype trial">Trial</span><span class="evn">1</span></div><div class="evtxt"><b>Selectivity</b> — head-to-head vs IL-17 / TYK2 <i>[ source ]</i></div></div>
+        <div class="evcell"><div class="evhd"><span class="evtype bench">PK/PD</span><span class="evn">2</span></div><div class="evtxt"><b>Exposure–response</b> supporting durable engagement <i>[ source ]</i></div></div>
+        <div class="evcell"><div class="evhd"><span class="evtype bench">Benchmark</span><span class="evn">3</span></div><div class="evtxt"><b>Class PASI 100</b> @ wk52, published Ph III <i>[ source ]</i></div></div>
+        <div class="evcell"><div class="evhd"><span class="evtype kol">KOL</span><span class="evn">4</span></div><div class="evtxt"><b>Advisory board</b> (n=12) — dosing preference <i>[ source ]</i></div></div>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <span class="lab">So what</span>
+      <span class="txt">The target we selected for <b>scientific reasons</b> is the same property that delivers the <b>commercial edge</b> — the bet and the moat are one decision.</span>
+    </div>
+  </div>
+  <div class="foot">
+    <span class="mark"><svg width="16" height="16" viewBox="0 0 64 64" fill="none"><path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="5" fill="var(--accent)"/></svg> Eugene Zhou</span>
+    <span class="pg">Class benchmarks: published Ph III; Eugene Zhou analysis · 09</span>
+  </div>
+</div>
+
+<!-- ============ VARIANT B — Decision + payoff split ============ -->
+<div class="frame" data-brand="meridian" style="left:1380px; top:0;">
+  <span class="vlabel">Variant B · Decision + payoff</span>
+  <span class="vnote">left proves the target choice; right flows the consequence</span>
+  <span class="badge-tag">Differentiation</span>
+  <div class="pad">
+    <div class="eyebrow">Why We Win · Mechanism Rationale</div>
+    <div class="h1">IL-23 scored highest on the criteria that matter — and that choice cascades into the win</div>
+    <div class="sub">Target selection is a defensible decision, not a default; its payoff carries the commercial case.</div>
+
+    <div class="splitB">
+      <div>
+        <div class="stage-cap" style="margin-bottom:9px">The target decision</div>
+        <div class="mtx">
+          <div class="hd"><div>Candidate target</div><div>Selectivity</div><div>Durability</div><div>Safety</div></div>
+          <div class="rw sel">
+            <div class="lbl"><b>IL-23p19</b><span>upstream driver</span></div>
+            <div><span class="dot hi"></span></div><div><span class="dot hi"></span></div><div><span class="dot hi"></span></div>
+          </div>
+          <div class="rw">
+            <div class="lbl"><b>IL-17A</b><span>effector axis</span></div>
+            <div><span class="dot md"></span></div><div><span class="dot md"></span></div><div><span class="dot lo"></span></div>
+          </div>
+          <div class="rw">
+            <div class="lbl"><b>TYK2</b><span>intracellular</span></div>
+            <div><span class="dot lo"></span></div><div><span class="dot md"></span></div><div><span class="dot md"></span></div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px; margin-top:14px;">
+          <span class="selflag">Selected</span>
+          <span style="font-size:12.5px; color:var(--text-secondary); line-height:1.4;">Only node scoring high on <b style="color:var(--text-primary)">all three</b> decision criteria.</span>
+        </div>
+        <div class="legend" style="display:flex; gap:16px; margin-top:16px;">
+          <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--text-secondary)"><span class="dot hi"></span>Advantaged</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--text-secondary)"><span class="dot md"></span>Adequate</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--text-secondary)"><span class="dot lo"></span>Liability</span>
+        </div>
+      </div>
+
+      <div class="payoff">
+        <div class="stage-cap">…and what that choice delivers</div>
+        <div class="prow"><div class="k">Property</div><div class="pconn">→</div><div class="v">Selective <b>upstream blockade</b> — resets the cascade without touching IL-17 host defence.<sup class="cite">1</sup></div></div>
+        <div class="prow"><div class="k"></div><div class="pconn">↓</div><div></div></div>
+        <div class="prow"><div class="k">Clinical</div><div class="pconn">→</div><div class="v"><b>Q12W dosing</b>, leading PASI 100 durability, and a clean safety label.<sup class="cite">2</sup></div></div>
+        <div class="prow"><div class="k"></div><div class="pconn">↓</div><div></div></div>
+        <div class="prow"><div class="k">Commercial</div><div class="pconn">→</div><div class="v"><b>Premium price + formulary preference</b>; stickier share underwrites the 22% peak.<sup class="cite">3</sup></div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;">
+      <div class="evcap" style="margin-bottom:8px;">Supporting evidence — to populate</div>
+      <div class="evrail" style="grid-template-columns:repeat(3,1fr);">
+        <div class="evcell"><div class="evhd"><span class="evtype trial">Trial</span><span class="evn">1</span></div><div class="evtxt"><b>Selectivity assay</b> + Ph III mechanism readout <i>[ source ]</i></div></div>
+        <div class="evcell"><div class="evhd"><span class="evtype trial">Trial</span><span class="evn">2</span></div><div class="evtxt"><b>Q12W maintenance</b> efficacy &amp; safety <i>[ source ]</i></div></div>
+        <div class="evcell"><div class="evhd"><span class="evtype kol">KOL / Bench</span><span class="evn">3</span></div><div class="evtxt"><b>Pricing &amp; access</b> benchmarks, payer input <i>[ source ]</i></div></div>
+      </div>
+    </div>
+
+    <div class="takeaway" style="margin-top:14px">
+      <span class="lab">So what</span>
+      <span class="txt">The same selectivity that <b>justified the target</b> is what <b>defends the franchise</b> — diligence on the science is diligence on the business case.</span>
+    </div>
+  </div>
+  <div class="foot">
+    <span class="mark"><svg width="16" height="16" viewBox="0 0 64 64" fill="none"><path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="5" fill="var(--accent)"/></svg> Eugene Zhou</span>
+    <span class="pg">Scoring: Eugene Zhou target-assessment rubric · 09</span>
+  </div>
+</div>
+
+<!-- ============ VARIANT C — Bridge ============ -->
+<div class="frame" data-brand="meridian" style="left:2760px; top:0;">
+  <span class="vlabel">Variant C · Bridge</span>
+  <span class="vnote">chosen target on top; advantage pillars trace back to it</span>
+  <span class="badge-tag">Differentiation</span>
+  <div class="pad">
+    <div class="eyebrow">Why We Win · Mechanism Rationale</div>
+    <div class="h1">One target decision underwrites all three pillars of our advantage</div>
+
+    <div class="topC">
+      <div class="cand"><div class="nm">IL-17A</div><div class="why">Effector-level; broad blockade raises host-defence risk</div><div class="tag out">Not selected</div></div>
+      <div class="cand win"><div class="nm">IL-23p19</div><div class="why">Selective upstream driver of the cascade</div><div class="tag">Selected target</div></div>
+      <div class="cand"><div class="nm">TYK2</div><div class="why">Intracellular; less selective, oral-convenience play</div><div class="tag out">Not selected</div></div>
+    </div>
+
+    <div class="bridgeC">
+      <svg width="100%" height="34" viewBox="0 0 1000 34" preserveAspectRatio="none" style="display:block">
+        <path d="M500,0 C500,18 175,16 175,34" fill="none" stroke="var(--accent)" stroke-width="2" opacity=".55"/>
+        <path d="M500,0 C500,20 500,16 500,34" fill="none" stroke="var(--accent)" stroke-width="2" opacity=".55"/>
+        <path d="M500,0 C500,18 825,16 825,34" fill="none" stroke="var(--accent)" stroke-width="2" opacity=".55"/>
+      </svg>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="ph"><span class="pt">Durability</span><span class="pm">PASI 100</span></div>
+        <div class="pb">Upstream reset sustains <b>complete clearance</b> longer between doses — the basis for formulary preference.</div>
+        <div class="pevid"><span class="evtype trial">Trial</span><span class="evtxt"><b>[ PASI 100 @ wk52 ]</b> durability readout — source</span></div>
+      </div>
+      <div class="pillar">
+        <div class="ph"><span class="pt">Convenience</span><span class="pm">Q12W</span></div>
+        <div class="pb"><b>Quarterly maintenance</b> from durable target engagement — fewer infusions, stickier patients.</div>
+        <div class="pevid"><span class="evtype bench">PK/PD</span><span class="evtxt"><b>[ Q12W exposure model ]</b> — source</span></div>
+      </div>
+      <div class="pillar">
+        <div class="ph"><span class="pt">Safety</span><span class="pm">Clean label</span></div>
+        <div class="pb">Sparing the <b>IL-17 host-defence axis</b> avoids the class's infection and IBD-signal liabilities.</div>
+        <div class="pevid"><span class="evtype rwe">RWE</span><span class="evtxt"><b>[ Infection / AE rates ]</b> vs class — source</span></div>
+      </div>
+    </div>
+
+    <div class="takeaway">
+      <span class="lab">So what</span>
+      <span class="txt">Every commercial pillar traces to <b>one selectivity decision</b> — which is why the advantage is structural, not incremental.</span>
+    </div>
+  </div>
+  <div class="foot">
+    <span class="mark"><svg width="16" height="16" viewBox="0 0 64 64" fill="none"><path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="5" fill="var(--accent)"/></svg> Eugene Zhou</span>
+    <span class="pg">Class benchmarks: published Ph III; Eugene Zhou analysis · 09</span>
+  </div>
+</div>
+
+</body>
+</html>

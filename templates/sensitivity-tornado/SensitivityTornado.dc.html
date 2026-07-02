@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Sensitivity Tornado" description="Ranked one-way NPV sensitivity (P10/P90) around a base case, with widest-swing callout and takeaway." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-screen-label="Sensitivity Tornado" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <div style="position:absolute; left:64px; right:64px; top:64px; bottom:64px; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);"><span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}</div>
+        <h1 style="font-family:var(--font-display); font-weight:400; font-size:30px; line-height:1.14; letter-spacing:-0.01em; margin:14px 0 0; max-width:50ch; color:var(--text-primary);">{{ title }}</h1>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex:none; padding-top:2px;">
+        <span style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">{{ classification }}</span>
+        <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:0.08em; color:var(--accent-text); padding:3px 9px; border:1px solid var(--accent); border-radius:999px;">{{ exhibitNo }}</span>
+      </div>
+    </div>
+    <p style="font-size:16px; line-height:1.45; color:var(--text-secondary); margin:9px 0 0; max-width:92ch;">{{ support }}</p>
+
+    <div style="margin-top:18px; flex:1; display:grid; grid-template-columns:1fr 256px; gap:44px; min-height:0;">
+      <div style="display:flex; flex-direction:column; min-height:0;">
+        <div style="flex:1; min-height:0;">{{ chart }}</div>
+        <div style="display:flex; gap:18px; margin-top:8px;">
+          <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:12px; height:12px; border-radius:3px; background:var(--c-stop-600);"></span>Downside case</span>
+          <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:12px; height:12px; border-radius:3px; background:var(--c-go-600);"></span>Upside case</span>
+          <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:3px; height:13px; border-radius:1px; background:var(--c-ink-900);"></span>{{ baseLabel }}</span>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div style="border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-raised); padding:16px 18px;"><div style="font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">Widest swing</div><div style="font-family:var(--font-mono); font-size:26px; font-weight:600; color:var(--text-primary);">{{ widestSwing }}</div><div style="font-size:13px; color:var(--text-secondary); margin-top:8px; line-height:1.4;">{{ widestNote }}</div></div>
+        <div style="border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-raised); padding:16px 18px;"><div style="font-size:11px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px;">Implication</div><div style="font-size:13px; color:var(--text-primary); line-height:1.45;">{{ implication }}</div></div>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:14px; margin-top:14px; background:var(--accent-soft); border-radius:8px; padding:11px 18px;">
+      <span style="font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none;">Takeaway</span>
+      <span style="font-size:15px; line-height:1.4; color:var(--text-primary); font-weight:500;">{{ takeaway }}</span>
+    </div>
+  </div>
+  <div style="position:absolute; left:64px; right:64px; bottom:26px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--border-subtle); padding-top:10px;">
+    <div style="font-family:var(--font-mono); font-size:10.5px; line-height:1.4; color:var(--text-muted);">{{ footnote }}</div>
+    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); flex:none;">{{ pageNo }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Sensitivity · One-Way NPV&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Peak share and access timing drive the NPV swing&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;support&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Each driver flexed independently to its P10/P90 while holding others at base.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;base&quot;:{&quot;editor&quot;:&quot;float&quot;,&quot;default&quot;:1.85,&quot;step&quot;:0.05,&quot;tsType&quot;:&quot;number — base-case NPV ($B)&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;drivers&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ label: string; low: number; high: number; range: string }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;xMin&quot;:{&quot;editor&quot;:&quot;float&quot;,&quot;default&quot;:1.3,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;xMax&quot;:{&quot;editor&quot;:&quot;float&quot;,&quot;default&quot;:2.4,&quot;step&quot;:0.1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;widestNote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Peak share alone moves NPV by the largest margin.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;implication&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Three commercial drivers account for ~70% of total variance.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;takeaway&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Value is overwhelmingly commercial-driven.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;footnote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Eugene Zhou DCF sensitivity&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;classification&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Confidential&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;exhibitNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Exhibit 12&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;pageNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;17&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  buildChart(base, drivers, xMin, xMax) {
+    const W = 720, H = 360, m = { t: 30, r: 24, b: 34, l: 168 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const x = (v) => m.l + ((v - xMin) / (xMax - xMin)) * iw;
+    const f = (n) => (+n).toFixed(1);
+    const n = drivers.length, rowH = ih / n, bh = Math.min(30, rowH * 0.62);
+    let s = "";
+    const step = (xMax - xMin) / 5;
+    for (let v = xMin; v <= xMax + 0.001; v += step) {
+      const xx = f(x(v));
+      s += `<line x1="${xx}" y1="${m.t}" x2="${xx}" y2="${m.t + ih}" stroke="var(--border-subtle)" stroke-width="1"/>`;
+      s += `<text x="${xx}" y="${m.t + ih + 18}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--text-muted)">$${v.toFixed(1)}</text>`;
+    }
+    s += `<text x="${W - m.r}" y="${m.t - 12}" text-anchor="end" font-family="var(--font-sans)" font-size="11" font-weight="600" fill="var(--text-secondary)" letter-spacing="0.04em">RISK-ADJUSTED NPV ($B)</text>`;
+    drivers.forEach((d, i) => {
+      const cy = m.t + i * rowH + rowH / 2;
+      const xb = x(base), xl = x(d.low), xh = x(d.high);
+      s += `<rect x="${f(Math.min(xl, xb))}" y="${f(cy - bh / 2)}" width="${f(Math.abs(xb - xl))}" height="${bh}" fill="var(--c-stop-600)" rx="2"/>`;
+      s += `<rect x="${f(Math.min(xb, xh))}" y="${f(cy - bh / 2)}" width="${f(Math.abs(xh - xb))}" height="${bh}" fill="var(--c-go-600)" rx="2"/>`;
+      s += `<text x="${m.l - 14}" y="${f(cy - 1)}" text-anchor="end" font-family="var(--font-sans)" font-size="13.5" font-weight="600" fill="var(--text-primary)">${d.label}</text>`;
+      s += `<text x="${m.l - 14}" y="${f(cy + 13)}" text-anchor="end" font-family="var(--font-mono)" font-size="11" fill="var(--text-muted)">${d.range || ""}</text>`;
+      s += `<text x="${f(xl - 7)}" y="${f(cy + 4)}" text-anchor="end" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--c-stop-600)">$${d.low.toFixed(2)}</text>`;
+      s += `<text x="${f(xh + 7)}" y="${f(cy + 4)}" text-anchor="start" font-family="var(--font-mono)" font-size="12" font-weight="600" fill="var(--c-go-600)">$${d.high.toFixed(2)}</text>`;
+    });
+    s += `<line x1="${f(x(base))}" y1="${m.t - 4}" x2="${f(x(base))}" y2="${m.t + ih}" stroke="var(--c-ink-900)" stroke-width="1.5"/>`;
+    s += `<text x="${f(x(base))}" y="${m.t - 10}" text-anchor="middle" font-family="var(--font-mono)" font-size="11" font-weight="600" fill="var(--text-primary)">Base $${base.toFixed(2)}B</text>`;
+    return React.createElement("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "xMidYMid meet", style: { display: "block", width: "100%", height: "100%" }, dangerouslySetInnerHTML: { __html: s } });
+  }
+  renderVals() {
+    const p = this.props || {};
+    const base = p.base == null ? 1.85 : p.base;
+    let drivers = (Array.isArray(p.drivers) && p.drivers.length) ? p.drivers : [
+      { label: "Peak market share", low: 1.46, high: 2.24, range: "14% ↔ 30%" },
+      { label: "Time to broad access", low: 1.52, high: 2.13, range: "36 ↔ 12 mo" },
+      { label: "Net price / WAC", low: 1.58, high: 2.08, range: "−18% ↔ +12%" },
+      { label: "Probability of success", low: 1.61, high: 2.04, range: "58% ↔ 78%" },
+      { label: "Persistence (yr 2+)", low: 1.67, high: 1.99, range: "62% ↔ 81%" },
+      { label: "Eligible population", low: 1.70, high: 1.97, range: "180K ↔ 240K" },
+      { label: "COGS / royalty stack", low: 1.74, high: 1.94, range: "26% ↔ 16%" },
+    ];
+    drivers = drivers.slice().sort((a, b) => Math.abs(b.high - b.low) - Math.abs(a.high - a.low));
+    const allV = drivers.flatMap((d) => [d.low, d.high]).concat(base);
+    const pad = 0.1;
+    const xMin = p.xMin == null ? Math.floor((Math.min(...allV) - pad) * 10) / 10 : p.xMin;
+    const xMax = p.xMax == null ? Math.ceil((Math.max(...allV) + pad) * 10) / 10 : p.xMax;
+    return {
+      theme: p.theme || "immunology",
+      eyebrow: p.eyebrow ?? "Sensitivity · One-Way NPV",
+      title: p.title ?? "Peak share and access timing drive the NPV swing",
+      classification: p.classification ?? "Confidential",
+      exhibitNo: p.exhibitNo ?? "Exhibit 12",
+      support: p.support ?? "Each driver flexed independently to its P10/P90 while holding others at base. Bars are ordered by swing magnitude — the classic tornado.",
+      baseLabel: p.baseLabel ?? ("Base $" + base.toFixed(2) + "B"),
+      widestSwing: p.widestSwing ?? ("±$" + (Math.abs(drivers[0].high - drivers[0].low) / 2).toFixed(2) + "B"),
+      widestNote: p.widestNote ?? "Peak share alone moves NPV by the largest margin — the single biggest lever.",
+      implication: p.implication ?? "Three commercial drivers — share, access timing, and net price — account for ~70% of total variance. Diligence and launch planning should concentrate here.",
+      takeaway: p.takeaway ?? "Value is overwhelmingly commercial-driven; protecting peak share and compressing time-to-access matters more than any single clinical assumption.",
+      footnote: p.footnote ?? ("Base NPV $" + base.toFixed(2) + "B · each driver flexed to P10/P90 · Eugene Zhou DCF sensitivity"),
+      pageNo: p.pageNo ?? "17",
+      chart: this.buildChart(base, drivers, xMin, xMax),
+    };
+  }
+}
+</script>
+</body>
+</html>

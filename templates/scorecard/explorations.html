@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="design_doc_mode" content="canvas">
+<title>Go / No-Go Scorecard — Design Explorations</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin:0; background:#20303a; font-family:var(--font-sans); }
+  .frame { position:absolute; width:1280px; height:720px; background:var(--bg-page);
+    color:var(--text-primary); overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  .pad { position:absolute; inset:56px 64px 52px; display:flex; flex-direction:column; }
+  .eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); }
+  .eyebrow::before { content:""; width:24px; height:3px; border-radius:2px; background:var(--accent); }
+  .h1 { font-family:var(--font-display); font-weight:400; font-size:27px; line-height:1.15;
+    letter-spacing:-.01em; margin:11px 0 0; max-width:62ch; }
+  .h1 b { font-weight:600; color:var(--accent-text); }
+  .badge-tag { position:absolute; top:56px; right:64px; font-family:var(--font-mono); font-size:10.5px;
+    font-weight:600; letter-spacing:.08em; color:var(--accent-text); padding:3px 9px;
+    border:1px solid var(--accent); border-radius:999px; }
+  .vlabel { position:absolute; top:-30px; left:0; font-family:var(--font-mono); font-size:13px;
+    color:#9fb0ba; letter-spacing:.04em; }
+  .vnote { position:absolute; top:-30px; left:340px; font-family:var(--font-mono); font-size:12px;
+    color:#6f828d; letter-spacing:.02em; }
+  .takeaway { display:flex; align-items:center; gap:14px; background:var(--accent-soft); border-radius:8px;
+    padding:12px 18px; }
+  .takeaway .lab { font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.12em;
+    text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none; }
+  .takeaway .txt { font-size:14.5px; line-height:1.4; font-weight:500; }
+  .takeaway .txt b { color:var(--accent-text); }
+  .foot { position:absolute; left:64px; right:64px; bottom:20px; display:flex; justify-content:space-between;
+    align-items:center; border-top:1px solid var(--border-subtle); padding-top:10px; }
+  .foot .src { font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted); }
+  .foot .pg { font-family:var(--font-mono); font-size:11px; color:var(--text-muted); }
+  .mono { font-family:var(--font-mono); }
+</style>
+</head>
+<body data-brand="meridian" data-theme="immunology">
+
+<!-- ============ FRAME A — WEIGHTED DOT MATRIX (current) ============ -->
+<div class="frame" style="left:80px; top:120px;">
+  <div class="vlabel">A · Weighted dot matrix</div>
+  <div class="vnote">current pattern — every score visible, composite + verdict row</div>
+  <div class="badge-tag">Exhibit 7</div>
+  <div class="pad">
+    <div class="eyebrow">Decision Framework · Weighted Scoring</div>
+    <h1 class="h1">Only plaque psoriasis <b>clears the 4.0 go threshold</b> — by a decisive margin</h1>
+    <div id="A_grid" style="margin-top:16px;"></div>
+    <div class="takeaway" style="margin-top:auto;">
+      <span class="lab">Takeaway</span>
+      <span class="txt">The lead option wins on the <b>highest-weight criteria</b>; no reweighting within reason changes the ranking.</span>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Source: Eugene Zhou deal-team scoring; KOL validation · composite = Σ(score×weight)</span><span class="pg">18</span></div>
+</div>
+
+<!-- ============ FRAME B — COMPOSITE RANKING + THRESHOLD ============ -->
+<div class="frame" style="left:1520px; top:120px;">
+  <div class="vlabel">B · Composite ranking + go line</div>
+  <div class="vnote">answer-first — composite bars against the go threshold</div>
+  <div class="badge-tag">Exhibit 7</div>
+  <div class="pad">
+    <div class="eyebrow">Decision Framework · Weighted Scoring</div>
+    <h1 class="h1">One option clears the bar. <b>Plaque psoriasis is the go</b>; the others don't qualify</h1>
+    <div id="B_rank" style="flex:1; margin-top:22px; display:flex; flex-direction:column; justify-content:center;"></div>
+    <div class="takeaway" style="margin-top:6px;">
+      <span class="lab">Takeaway</span>
+      <span class="txt">A <b>0.9-point gap</b> to the next option — the decision is unambiguous, not a close call.</span>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Source: Eugene Zhou deal-team scoring · Go ≥4.0 · Conditional 3.0–4.0 · No-go &lt;3.0</span><span class="pg">18</span></div>
+</div>
+
+<!-- ============ FRAME C — CRITERIA CONTRIBUTION (stacked) ============ -->
+<div class="frame" style="left:2960px; top:120px;">
+  <div class="vlabel">C · Criteria contribution</div>
+  <div class="vnote">stacked composite — shows which weighted criteria build the score</div>
+  <div class="badge-tag">Exhibit 7</div>
+  <div class="pad">
+    <div class="eyebrow">Decision Framework · Weighted Scoring</div>
+    <h1 class="h1">The lead is built on the <b>two heaviest criteria</b> — market and feasibility</h1>
+    <div style="flex:1; display:grid; grid-template-columns:1fr 232px; gap:28px; min-height:0; margin-top:18px;">
+      <div id="C_stack" style="display:flex; flex-direction:column; justify-content:center;"></div>
+      <div id="C_legend" style="align-self:center;"></div>
+    </div>
+    <div class="takeaway" style="margin-top:4px;">
+      <span class="lab">Takeaway</span>
+      <span class="txt">The lead's advantage is <b>concentrated in the high-weight criteria</b>, so the ranking is robust to small score changes.</span>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Source: Eugene Zhou deal-team scoring · segment width = score×weight ÷ Σweight</span><span class="pg">18</span></div>
+</div>
+
+<!-- ============ FRAME D — VERDICT GAUGES ============ -->
+<div class="frame" style="left:4400px; top:120px;">
+  <div class="vlabel">D · Verdict gauges</div>
+  <div class="vnote">executive-forward — verdict + composite gauge per option</div>
+  <div class="badge-tag">Exhibit 7</div>
+  <div class="pad">
+    <div class="eyebrow">Decision Framework · Weighted Scoring</div>
+    <h1 class="h1">Three options, <b>one green light</b> — the recommendation at a glance</h1>
+    <div id="D_gauges" style="flex:1; margin-top:18px; display:grid; grid-template-columns:repeat(3,1fr); gap:22px; align-items:stretch;"></div>
+    <div class="takeaway" style="margin-top:14px;">
+      <span class="lab">Takeaway</span>
+      <span class="txt">Advance <b>plaque psoriasis</b> now; hold psoriatic arthritis as a fast-follow pending feasibility data; deprioritize IBD.</span>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Source: Eugene Zhou deal-team scoring; KOL validation · thresholds pre-agreed at diligence kickoff</span><span class="pg">18</span></div>
+</div>
+
+<script>
+/* ===================== SHARED DATA ===================== */
+const OPTIONS = [
+  { name:"Plaque psoriasis", tag:"Lead" },
+  { name:"Psoriatic arthritis", tag:"Fast-follow" },
+  { name:"IBD", tag:"Watch" },
+];
+const CRITERIA = [
+  { crit:"Addressable market",     w:25, s:[5,3,4] },
+  { crit:"Clinical feasibility",   w:20, s:[5,4,2] },
+  { crit:"Unmet need",             w:20, s:[4,4,3] },
+  { crit:"Competitive intensity",  w:15, s:[4,3,1] },
+  { crit:"Access & reimbursement", w:12, s:[4,3,2] },
+  { crit:"Strategic fit",          w:8,  s:[5,4,3] },
+];
+const GO=4.0, COND=3.0;
+const totalW = CRITERIA.reduce((a,c)=>a+c.w,0);
+const composite = OPTIONS.map((_,ci)=> CRITERIA.reduce((a,c)=>a + c.s[ci]*c.w,0)/totalW );
+const verdictOf = v => v>=GO ? ['GO','var(--c-go-600)','var(--c-go-100)','var(--c-go-700)']
+                     : v>=COND ? ['CONDITIONAL','var(--c-caution-600)','var(--c-caution-100)','var(--c-caution-700)']
+                     : ['NO-GO','var(--c-stop-600)','var(--c-stop-100)','var(--c-stop-700)'];
+// contribution palette (sequential, criterion by weight order)
+const SEG = ['var(--c-ocean-600)','var(--c-ocean-500)','var(--c-teal-500)','var(--c-teal-400)','var(--c-sand-400)','var(--c-mist-300)'];
+
+/* ===================== A — DOT MATRIX ===================== */
+(function(){
+  const wrap = document.getElementById('A_grid');
+  const cols = '32% 1fr 1fr 1fr';
+  let html = `<div style="display:grid;grid-template-columns:${cols};padding:0 14px 6px;align-items:end;">
+    <div></div>` +
+    OPTIONS.map((o,i)=>`<div style="text-align:center;"><div style="font-size:15px;font-weight:${i===0?700:600};color:${i===0?'var(--accent-text)':'var(--text-primary)'};">${o.name}</div><div class="mono" style="font-size:10px;color:var(--text-muted);text-transform:uppercase;margin-top:1px;">${o.tag}</div></div>`).join('') +
+    `</div>`;
+  CRITERIA.forEach(c=>{
+    html += `<div style="display:grid;grid-template-columns:${cols};padding:3px 14px;border-top:1px solid var(--border-subtle);align-items:center;">
+      <div><div style="font-size:13.5px;font-weight:600;">${c.crit}</div><div class="mono" style="font-size:10px;color:var(--text-muted);">weight ${c.w}%</div></div>` +
+      c.s.map((sc,ci)=>{
+        const col = ci===0?'var(--accent)':'var(--c-mist-300)';
+        const dots = Array.from({length:5},(_,d)=>`<span style="width:11px;height:11px;border-radius:999px;border:1.5px solid ${col};background:${d<sc?col:'transparent'};"></span>`).join('');
+        return `<div style="text-align:center;padding:5px 8px;"><span style="display:inline-flex;gap:5px;align-items:center;">${dots}<span class="mono" style="font-size:11px;color:var(--text-muted);margin-left:6px;">${sc}</span></span></div>`;
+      }).join('') + `</div>`;
+  });
+  // composite
+  html += `<div style="display:grid;grid-template-columns:${cols};padding:9px 14px 0;border-top:2px solid var(--border-strong);align-items:center;">
+    <div><div style="font-size:14px;font-weight:600;">Weighted composite</div><div class="mono" style="font-size:10px;color:var(--text-muted);">go threshold ≥ 4.0</div></div>` +
+    composite.map((v,i)=>{ const [,c]=verdictOf(v); return `<div style="text-align:center;"><span class="mono" style="font-size:23px;font-weight:600;color:${c};">${v.toFixed(1)}<span style="font-size:13px;color:var(--text-muted);font-weight:400;"> / 5</span></span></div>`; }).join('') + `</div>`;
+  // verdict chips
+  html += `<div style="display:grid;grid-template-columns:${cols};padding:8px 14px 0;align-items:center;"><div></div>` +
+    composite.map(v=>{ const [lab,c,bg]=verdictOf(v); return `<div style="text-align:center;"><span style="display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;font-size:12.5px;font-weight:700;background:${bg};color:${c};"><span style="width:8px;height:8px;border-radius:999px;background:${c};"></span>${lab}</span></div>`; }).join('') + `</div>`;
+  wrap.innerHTML = html;
+})();
+
+/* ===================== B — COMPOSITE RANKING ===================== */
+(function(){
+  const wrap = document.getElementById('B_rank');
+  const order = OPTIONS.map((o,i)=>({o,i,v:composite[i]})).sort((a,b)=>b.v-a.v);
+  const max = 5, goPct = GO/max*100;
+  // threshold rail
+  const rail = document.createElement('div');
+  rail.style.cssText='position:relative;margin:0 0 14px 210px;height:16px;';
+  rail.innerHTML = `<div style="position:absolute;left:${goPct}%;top:-4px;bottom:-260px;width:2px;background:var(--c-go-600);"></div>
+    <div style="position:absolute;left:${goPct}%;top:-4px;transform:translateX(-50%);font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--c-go-700);background:var(--bg-page);padding:0 6px;">GO ≥ 4.0</div>`;
+  wrap.appendChild(rail);
+  order.forEach(({o,i,v})=>{
+    const [lab,c,bg,ct]=verdictOf(v);
+    const row=document.createElement('div');
+    row.style.cssText='display:grid;grid-template-columns:198px 1fr;align-items:center;gap:12px;padding:11px 0;';
+    row.innerHTML = `
+      <div style="text-align:right;padding-right:6px;">
+        <div style="font-size:15.5px;font-weight:${i===0?700:600};color:${i===0?'var(--accent-text)':'var(--text-primary)'};">${o.name}</div>
+        <div class="mono" style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">${o.tag}</div>
+      </div>
+      <div style="position:relative;height:34px;">
+        <div style="position:absolute;inset:0;background:var(--c-mist-100);border-radius:6px;"></div>
+        <div style="position:absolute;left:0;top:0;bottom:0;width:${v/max*100}%;background:${c};border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;">
+          <span class="mono" style="font-size:15px;font-weight:600;color:#fff;">${v.toFixed(1)}</span>
+        </div>
+        <span style="position:absolute;left:calc(${v/max*100}% + 12px);top:50%;transform:translateY(-50%);font-size:11.5px;font-weight:700;color:${ct};">${lab}</span>
+      </div>`;
+    wrap.appendChild(row);
+  });
+})();
+
+/* ===================== C — CRITERIA CONTRIBUTION ===================== */
+(function(){
+  const wrap = document.getElementById('C_stack');
+  const max=5;
+  OPTIONS.forEach((o,ci)=>{
+    const v=composite[ci]; const [lab,c,bg,ct]=verdictOf(v);
+    const row=document.createElement('div');
+    row.style.cssText='margin:11px 0;';
+    let segs='';
+    CRITERIA.forEach((cr,k)=>{
+      const contrib = cr.s[ci]*cr.w/totalW; // in points
+      const wPct = contrib/max*100;
+      segs += `<div title="${cr.crit}" style="width:${wPct}%;background:${SEG[k]};height:100%;border-right:1.5px solid var(--bg-page);"></div>`;
+    });
+    const goPct = GO/max*100;
+    row.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">
+        <span style="font-size:14.5px;font-weight:${ci===0?700:600};color:${ci===0?'var(--accent-text)':'var(--text-primary)'};white-space:nowrap;">${o.name}</span>
+        <span><span class="mono" style="font-size:15px;font-weight:600;color:${c};">${v.toFixed(1)}</span> <span style="font-size:11.5px;font-weight:700;color:${ct};margin-left:6px;">${lab}</span></span>
+      </div>
+      <div style="position:relative;height:26px;border-radius:5px;overflow:hidden;background:var(--c-mist-100);">
+        <div style="display:flex;height:100%;width:100%;">${segs}</div>
+        <div style="position:absolute;left:${goPct}%;top:-3px;bottom:-3px;width:2px;background:var(--ink-900);opacity:.55;"></div>
+      </div>`;
+    wrap.appendChild(row);
+  });
+  // go marker caption
+  const cap=document.createElement('div');
+  cap.style.cssText='margin-top:6px;font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);';
+  cap.innerHTML = `▎ vertical line = 4.0 go threshold`;
+  wrap.appendChild(cap);
+
+  const leg=document.getElementById('C_legend');
+  leg.innerHTML = `<div style="font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">Criteria (by weight)</div>` +
+    CRITERIA.map((cr,k)=>`<div style="display:flex;align-items:center;gap:9px;margin-bottom:11px;"><span style="width:13px;height:13px;border-radius:3px;background:${SEG[k]};flex:none;"></span><span style="font-size:11.5px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${cr.crit}</span><span class="mono" style="font-size:10.5px;color:var(--text-muted);margin-left:auto;flex:none;">${cr.w}%</span></div>`).join('');
+})();
+
+/* ===================== D — VERDICT GAUGES ===================== */
+(function(){
+  const wrap=document.getElementById('D_gauges');
+  const R=52, C=2*Math.PI*R, max=5;
+  OPTIONS.forEach((o,ci)=>{
+    const v=composite[ci]; const [lab,c,bg,ct]=verdictOf(v);
+    const frac=v/max;
+    const card=document.createElement('div');
+    const lead = ci===0;
+    card.style.cssText=`display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 16px 20px;border-radius:12px;border:1.5px solid ${lead?'var(--accent)':'var(--border-subtle)'};background:${lead?'var(--accent-soft)':'var(--bg-raised)'};`;
+    card.innerHTML = `
+      <div style="font-size:16px;font-weight:${lead?700:600};color:${lead?'var(--accent-text)':'var(--text-primary)'};white-space:nowrap;">${o.name}</div>
+      <div class="mono" style="font-size:10px;color:var(--text-muted);text-transform:uppercase;margin-top:2px;">${o.tag}</div>
+      <div style="position:relative;width:132px;height:132px;margin:16px 0 8px;">
+        <svg viewBox="0 0 132 132" style="width:100%;height:100%;transform:rotate(-90deg);">
+          <circle cx="66" cy="66" r="${R}" fill="none" stroke="var(--c-mist-200)" stroke-width="11"></circle>
+          <circle cx="66" cy="66" r="${R}" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"
+            stroke-dasharray="${(frac*C).toFixed(1)} ${C.toFixed(1)}"></circle>
+        </svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <span class="mono" style="font-size:30px;font-weight:600;color:${c};line-height:1;">${v.toFixed(1)}</span>
+          <span style="font-size:10.5px;color:var(--text-muted);">of 5.0</span>
+        </div>
+      </div>
+      <span style="display:inline-flex;align-items:center;gap:7px;padding:6px 16px;border-radius:999px;font-size:13px;font-weight:700;background:${bg};color:${c};"><span style="width:8px;height:8px;border-radius:999px;background:${c};"></span>${lab}</span>`;
+    wrap.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>

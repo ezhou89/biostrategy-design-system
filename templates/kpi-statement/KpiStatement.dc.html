@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="KPI Statement" description="Headline metric slide. Variant: one hero figure, or three across. Theme-aware, with source." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-surface="{{ surface }}" data-screen-label="KPI Statement" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <div style="position:absolute; left:64px; right:64px; top:64px; bottom:64px; display:flex; flex-direction:column;">
+    <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);"><span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}</div>
+
+    <sc-if value="{{ isSingle }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; max-width:24ch;">
+        <div style="display:flex; align-items:baseline; gap:18px;"><span style="font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-weight:500; font-size:150px; line-height:0.9; letter-spacing:-0.02em; color:var(--accent);">{{ heroValue }}</span><span style="font-family:var(--font-mono); font-weight:600; font-size:24px; color:var(--c-go-600);">{{ heroDelta }}</span></div>
+        <div style="font-family:var(--font-display); font-weight:400; font-size:34px; line-height:1.2; margin-top:20px; color:var(--text-primary); max-width:20ch;">{{ heroLabel }}</div>
+        <div style="font-size:16px; color:var(--text-secondary); margin-top:12px; max-width:50ch; line-height:1.45;">{{ heroCaption }}</div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isTriple }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+        <h1 style="font-family:var(--font-display); font-weight:400; font-size:34px; line-height:1.14; letter-spacing:-0.01em; margin:0 0 44px; max-width:34ch; color:var(--text-primary);">{{ title }}</h1>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:40px;">
+          <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3">
+            <div style="border-top:2px solid var(--accent); padding-top:18px;">
+              <div style="display:flex; align-items:baseline; gap:10px;"><span style="font-family:var(--font-mono); font-variant-numeric:tabular-nums; font-weight:500; font-size:64px; line-height:0.95; letter-spacing:-0.01em; color:var(--text-primary);">{{ s.value }}</span><span style="font-family:var(--font-mono); font-weight:600; font-size:15px; color:var(--c-go-600);">{{ s.delta }}</span></div>
+              <div style="font-size:16px; font-weight:600; color:var(--text-secondary); margin-top:14px;">{{ s.label }}</div>
+              <div style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted); margin-top:5px;">{{ s.caption }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); border-top:1px solid var(--border-subtle); padding-top:12px;">{{ footnote }}</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Triple&quot;,&quot;Single&quot;],&quot;default&quot;:&quot;Triple&quot;,&quot;tsType&quot;:&quot;\&quot;Triple\&quot; | \&quot;Single\&quot;&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Market at a Glance&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;The opportunity is large, growing, and under-served&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;stats&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ value: string; label: string; caption: string; delta?: string; deltaTone?: \&quot;go\&quot; | \&quot;stop\&quot; | \&quot;neutral\&quot; }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;footnote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Source: SEER 2024; Eugene Zhou market model&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props || {};
+    const variant = p.variant || "Triple";
+    const dc = (t) => t === "stop" ? "var(--c-stop-600)" : t === "neutral" ? "var(--text-muted)" : "var(--c-go-600)";
+    const stats = (Array.isArray(p.stats) && p.stats.length) ? p.stats : [
+      { value: "$4.7B", label: "US addressable market, 2030", caption: "+12% CAGR", delta: "", deltaTone: "go" },
+      { value: "3.2M", label: "Diagnosed prevalence (US)", caption: "rising in 45–64 cohort", delta: "", deltaTone: "go" },
+      { value: "7%", label: "Realistically branded-eligible", caption: "of diagnosed pool", delta: "", deltaTone: "go" },
+    ];
+    const hero = stats[0] || {};
+    return {
+      theme: p.theme || "immunology",
+      surface: (p.variant === "Single" && p.dark) ? "dark" : "",
+      isSingle: variant === "Single",
+      isTriple: variant !== "Single",
+      eyebrow: p.eyebrow ?? "Market at a Glance",
+      title: p.title ?? "The opportunity is large, growing, and under-served",
+      footnote: p.footnote ?? "Source: SEER 2024; Eugene Zhou market model · US, risk-adjusted",
+      heroValue: hero.value || "$4.7B",
+      heroDelta: hero.delta || "",
+      heroDeltaColor: dc(hero.deltaTone),
+      heroLabel: hero.label || "US addressable market by 2030",
+      heroCaption: hero.caption || "Growing at 12% CAGR on rising diagnosis and earlier escalation.",
+      stats: stats.map((s) => ({ ...s, deltaColor: dc(s.deltaTone) })),
+    };
+  }
+}
+</script>
+</body>
+</html>

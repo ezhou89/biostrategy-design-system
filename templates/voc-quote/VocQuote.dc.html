@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Voice of Customer / KOL Quote" description="Pull-quote slide for KOL, advisory board, or payer input. Variant: single hero quote or a 2-up panel." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-surface="{{ surface }}" data-screen-label="Voice of Customer" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <div style="position:absolute; left:64px; right:64px; top:64px; bottom:64px; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px;">
+      <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);"><span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}</div>
+      <span style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">{{ sourceTag }}</span>
+    </div>
+
+    <sc-if value="{{ isSingle }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center; max-width:30ch;">
+        <div style="font-family:var(--font-display); font-size:120px; line-height:0.6; color:var(--accent); opacity:0.5; height:60px;">“</div>
+        <blockquote style="margin:0; font-family:var(--font-display); font-weight:400; font-size:42px; line-height:1.26; letter-spacing:-0.01em; color:var(--text-primary);">{{ heroQuote }}</blockquote>
+        <div style="display:flex; align-items:center; gap:14px; margin-top:30px;">
+          <span style="width:46px; height:46px; border-radius:999px; background:var(--accent-soft); color:var(--accent-text); display:flex; align-items:center; justify-content:center; font-weight:600; font-size:16px; flex:none;">{{ heroInitials }}</span>
+          <div><div style="font-size:16px; font-weight:600; color:var(--text-primary);">{{ heroName }}</div><div style="font-size:14px; color:var(--text-muted);">{{ heroRole }}</div></div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isPanel }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+        <h1 style="font-family:var(--font-display); font-weight:400; font-size:30px; line-height:1.14; letter-spacing:-0.01em; margin:0 0 28px; max-width:40ch; color:var(--text-primary);">{{ title }}</h1>
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;">
+          <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3">
+            <div style="border:1px solid var(--border-subtle); border-left:3px solid var(--accent); border-radius:8px; background:var(--bg-raised); padding:22px 24px; display:flex; flex-direction:column;">
+              <div style="font-family:var(--font-display); font-size:46px; line-height:0.5; color:var(--accent); opacity:0.45; height:24px;">“</div>
+              <blockquote style="margin:0; font-family:var(--font-display); font-size:21px; line-height:1.34; color:var(--text-primary); flex:1;">{{ q.quote }}</blockquote>
+              <div style="display:flex; align-items:center; gap:11px; margin-top:20px; padding-top:16px; border-top:1px solid var(--border-subtle);">
+                <span style="width:36px; height:36px; border-radius:999px; background:var(--accent-soft); color:var(--accent-text); display:flex; align-items:center; justify-content:center; font-weight:600; font-size:13px; flex:none;">{{ q.initials }}</span>
+                <div><div style="font-size:14px; font-weight:600; color:var(--text-primary);">{{ q.name }}</div><div style="font-size:12.5px; color:var(--text-muted);">{{ q.role }}</div></div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); border-top:1px solid var(--border-subtle); padding-top:12px;">{{ footnote }}</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Panel&quot;,&quot;Single&quot;],&quot;default&quot;:&quot;Panel&quot;,&quot;tsType&quot;:&quot;\&quot;Panel\&quot; | \&quot;Single\&quot;&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;dark&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Voice of Customer · Advisory Board&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;sourceTag&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Primary research&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Three constituencies, one message: timing and convenience decide adoption&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;quotes&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ quote: string; name: string; role: string }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;footnote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Source: Eugene Zhou primary research · verbatim, lightly edited&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  initials(name) {
+    return String(name || "").split(" ").map((w) => w[0]).filter(Boolean).slice(0, 2).join("").toUpperCase();
+  }
+  renderVals() {
+    const p = this.props || {};
+    const variant = p.variant || "Panel";
+    const quotes = (Array.isArray(p.quotes) && p.quotes.length) ? p.quotes : [
+      { quote: "The diagnostic delay is the single biggest lever — most patients are lost before they ever reach us.", name: "Dr. A. Mensah", role: "KOL · academic neurology" },
+      { quote: "Convenience changes the conversation with patients on maintenance. A longer interval is a real differentiator.", name: "Dr. L. Romano", role: "Community dermatology" },
+      { quote: "We will not move on step-therapy without head-to-head data versus the entrenched options.", name: "VP, Pharmacy", role: "Regional payer" },
+    ];
+    const hero = quotes[0] || {};
+    return {
+      theme: p.theme || "immunology",
+      surface: (variant === "Single" && p.dark) ? "dark" : "",
+      isSingle: variant === "Single",
+      isPanel: variant !== "Single",
+      eyebrow: p.eyebrow ?? "Voice of Customer · Advisory Board",
+      sourceTag: p.sourceTag ?? "Primary research",
+      title: p.title ?? "Three constituencies, one message: timing and convenience decide adoption",
+      footnote: p.footnote ?? "Source: Eugene Zhou primary research — 8 KOLs, 6 community physicians, 4 payers · Q1 2026 · verbatim, lightly edited",
+      heroQuote: hero.quote || "",
+      heroName: hero.name || "",
+      heroRole: hero.role || "",
+      heroInitials: this.initials(hero.name),
+      quotes: quotes.map((q) => ({ ...q, initials: this.initials(q.name) })),
+    };
+  }
+}
+</script>
+</body>
+</html>

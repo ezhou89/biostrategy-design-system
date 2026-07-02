@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Pipeline / Development Gantt" description="Program timeline — phase bars across a year axis with milestone diamonds, today marker and takeaway." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-screen-label="Pipeline Gantt" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <div style="position:absolute; left:64px; right:64px; top:64px; bottom:64px; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);"><span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}</div>
+        <h1 style="font-family:var(--font-display); font-weight:400; font-size:30px; line-height:1.14; letter-spacing:-0.01em; margin:13px 0 0; max-width:52ch; color:var(--text-primary);">{{ title }}</h1>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex:none; padding-top:2px;">
+        <span style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">{{ classification }}</span>
+        <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:0.08em; color:var(--accent-text); padding:3px 9px; border:1px solid var(--accent); border-radius:999px;">{{ exhibitNo }}</span>
+      </div>
+    </div>
+    <p style="font-size:16px; line-height:1.45; color:var(--text-secondary); margin:9px 0 0; max-width:92ch;">{{ support }}</p>
+
+    <div style="margin-top:18px; flex:1; display:flex; flex-direction:column; min-height:0;">
+      <div style="display:grid; grid-template-columns:188px 1fr; border-bottom:1px solid var(--border-default); padding-bottom:8px;">
+        <div></div>
+        <div style="display:grid; grid-template-columns:repeat(7, 1fr);">
+          <div style="font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--text-secondary); text-align:center;">2026</div>
+          <div style="font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--text-secondary); text-align:center;">2027</div>
+          <div style="font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--text-secondary); text-align:center;">2028</div>
+          <div style="font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--text-secondary); text-align:center;">2029</div>
+          <div style="font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--text-secondary); text-align:center;">2030</div>
+          <div style="font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--text-secondary); text-align:center;">2031</div>
+          <div style="font-family:var(--font-mono); font-size:12px; font-weight:600; color:var(--text-secondary); text-align:center;">2032</div>
+        </div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; justify-content:space-around; position:relative;">
+        <div style="position:absolute; left:calc(188px + 0.03333 * (100% - 188px)); top:0; bottom:22px; width:0; border-left:1.5px dashed var(--c-azure-600);"></div>
+        <div style="position:absolute; left:calc(188px + 0.03333 * (100% - 188px)); top:-2px; transform:translateX(-50%); font-family:var(--font-mono); font-size:10px; font-weight:600; color:var(--c-azure-700); background:var(--bg-page); padding:0 5px;">Today</div>
+          <div style="display:grid; grid-template-columns:188px 1fr; align-items:center; padding:7px 0;">
+            <div><div style="font-size:14px; font-weight:600; color:var(--text-primary);">MB-101</div><div style="font-size:11.5px; color:var(--text-muted);">Plaque psoriasis</div></div>
+            <div style="position:relative; height:30px;">
+              <div style="position:absolute; left:0.00%; width:41.67%; top:6px; height:18px; background:var(--accent); border-radius:4px; display:flex; align-items:center; padding:0 9px; overflow:hidden;"><span style="font-size:11px; font-weight:600; color:#fff; white-space:nowrap;">Phase III</span></div>
+              <div style="position:absolute; left:41.67%; width:13.33%; top:6px; height:18px; background:var(--c-azure-600); border-radius:4px; display:flex; align-items:center; padding:0 9px; overflow:hidden;"><span style="font-size:11px; font-weight:600; color:#fff; white-space:nowrap;">Filing</span></div>
+              <div style="position:absolute; left:55.00%; width:45.00%; top:6px; height:18px; background:var(--accent-strong); border-radius:4px; display:flex; align-items:center; padding:0 9px; overflow:hidden;"><span style="font-size:11px; font-weight:600; color:#fff; white-space:nowrap;">Launch</span></div>
+              <div title="Ph III readout" style="position:absolute; left:41.67%; top:9px; width:13px; height:13px; transform:translateX(-50%) rotate(45deg); background:var(--c-azure-600); border:1.5px solid var(--bg-page);"></div>
+              <div title="Approval" style="position:absolute; left:58.33%; top:9px; width:13px; height:13px; transform:translateX(-50%) rotate(45deg); background:var(--c-azure-600); border:1.5px solid var(--bg-page);"></div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:188px 1fr; align-items:center; padding:7px 0;">
+            <div><div style="font-size:14px; font-weight:600; color:var(--text-primary);">MB-101</div><div style="font-size:11.5px; color:var(--text-muted);">Psoriatic arthritis</div></div>
+            <div style="position:relative; height:30px;">
+              <div style="position:absolute; left:0.00%; width:25.00%; top:6px; height:18px; background:var(--seq-4); border-radius:4px; display:flex; align-items:center; padding:0 9px; overflow:hidden;"><span style="font-size:11px; font-weight:600; color:#fff; white-space:nowrap;">Phase II</span></div>
+              <div style="position:absolute; left:28.33%; width:38.33%; top:6px; height:18px; background:var(--accent); border-radius:4px; display:flex; align-items:center; padding:0 9px; overflow:hidden;"><span style="font-size:11px; font-weight:600; color:#fff; white-space:nowrap;">Phase III</span></div>
+              <div style="position:absolute; left:66.67%; width:16.67%; top:6px; height:18px; background:var(--c-azure-600); border-radius:4px; display:flex; align-items:center; padding:0 9px; overflow:hidden;"><span style="font-size:11px; font-weight:600; color:#fff; white-space:nowrap;">Filing</span></div>
+              <div title="Ph II readout" style="position:absolute; left:25.00%; top:9px; width:13px; height:13px; transform:translateX(-50%) rotate(45deg); background:var(--c-azure-600); border:1.5px solid var(--bg-page);"></div>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:188px 1fr; align-items:center; padding:7px 0;">
+            <div><div style="font-size:14px; font-weight:600; color:var(--text-primary);">MB-205</div><div style="font-size:11.5px; color:var(--text-muted);">IBD (exploratory)</div></div>
+            <div style="position:relative; height:30px;">
+              <div style="position:absolute; left:0.00%; width:25.00%; top:6px; height:18px; background:var(--c-mist-300); border-radius:4px; display:flex; align-items:center; padding:0 9px; overflow:hidden;"><span style="font-size:11px; font-weight:600; color:var(--c-ink-900); white-space:nowrap;">Preclinical</span></div>
+              <div style="position:absolute; left:25.00%; width:25.00%; top:6px; height:18px; background:var(--seq-3); border-radius:4px; display:flex; align-items:center; padding:0 9px; overflow:hidden;"><span style="font-size:11px; font-weight:600; color:var(--c-ink-900); white-space:nowrap;">Phase I</span></div>
+              <div title="IND" style="position:absolute; left:25.00%; top:9px; width:13px; height:13px; transform:translateX(-50%) rotate(45deg); background:var(--c-azure-600); border:1.5px solid var(--bg-page);"></div>
+            </div>
+          </div>
+      </div>
+      <div style="display:flex; gap:18px; margin-top:4px;">
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:12px; height:12px; border-radius:3px; background:var(--accent);"></span>Phase III</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:12px; height:12px; border-radius:3px; background:var(--c-azure-600);"></span>Filing</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:12px; height:12px; border-radius:3px; background:var(--accent-strong);"></span>Launch</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:12px; height:12px; border-radius:3px; background:var(--seq-4);"></span>Phase II</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:12px; height:12px; border-radius:3px; background:var(--c-mist-300);"></span>Preclinical</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:12px; height:12px; border-radius:3px; background:var(--seq-3);"></span>Phase I</span>
+        <span style="display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary);"><span style="width:11px; height:11px; transform:rotate(45deg); background:var(--c-azure-600);"></span>Milestone / catalyst</span>
+      </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:14px; margin-top:14px; background:var(--accent-soft); border-radius:8px; padding:13px 18px;">
+      <span style="font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none;">Takeaway</span>
+      <span style="font-size:15.5px; line-height:1.4; color:var(--text-primary); font-weight:500;">{{ takeaway }}</span>
+    </div>
+  </div>
+  <div style="position:absolute; left:64px; right:64px; bottom:26px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--border-subtle); padding-top:10px;">
+    <div style="font-family:var(--font-mono); font-size:10.5px; line-height:1.4; color:var(--text-muted);">{{ footnote }}</div>
+    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); flex:none;">{{ pageNo }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Development Plan · Program Timeline&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Lead indication reaches market in 2029; the fast-follow lands two years later&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;support&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Sequenced development across the portfolio.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;startYear&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:2026,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;endYear&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:2032,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;programs&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ name: string; indication: string; bars: { phase: string; from: number; to: number; fill?: string }[]; milestones: { at: number; label: string }[] }[] — from/to are fractional years&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;takeaway&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Three catalysts in the next 36 months define the value-inflection calendar.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;footnote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Source: Eugene Zhou development plan · indicative timing&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;classification&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Confidential&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;exhibitNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Exhibit 13&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;pageNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;22&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props || {};
+    const startYear = p.startYear == null ? 2026 : p.startYear;
+    const endYear = p.endYear == null ? 2032 : p.endYear;
+    const span = endYear - startYear;
+    const years = [];
+    for (let y = startYear; y <= endYear; y++) years.push(y);
+    const pos = (yr) => ((yr - startYear) / span * 100);
+    const phaseFill = {
+      "preclinical": "var(--c-mist-300)", "phase i": "var(--seq-3)", "phase ii": "var(--seq-4)",
+      "phase iii": "var(--accent)", "filing": "var(--c-azure-600)", "launch": "var(--accent-strong)", "market": "var(--accent-strong)",
+    };
+    const programs = (Array.isArray(p.programs) && p.programs.length) ? p.programs : [
+      { name: "MB-101", indication: "Plaque psoriasis", bars: [{ phase: "Phase III", from: 2026.0, to: 2028.5 }, { phase: "Filing", from: 2028.5, to: 2029.3 }, { phase: "Launch", from: 2029.3, to: 2032 }], milestones: [{ at: 2028.5, label: "Ph III readout" }, { at: 2029.5, label: "Approval" }] },
+      { name: "MB-101", indication: "Psoriatic arthritis", bars: [{ phase: "Phase II", from: 2026.0, to: 2027.5 }, { phase: "Phase III", from: 2027.7, to: 2030 }, { phase: "Filing", from: 2030, to: 2031 }], milestones: [{ at: 2027.5, label: "Ph II readout" }] },
+      { name: "MB-205", indication: "IBD (exploratory)", bars: [{ phase: "Preclinical", from: 2026.0, to: 2027.5 }, { phase: "Phase I", from: 2027.5, to: 2029 }], milestones: [{ at: 2027.5, label: "IND" }] },
+    ];
+    const usedPhases = {};
+    const out = programs.map((prog) => ({
+      name: prog.name, indication: prog.indication,
+      bars: (prog.bars || []).map((b) => {
+        const key = String(b.phase).toLowerCase();
+        const fill = b.fill || phaseFill[key] || "var(--seq-4)";
+        usedPhases[b.phase] = fill;
+        const light = key === "preclinical" || key === "phase i";
+        return { label: b.phase, left: pos(b.from).toFixed(2) + "%", width: ((b.to - b.from) / span * 100).toFixed(2) + "%", fill, textColor: light ? "var(--c-ink-900)" : "#fff" };
+      }),
+      milestones: (prog.milestones || []).map((m) => ({ left: pos(m.at).toFixed(2) + "%", label: m.label, fill: "var(--c-azure-600)" })),
+    }));
+    return {
+      theme: p.theme || "immunology",
+      eyebrow: p.eyebrow ?? "Development Plan · Program Timeline",
+      title: p.title ?? "Lead indication reaches market in 2029; the fast-follow lands two years later",
+      classification: p.classification ?? "Confidential",
+      exhibitNo: p.exhibitNo ?? "Exhibit 13",
+      support: p.support ?? "Sequenced development across the portfolio. The lead program drives the first approval; later programs are gated behind their respective readouts to manage capital.",
+      takeaway: p.takeaway ?? "Three catalysts in the next 36 months — the Phase III readout, the PsA Phase II readout, and first approval — define the value-inflection calendar.",
+      footnote: p.footnote ?? "Source: Eugene Zhou development plan · Bars = phase duration; diamonds = key catalysts · indicative timing",
+      pageNo: p.pageNo ?? "22",
+      years, yearCount: years.length,
+      todayLeft: "calc(188px + " + (pos(startYear + 0.2) / 100) + " * (100% - 188px))",
+      programs: out,
+      legend: Object.keys(usedPhases).map((k) => ({ label: k, fill: usedPhases[k] })),
+    };
+  }
+}
+</script>
+</body>
+</html>

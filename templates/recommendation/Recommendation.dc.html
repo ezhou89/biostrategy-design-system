@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Recommendation / Next Steps" description="Closing slide — Now/Next/Later sequence with owners, immediate steps, and a verdict stamp. Dark variant." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-surface="{{ surface }}" data-screen-label="Recommendation" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <div style="position:absolute; left:64px; right:64px; top:64px; bottom:64px; display:flex; flex-direction:column;">
+    <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);"><span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}</div>
+    <h1 style="font-family:var(--font-display); font-weight:400; font-size:34px; line-height:1.14; letter-spacing:-0.01em; margin:14px 0 0; max-width:30ch; color:var(--text-primary);">{{ title }}</h1>
+
+    <div style="margin-top:28px; flex:1; display:grid; grid-template-columns:1.1fr 1fr; gap:60px; align-items:start; min-height:0;">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <sc-for list="{{ sequence }}" as="s" hint-placeholder-count="3">
+          <div style="display:grid; grid-template-columns:84px 1fr; gap:18px; align-items:center; padding:16px 18px; border-radius:8px; background:var(--bg-raised); border:1px solid var(--border-default);">
+            <span style="font-family:var(--font-mono); font-size:12px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-text);">{{ s.when }}</span>
+            <div><div style="font-size:18px; font-weight:600; color:var(--text-primary);">{{ s.title }}</div><div style="font-size:13.5px; color:var(--text-secondary); margin-top:3px; line-height:1.4;">{{ s.note }}</div></div>
+          </div>
+        </sc-for>
+      </div>
+      <div>
+        <div style="font-size:12px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-text); margin-bottom:16px;">{{ stepsHeading }}</div>
+        <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+          <div style="display:flex; gap:14px; padding:12px 0; border-top:1px solid var(--border-subtle);">
+            <span style="font-family:var(--font-mono); font-size:13px; font-weight:600; color:var(--accent-text); flex:none; width:22px;">{{ st.n }}</span>
+            <div style="font-size:15px; line-height:1.42; color:var(--text-primary);">{{ st.text }} <span style="color:var(--text-muted);">{{ st.owner }}</span></div>
+          </div>
+        </sc-for>
+        <div style="display:inline-flex; align-items:center; gap:10px; padding:8px 18px; border-radius:999px; background:var(--c-go-600); color:#fff; font-size:13px; font-weight:700; letter-spacing:0.04em; margin-top:18px;"><span style="width:8px; height:8px; border-radius:999px; background:#fff;"></span>{{ stamp }}</div>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute; left:64px; right:64px; bottom:30px; display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--border-subtle); padding-top:12px;">
+    <span style="display:inline-flex; align-items:center; gap:9px; font-size:11px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-muted);">
+      <svg viewBox="0 0 64 64" fill="none" style="width:16px; height:16px;"><path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="5" fill="var(--accent)"/></svg>
+      Eugene Zhou
+    </span>
+    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">{{ pageNo }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Dark&quot;,&quot;Light&quot;],&quot;default&quot;:&quot;Dark&quot;,&quot;tsType&quot;:&quot;\&quot;Dark\&quot; | \&quot;Light\&quot;&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Recommendation&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Lead with plaque psoriasis and sequence the portfolio behind it&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;sequence&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ when: string; title: string; note: string }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;stepsHeading&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Immediate next steps · 90 days&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;steps&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ n: string; text: string; owner: string }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;stamp&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;● PORTFOLIO VERDICT — GO&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;stampBg&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;options&quot;:[&quot;var(--c-go-600)&quot;,&quot;var(--c-caution-600)&quot;,&quot;var(--c-stop-600)&quot;],&quot;default&quot;:&quot;var(--c-go-600)&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;pageNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Confidential · 24&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props || {};
+    const dark = p.variant !== "Light";
+    const sequence = (Array.isArray(p.sequence) && p.sequence.length) ? p.sequence : [
+      { when: "Now", title: "Plaque psoriasis", note: "Advance to Phase III; build access & payer evidence in parallel." },
+      { when: "Next", title: "Psoriatic arthritis", note: "Trigger fast-follow on a positive H2 2026 joint-domain readout." },
+      { when: "Later", title: "IBD", note: "Hold; revisit only with a biomarker-defined responder subset." },
+    ];
+    const steps = (Array.isArray(p.steps) && p.steps.length) ? p.steps : [
+      { n: "01", text: "Lock the Phase III plaque psoriasis design ahead of the End-of-Phase-II meeting.", owner: "Owner: Clinical" },
+      { n: "02", text: "Commission EU5 payer research to de-risk the access assumption.", owner: "Owner: Market Access" },
+      { n: "03", text: "Define the PsA go/no-go decision gate and data triggers.", owner: "Owner: Strategy" },
+    ];
+    return {
+      theme: p.theme || "immunology",
+      surface: dark ? "dark" : "",
+      eyebrow: p.eyebrow ?? "Recommendation",
+      title: p.title ?? "Lead with plaque psoriasis and sequence the portfolio behind it",
+      stepsHeading: p.stepsHeading ?? "Immediate next steps · 90 days",
+      stamp: p.stamp ?? "● PORTFOLIO VERDICT — GO",
+      pageNo: p.pageNo ?? "Confidential · 24",
+      sequence,
+      steps,
+    };
+  }
+}
+</script>
+</body>
+</html>

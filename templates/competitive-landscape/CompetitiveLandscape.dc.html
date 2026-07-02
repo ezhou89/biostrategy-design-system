@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Competitive Landscape" description="Asset comparison table with per-row Eugene Zhou read, threat rating, own-asset highlight and takeaway." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-screen-label="Competitive Landscape" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <div style="position:absolute; left:64px; right:64px; top:64px; bottom:64px; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);"><span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}</div>
+        <h1 style="font-family:var(--font-display); font-weight:400; font-size:30px; line-height:1.14; letter-spacing:-0.01em; margin:13px 0 0; max-width:52ch; color:var(--text-primary);">{{ title }}</h1>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex:none; padding-top:2px;">
+        <span style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">{{ classification }}</span>
+        <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:0.08em; color:var(--accent-text); padding:3px 9px; border:1px solid var(--accent); border-radius:999px;">{{ exhibitNo }}</span>
+      </div>
+    </div>
+    <p style="font-size:16px; line-height:1.45; color:var(--text-secondary); margin:9px 0 0; max-width:92ch;">{{ support }}</p>
+
+    <div style="margin-top:14px; flex:1;">
+      <div style="display:grid; grid-template-columns:15% 14% 12% 10% 11% 1fr 11%; padding:0 14px 10px; border-bottom:1.5px solid var(--border-strong);">
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); text-align:left; padding-left:0;">Asset</div>
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); text-align:left; padding-left:0;">Mechanism</div>
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); text-align:left; padding-left:0;">Phase</div>
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); text-align:left; padding-left:0;">Dosing</div>
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); text-align:right; padding-left:0;">Est. eligible</div>
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); text-align:left; padding-left:14px;">Eugene Zhou read</div>
+        <div style="font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted); text-align:right; padding-left:0;">Threat</div>
+      </div>
+        <div style="display:grid; grid-template-columns:15% 14% 12% 10% 11% 1fr 11%; padding:12px 14px; border-bottom:1px solid var(--border-subtle); align-items:start; background:var(--accent-soft);">
+          <div><div style="font-size:14px; font-weight:700; color:var(--accent-text);">MB-101</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">Internal</div></div>
+          <div style="font-size:13.5px; color:var(--text-primary);">Anti-IL-23p19</div>
+          <div><span style="display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:600; background:var(--accent-soft); color:var(--accent-text);">Ph III-ready</span></div>
+          <div style="font-size:13.5px; color:var(--text-primary); font-weight:700;">Q12W SC</div>
+          <div style="font-family:var(--font-mono); font-size:13.5px; color:var(--text-primary); text-align:right;">210,000</div>
+          <div style="font-size:12.5px; line-height:1.4; color:var(--text-secondary); padding-left:14px;">Best-in-class dosing interval. Win on convenience + maintenance adherence.</div>
+          <div style="text-align:right;"><span style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--accent-text);"><span style="width:7px; height:7px; border-radius:999px; background:var(--accent-text);"></span>Our asset</span></div>
+        </div>
+        <div style="display:grid; grid-template-columns:15% 14% 12% 10% 11% 1fr 11%; padding:12px 14px; border-bottom:1px solid var(--border-subtle); align-items:start; background:transparent;">
+          <div><div style="font-size:14px; font-weight:600; color:var(--text-primary);">Incumbent A</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">Large-cap</div></div>
+          <div style="font-size:13.5px; color:var(--text-primary);">Anti-IL-23p19</div>
+          <div><span style="display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:600; background:var(--accent-soft); color:var(--accent-text);">Approved</span></div>
+          <div style="font-size:13.5px; color:var(--text-primary); font-weight:400;">Q8W SC</div>
+          <div style="font-family:var(--font-mono); font-size:13.5px; color:var(--text-primary); text-align:right;">185,000</div>
+          <div style="font-size:12.5px; line-height:1.4; color:var(--text-secondary); padding-left:14px;">The one to beat. Same MoA, entrenched access — head-to-head dosing data is decisive.</div>
+          <div style="text-align:right;"><span style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--c-stop-600);"><span style="width:7px; height:7px; border-radius:999px; background:var(--c-stop-600);"></span>High</span></div>
+        </div>
+        <div style="display:grid; grid-template-columns:15% 14% 12% 10% 11% 1fr 11%; padding:12px 14px; border-bottom:1px solid var(--border-subtle); align-items:start; background:transparent;">
+          <div><div style="font-size:14px; font-weight:600; color:var(--text-primary);">Incumbent B</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">Large-cap</div></div>
+          <div style="font-size:13.5px; color:var(--text-primary);">Anti-IL-17A</div>
+          <div><span style="display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:600; background:var(--accent-soft); color:var(--accent-text);">Approved</span></div>
+          <div style="font-size:13.5px; color:var(--text-primary); font-weight:400;">Q4W SC</div>
+          <div style="font-family:var(--font-mono); font-size:13.5px; color:var(--text-primary); text-align:right;">240,000</div>
+          <div style="font-size:12.5px; line-height:1.4; color:var(--text-secondary); padding-left:14px;">Different MoA; rapid clearance appeals to severe patients. Less overlap with target.</div>
+          <div style="text-align:right;"><span style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--c-caution-600);"><span style="width:7px; height:7px; border-radius:999px; background:var(--c-caution-600);"></span>Medium</span></div>
+        </div>
+        <div style="display:grid; grid-template-columns:15% 14% 12% 10% 11% 1fr 11%; padding:12px 14px; border-bottom:1px solid var(--border-subtle); align-items:start; background:transparent;">
+          <div><div style="font-size:14px; font-weight:600; color:var(--text-primary);">Challenger C</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">Biotech</div></div>
+          <div style="font-size:13.5px; color:var(--text-primary);">Oral TYK2</div>
+          <div><span style="display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:600; background:var(--c-go-100); color:var(--c-go-600);">Phase III</span></div>
+          <div style="font-size:13.5px; color:var(--text-primary); font-weight:400;">Oral QD</div>
+          <div style="font-family:var(--font-mono); font-size:13.5px; color:var(--text-primary); text-align:right;">96,000</div>
+          <div style="font-size:12.5px; line-height:1.4; color:var(--text-secondary); padding-left:14px;">Oral convenience is the real threat vector, but efficacy trails injectables.</div>
+          <div style="text-align:right;"><span style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--c-caution-600);"><span style="width:7px; height:7px; border-radius:999px; background:var(--c-caution-600);"></span>Medium</span></div>
+        </div>
+        <div style="display:grid; grid-template-columns:15% 14% 12% 10% 11% 1fr 11%; padding:12px 14px; border-bottom:1px solid var(--border-subtle); align-items:start; background:transparent;">
+          <div><div style="font-size:14px; font-weight:600; color:var(--text-primary);">Challenger D</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">Biotech</div></div>
+          <div style="font-size:13.5px; color:var(--text-primary);">Anti-IL-23p19</div>
+          <div><span style="display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:600; background:var(--c-caution-100); color:var(--c-caution-600);">Phase II</span></div>
+          <div style="font-size:13.5px; color:var(--text-primary); font-weight:400;">Q12W SC</div>
+          <div style="font-family:var(--font-mono); font-size:13.5px; color:var(--text-primary); text-align:right;">—</div>
+          <div style="font-size:12.5px; line-height:1.4; color:var(--text-secondary); padding-left:14px;">The only direct dosing rival — but 2+ years behind. First-mover window is real.</div>
+          <div style="text-align:right;"><span style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--c-go-600);"><span style="width:7px; height:7px; border-radius:999px; background:var(--c-go-600);"></span>Low</span></div>
+        </div>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:14px; margin-top:auto; background:var(--accent-soft); border-radius:8px; padding:13px 18px;">
+      <span style="font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none;">Takeaway</span>
+      <span style="font-size:15.5px; line-height:1.4; color:var(--text-primary); font-weight:500;">{{ takeaway }}</span>
+    </div>
+  </div>
+  <div style="position:absolute; left:64px; right:64px; bottom:26px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--border-subtle); padding-top:10px;">
+    <div style="font-family:var(--font-mono); font-size:10.5px; line-height:1.4; color:var(--text-muted);">{{ footnote }}</div>
+    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); flex:none;">{{ pageNo }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Competitive Landscape · Advanced Therapy&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;A crowded class, but an open lane: no approved asset matches our Q12W dosing&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;support&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Five assets define the competitive set.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;headers&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ label: string; align: \&quot;left\&quot; | \&quot;right\&quot; }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;rows&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ asset: string; maker: string; moa: string; phase: string; dosing: string; eligible: string; read: string; threat: string; own?: boolean }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;takeaway&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;The defensible wedge is dosing convenience.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;footnote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Source · Eligible · As of&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;classification&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Confidential&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;exhibitNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Exhibit 6&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;pageNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;12&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props || {};
+    const phaseStyle = (ph) => {
+      const s = String(ph).toLowerCase();
+      if (s.includes("approved") || s.includes("filed") || s.includes("ready")) return ["var(--accent-soft)", "var(--accent-text)"];
+      if (s.includes("iii")) return ["var(--c-go-100)", "var(--c-go-600)"];
+      return ["var(--c-caution-100)", "var(--c-caution-600)"];
+    };
+    const threatStyle = (t) => {
+      const s = String(t).toLowerCase();
+      if (s.includes("high")) return "var(--c-stop-600)";
+      if (s.includes("med")) return "var(--c-caution-600)";
+      if (s.includes("low")) return "var(--c-go-600)";
+      return "var(--accent-text)";
+    };
+    const rawHeaders = (Array.isArray(p.headers) && p.headers.length) ? p.headers : [
+      { label: "Asset", align: "left" }, { label: "Mechanism", align: "left" }, { label: "Phase", align: "left" },
+      { label: "Dosing", align: "left" }, { label: "Est. eligible", align: "right" }, { label: "Eugene Zhou read", align: "left" }, { label: "Threat", align: "right" },
+    ];
+    const headers = rawHeaders.map((h, i) => ({ ...h, pl: i === 5 ? "14px" : "0" }));
+    const rows = (Array.isArray(p.rows) && p.rows.length) ? p.rows : [
+      { asset: "MB-101", maker: "Internal", moa: "Anti-IL-23p19", phase: "Ph III-ready", dosing: "Q12W SC", eligible: "210,000", read: "Best-in-class dosing interval. Win on convenience + maintenance adherence.", threat: "Our asset", own: true },
+      { asset: "Incumbent A", maker: "Large-cap", moa: "Anti-IL-23p19", phase: "Approved", dosing: "Q8W SC", eligible: "185,000", read: "The one to beat. Same MoA, entrenched access — head-to-head dosing data is decisive.", threat: "High" },
+      { asset: "Incumbent B", maker: "Large-cap", moa: "Anti-IL-17A", phase: "Approved", dosing: "Q4W SC", eligible: "240,000", read: "Different MoA; rapid clearance appeals to severe patients. Less overlap with target.", threat: "Medium" },
+      { asset: "Challenger C", maker: "Biotech", moa: "Oral TYK2", phase: "Phase III", dosing: "Oral QD", eligible: "96,000", read: "Oral convenience is the real threat vector, but efficacy trails injectables.", threat: "Medium" },
+      { asset: "Challenger D", maker: "Biotech", moa: "Anti-IL-23p19", phase: "Phase II", dosing: "Q12W SC", eligible: "—", read: "The only direct dosing rival — but 2+ years behind. First-mover window is real.", threat: "Low" },
+    ];
+    return {
+      theme: p.theme || "immunology",
+      eyebrow: p.eyebrow ?? "Competitive Landscape · Advanced Therapy",
+      title: p.title ?? "A crowded class, but an open lane: no approved asset matches our Q12W dosing",
+      classification: p.classification ?? "Confidential",
+      exhibitNo: p.exhibitNo ?? "Exhibit 6",
+      support: p.support ?? "Five assets define the competitive set. Incumbents lead on access and speed of clearance, but dosing convenience is unclaimed at the approved tier.",
+      takeaway: p.takeaway ?? "The defensible wedge is dosing convenience: secure it with head-to-head data versus the leading incumbent and launch before the direct rival closes the gap.",
+      footnote: p.footnote ?? "Source: Clinicaltrials.gov; company filings & labels; Eugene Zhou analysis · Eligible: US advanced-therapy, on-label · As of Q2 2026",
+      pageNo: p.pageNo ?? "12",
+      headers,
+      rows: rows.map((r) => {
+        const [phBg, phFg] = phaseStyle(r.phase);
+        return {
+          asset: r.asset, maker: r.maker, moa: r.moa, phase: r.phase, dosing: r.dosing, eligible: r.eligible, read: r.read, threat: r.threat,
+          rowBg: r.own ? "var(--accent-soft)" : "transparent",
+          nameColor: r.own ? "var(--accent-text)" : "var(--text-primary)",
+          nameWeight: r.own ? "700" : "600",
+          doseWeight: r.own ? "700" : "400",
+          phBg, phFg,
+          threatColor: r.own ? "var(--accent-text)" : threatStyle(r.threat),
+        };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

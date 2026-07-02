@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="design_doc_mode" content="canvas">
+<title>Treatment Ladder — Explorations</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin: 0; background: #20303a; font-family: var(--font-sans); }
+  .frame { position: absolute; width: 1280px; height: 720px; background: var(--bg-page);
+           color: var(--text-primary); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35);
+           box-sizing: border-box; }
+  .pad { position: absolute; inset: 56px 64px 48px; display: flex; flex-direction: column; }
+  .eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); }
+  .eyebrow::before { content:""; width:24px; height:3px; border-radius:2px; background:var(--accent); }
+  .h1 { font-family:var(--font-display); font-weight:400; font-size:29px; line-height:1.14;
+    letter-spacing:-.01em; margin:12px 0 0; max-width:52ch; }
+  .sub { font-size:15px; line-height:1.45; color:var(--text-secondary); margin:8px 0 0; max-width:98ch; }
+  .badge-tag { position:absolute; top:56px; right:64px; display:flex; align-items:center; gap:10px; }
+  .badge-tag .cls { font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--text-muted); }
+  .badge-tag .ex { font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:.08em;
+    color:var(--accent-text); padding:3px 9px; border:1px solid var(--accent); border-radius:999px; }
+  .cap { font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--text-muted); }
+  .takeaway { display:flex; align-items:center; gap:14px; background:var(--accent-soft); border-radius:8px;
+    padding:12px 18px; }
+  .takeaway .lab { font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.12em;
+    text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none; }
+  .takeaway .txt { font-size:15px; line-height:1.4; font-weight:500; }
+  .foot { position:absolute; left:64px; right:64px; bottom:22px; display:flex; align-items:center;
+    justify-content:space-between; gap:20px; border-top:1px solid var(--border-subtle); padding-top:10px; }
+  .foot .src { font-family:var(--font-mono); font-size:10.5px; line-height:1.4; color:var(--text-muted); }
+  .foot .pg { font-family:var(--font-mono); font-size:11px; color:var(--text-muted); flex:none; }
+  .optlabel { position:absolute; top:-40px; left:0; color:#cdd8de; font-family:var(--font-mono);
+    font-size:15px; letter-spacing:.04em; }
+  .optlabel b { color:#fff; }
+  .optlabel .tag { color:#8ea0aa; margin-left:8px; }
+
+  /* Frame A — steps (current) */
+  .lrow { display:grid; grid-template-columns:184px 1fr 150px; gap:18px; align-items:stretch; }
+  .lbadge { display:flex; align-items:center; gap:12px; }
+  .lbadge .b { width:34px; height:34px; border-radius:8px; display:flex; align-items:center;
+    justify-content:center; font-family:var(--font-mono); font-weight:600; font-size:14px; flex:none; }
+  .lbadge .nm { font-size:14px; font-weight:600; color:var(--text-primary); }
+  .lcard { border-radius:8px; padding:11px 16px; display:flex; flex-direction:column; justify-content:center; }
+  .lcard .ag { font-size:14px; color:var(--text-primary); }
+  .lcard .no { font-size:12px; color:var(--text-secondary); margin-top:2px; }
+  .lshare { display:flex; align-items:center; justify-content:flex-end; font-family:var(--font-mono);
+    font-size:13px; font-weight:600; color:var(--text-secondary); }
+</style>
+</head>
+<body>
+
+<!-- ============ FRAME A — STEPS (current) ============ -->
+<div class="frame" style="left:80px; top:120px;" data-brand="meridian" data-theme="immunology">
+  <div class="optlabel"><b>A · Escalating steps</b><span class="tag">current — indented rungs, share at right</span></div>
+  <div class="badge-tag"><span class="cls">Confidential</span><span class="ex">Exhibit 5</span></div>
+  <div class="pad">
+    <div class="eyebrow">Standard of Care · Lines of Therapy</div>
+    <h1 class="h1">Most patients never escalate past conventional therapy — the branded battle is at 3L</h1>
+    <p class="sub">Treatment escalates only when prior lines fail, gated by step-therapy. Branded value concentrates at the biologic rung, where our asset competes.</p>
+    <div style="margin-top:20px; flex:1; display:flex; flex-direction:column; justify-content:center; gap:10px; min-height:0;">
+      <div class="lrow">
+        <div class="lbadge" style="padding-left:0;"><span class="b" style="background:var(--c-fog-50); color:var(--text-secondary);">1L</span><span class="nm">Topicals</span></div>
+        <div class="lcard" style="background:var(--bg-raised); border:1px solid var(--border-subtle);"><div class="ag">Corticosteroids, vitamin D analogues</div><div class="no">First-line; most patients cycle here for years</div></div>
+        <div class="lshare">~62%</div>
+      </div>
+      <div class="lrow">
+        <div class="lbadge" style="padding-left:18px;"><span class="b" style="background:var(--c-fog-50); color:var(--text-secondary);">2L</span><span class="nm">Phototherapy / conventional</span></div>
+        <div class="lcard" style="background:var(--bg-raised); border:1px solid var(--border-subtle);"><div class="ag">NB-UVB, methotrexate, cyclosporine, acitretin</div><div class="no">Step-therapy gate before biologics</div></div>
+        <div class="lshare">~24%</div>
+      </div>
+      <div class="lrow">
+        <div class="lbadge" style="padding-left:36px;"><span class="b" style="background:var(--accent); color:#fff;">3L</span><span class="nm">Biologics</span></div>
+        <div class="lcard" style="background:var(--accent-soft); border:1px solid var(--accent);"><div class="ag" style="font-weight:700;">Anti-TNF, IL-17, IL-23 inhibitors</div><div class="no">Advanced therapy; where branded value concentrates</div></div>
+        <div class="lshare">~13%</div>
+      </div>
+      <div class="lrow">
+        <div class="lbadge" style="padding-left:54px;"><span class="b" style="background:var(--c-fog-50); color:var(--text-secondary);">4L</span><span class="nm">Oral advanced / emerging</span></div>
+        <div class="lcard" style="background:var(--bg-raised); border:1px solid var(--border-subtle);"><div class="ag">TYK2 inhibitors, novel orals</div><div class="no">Convenience-led entrants reshaping later lines</div></div>
+        <div class="lshare">~1%</div>
+      </div>
+    </div>
+    <div class="takeaway"><span class="lab">Where we play</span><span class="txt">We enter at the biologic rung (3L) — winning means both displacing incumbents and pulling more 2L patients up the ladder.</span></div>
+  </div>
+  <div class="foot"><div class="src">Source: treatment guidelines; IQVIA claims; Eugene Zhou analysis · share = % of treated patients at each line</div><div class="pg">06</div></div>
+</div>
+
+<!-- ============ FRAME B — ESCALATION CASCADE (Sankey) ============ -->
+<div class="frame" style="left:1440px; top:120px;" data-brand="meridian" data-theme="immunology">
+  <div class="optlabel"><b>B · Escalation cascade (Sankey)</b><span class="tag">escalating cohort narrows along the top; "settles here" peels down</span></div>
+  <div class="badge-tag"><span class="cls">Confidential</span><span class="ex">Exhibit 5</span></div>
+  <div class="pad">
+    <div class="eyebrow">Standard of Care · Lines of Therapy</div>
+    <h1 class="h1">Only 14% of treated patients ever reach the biologic rung — the branded prize is a thin escalating ribbon</h1>
+    <p class="sub">Every treated patient enters at 1L; at each line most settle while a narrowing cohort escalates. Pulling more 2L patients up the ladder is the growth lever, not fighting over the 3L pool.</p>
+    <div style="margin-top:14px; flex:1; display:flex; flex-direction:column; min-height:0;">
+      <div class="cap">Escalation flow — 1L → 4L · % of treated patients · ribbon width = escalating cohort</div>
+      <div style="flex:1; display:flex; align-items:center; min-height:0;">
+        <svg id="sankey" viewBox="0 0 1152 424" style="width:100%; height:100%;" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </div>
+    <div class="takeaway" style="margin-top:6px;"><span class="lab">Where we play</span><span class="txt">We enter at 3L, but only 14% of patients get there — the real upside is unlocking the 2L→3L step-therapy gate to widen the escalating ribbon.</span></div>
+  </div>
+  <div class="foot"><div class="src">Source: treatment guidelines; IQVIA claims; Eugene Zhou analysis · share = % of treated patients reaching each line</div><div class="pg">06</div></div>
+</div>
+
+<script>
+(function(){
+  const css = getComputedStyle(document.querySelector('[data-theme]'));
+  const inkDark = css.getPropertyValue('--c-ink-900').trim();
+  const muted = css.getPropertyValue('--text-muted').trim();
+  const sec = css.getPropertyValue('--text-secondary').trim();
+  const prim = css.getPropertyValue('--text-primary').trim();
+  const accent = css.getPropertyValue('--accent').trim();
+  const raised = css.getPropertyValue('--bg-raised').trim();
+  const subtle = css.getPropertyValue('--border-subtle').trim();
+  const fog = css.getPropertyValue('--c-fog-50').trim();
+
+  // Lines of therapy: enter = cohort arriving at this line; settle = peels off here; escalate = continues up
+  const lines = [
+    { line:'1L', label:'Topicals',                    enter:100, settle:62, focus:false },
+    { line:'2L', label:'Phototherapy / conventional', enter:38,  settle:24, focus:false },
+    { line:'3L', label:'Biologics',                    enter:14,  settle:13, focus:true  },
+    { line:'4L', label:'Oral advanced / emerging',     enter:1,   settle:1,  focus:false },
+  ];
+
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.getElementById('sankey');
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  const txt=(x,y,s,a)=>{const e=el('text',Object.assign({x,y},a));e.textContent=s;svg.appendChild(e);return e;};
+
+  const base=100, Ttop=40, maxH=210, nw=140, minVis=14;
+  const xs=[0,340,680,1020];
+  const H=v=>Math.max(v/base*maxH, v>0?minVis:0);
+
+  // 1) escalation ribbons between nodes (top-aligned) — height = cohort entering the next line
+  for(let i=0;i<lines.length-1;i++){
+    const h=H(lines[i+1].enter);
+    svg.appendChild(el('rect',{x:xs[i]+nw, y:Ttop, width:xs[i+1]-(xs[i]+nw), height:h,
+      fill:accent, 'fill-opacity':'0.16'}));
+    // arrow + escalation label on the ribbon
+    const mx=(xs[i]+nw + xs[i+1])/2;
+    txt(mx, Ttop+h/2+4, '→ '+lines[i+1].enter+'% escalate', {fill:sec,'font-family':'var(--font-mono)',
+      'font-size':'11','font-weight':'600','text-anchor':'middle'});
+  }
+
+  // 2) "settles here" wedges peeling DOWN from the bottom face of each node to a sink chip
+  const chipY=326, chipH=48, chipW=150;
+  for(let i=0;i<lines.length;i++){
+    const nodeH=H(lines[i].enter);
+    const escH = i<lines.length-1 ? H(lines[i+1].enter) : 0;  // retained (top) portion
+    const yTop = Ttop+escH, yBot = Ttop+nodeH;                 // settle band on node's lower-right
+    if(lines[i].settle<=0) continue;
+    const xEdge = xs[i]+nw;
+    const nextX = (i<lines.length-1) ? xs[i+1] : xs[i]+nw+180;
+    const xc = xEdge + (nextX-xEdge)*0.5;
+    const cx0 = xc - chipW/2, cx1 = xc + chipW/2;
+    svg.appendChild(el('path',{ d:`M ${xEdge} ${yTop} L ${xEdge} ${yBot} L ${cx1} ${chipY} L ${cx0} ${chipY} Z`,
+      fill: muted, 'fill-opacity':'0.14' }));
+    svg.appendChild(el('rect',{x:cx0, y:chipY, width:chipW, height:chipH, rx:6, fill:raised, stroke:subtle}));
+    txt(xc, chipY+19, lines[i].settle+'% settle at '+lines[i].line, {fill:prim,'font-family':'var(--font-sans)',
+      'font-size':'11.5','font-weight':'600','text-anchor':'middle'});
+    txt(xc, chipY+36, 'stop here', {fill:sec,'font-family':'var(--font-mono)','font-size':'10.5','text-anchor':'middle'});
+  }
+
+  // 3) nodes (lines of therapy) + labels
+  lines.forEach((n,i)=>{
+    const h=H(n.enter);
+    const isFocus=n.focus;
+    svg.appendChild(el('rect',{x:xs[i], y:Ttop, width:nw, height:h, rx:5,
+      fill: isFocus?accent:fog, stroke: isFocus?accent:subtle}));
+    // line badge + label above node
+    txt(xs[i], 16, n.line, {fill: isFocus?accent:prim,'font-family':'var(--font-mono)','font-size':'18','font-weight':'600'});
+    txt(xs[i]+30, 16, n.label, {fill:sec,'font-family':'var(--font-sans)','font-size':'12.5','font-weight':'600'});
+    txt(xs[i]+nw, 16, n.enter+'%', {fill:muted,'font-family':'var(--font-mono)','font-size':'12','text-anchor':'end'});
+    // in-node label for the focus rung
+    if(isFocus && h>30){
+      txt(xs[i]+nw/2, Ttop+h/2+4, 'we play', {fill:'#fff','font-family':'var(--font-mono)','font-size':'11',
+        'font-weight':'600','text-anchor':'middle'});
+    }
+  });
+
+  // baseline under nodes
+  svg.appendChild(el('line',{x1:0,y1:Ttop+maxH+6,x2:1152,y2:Ttop+maxH+6,stroke:subtle,'stroke-dasharray':'2 4'}));
+})();
+</script>
+</body>
+</html>

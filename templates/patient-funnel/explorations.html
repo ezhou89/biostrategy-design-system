@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="design_doc_mode" content="canvas">
+<title>Patient Funnel — Explorations</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin: 0; background: #20303a; font-family: var(--font-sans); }
+  .frame { position: absolute; width: 1280px; height: 720px; background: var(--bg-page);
+           color: var(--text-primary); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.35);
+           box-sizing: border-box; }
+  .pad { position: absolute; inset: 56px 64px 48px; display: flex; flex-direction: column; }
+  .eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); }
+  .eyebrow::before { content:""; width:24px; height:3px; border-radius:2px; background:var(--accent); }
+  .h1 { font-family:var(--font-display); font-weight:400; font-size:29px; line-height:1.14;
+    letter-spacing:-.01em; margin:12px 0 0; max-width:52ch; }
+  .sub { font-size:15px; line-height:1.45; color:var(--text-secondary); margin:8px 0 0; max-width:98ch; }
+  .badge-tag { position:absolute; top:56px; right:64px; display:flex; align-items:center; gap:10px; }
+  .badge-tag .cls { font-family:var(--font-mono); font-size:10.5px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--text-muted); }
+  .badge-tag .ex { font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:.08em;
+    color:var(--accent-text); padding:3px 9px; border:1px solid var(--accent); border-radius:999px; }
+  .cap { font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+    color:var(--text-muted); }
+  .takeaway { display:flex; align-items:center; gap:14px; background:var(--accent-soft); border-radius:8px;
+    padding:12px 18px; }
+  .takeaway .lab { font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.12em;
+    text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none; }
+  .takeaway .txt { font-size:15px; line-height:1.4; font-weight:500; }
+  .foot { position:absolute; left:64px; right:64px; bottom:22px; display:flex; align-items:center;
+    justify-content:space-between; gap:20px; border-top:1px solid var(--border-subtle); padding-top:10px; }
+  .foot .src { font-family:var(--font-mono); font-size:10.5px; line-height:1.4; color:var(--text-muted); }
+  .foot .pg { font-family:var(--font-mono); font-size:11px; color:var(--text-muted); flex:none; }
+  .optlabel { position:absolute; top:-40px; left:0; color:#cdd8de; font-family:var(--font-mono);
+    font-size:15px; letter-spacing:.04em; }
+  .optlabel b { color:#fff; }
+  .optlabel .tag { color:#8ea0aa; margin-left:8px; }
+
+  /* Frame A — vertical funnel */
+  .vbar { border-radius:5px; display:flex; align-items:center; padding:0 18px; color:#fff;
+    position:relative; height:50px; }
+  .vbar .nm { font-size:15px; font-weight:600; }
+  .vbar .pc { position:absolute; right:14px; font-family:var(--font-mono); font-size:12px; opacity:.82; }
+  .vrow { display:grid; grid-template-columns:1fr 128px; align-items:center; }
+  .vval { font-family:var(--font-mono); font-size:22px; font-weight:500; text-align:right; white-space:nowrap; }
+  .vval span { display:block; font-size:10px; color:var(--text-muted); font-weight:400; margin-top:1px; }
+  .vconv { display:grid; grid-template-columns:1fr 128px; align-items:center; padding:4px 0; }
+  .vconv .t { padding-left:18px; font-family:var(--font-mono); font-size:11.5px; color:var(--text-secondary); }
+  .vconv .l { text-align:right; font-family:var(--font-mono); font-size:11.5px; font-weight:600;
+    color:var(--c-stop-600); white-space:nowrap; }
+  .rail-h { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--accent-text); display:flex; align-items:center; gap:9px; }
+  .rail-h::before { content:""; width:18px; height:2px; background:var(--accent); border-radius:2px; }
+  .find { display:grid; grid-template-columns:22px 1fr; gap:11px; align-items:start; }
+  .find .mk { font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--accent); line-height:1.5; }
+  .find .tx { font-size:13px; line-height:1.44; }
+  .statbox { border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-raised);
+    padding:12px 15px; }
+  .statbox .v { font-family:var(--font-mono); font-size:26px; font-weight:500; line-height:1; color:var(--accent); }
+  .statbox .l { font-size:12px; color:var(--text-secondary); margin-top:6px; line-height:1.35; }
+</style>
+</head>
+<body>
+
+<!-- ============ FRAME A — VERTICAL FUNNEL (current) ============ -->
+<div class="frame" style="left:80px; top:120px;" data-brand="meridian" data-theme="immunology">
+  <div class="optlabel"><b>A · Vertical funnel</b><span class="tag">current — stacked stages, loss between rows</span></div>
+  <div class="badge-tag"><span class="cls">Confidential</span><span class="ex">Exhibit 4</span></div>
+  <div class="pad">
+    <div class="eyebrow">Epidemiology · US Patient Flow</div>
+    <h1 class="h1">Only 7% of diagnosed patients are realistically branded-eligible today</h1>
+    <p class="sub">Of 3.2M diagnosed US patients, two-thirds fall out before advanced therapy — the largest drop-off is the escalation step, gated by step-therapy rules and referral inertia.</p>
+    <div style="margin-top:18px; flex:1; display:grid; grid-template-columns:1fr 360px; gap:40px; min-height:0;">
+      <div style="display:flex; flex-direction:column;">
+        <div class="cap" style="margin-bottom:10px;">Patient funnel — diagnosed to branded-eligible · patients (US)</div>
+        <div style="display:flex; flex-direction:column; flex:1; justify-content:center;">
+          <div class="vrow"><div class="vbar" style="background:var(--seq-6); width:100%;"><span class="nm">Diagnosed prevalence</span><span class="pc">100%</span></div><div class="vval">3.20M<span>of 3.20M</span></div></div>
+          <div class="vconv"><span class="t">↓ 72% receive any systemic treatment</span><span class="l">−0.90M</span></div>
+          <div class="vrow"><div class="vbar" style="background:var(--seq-5); width:72%;"><span class="nm">Systemically treated</span><span class="pc">72%</span></div><div class="vval">2.30M<span>of 3.20M</span></div></div>
+          <div class="vconv"><span class="t" style="color:var(--c-stop-600);">↓ 61% escalate to advanced-therapy eligibility</span><span class="l">−0.90M</span></div>
+          <div class="vrow"><div class="vbar" style="background:var(--seq-4); width:44%;"><span class="nm">Advanced-therapy eligible</span><span class="pc">44%</span></div><div class="vval">1.40M<span>of 3.20M</span></div></div>
+          <div class="vconv"><span class="t">↓ Realistic branded capture ceiling (access + adoption)</span><span class="l">−1.19M</span></div>
+          <div class="vrow"><div class="vbar" style="background:var(--seq-3); width:20%; color:var(--c-ink-900);"><span class="nm">Branded-eligible (SOM)</span><span class="pc">7%</span></div><div class="vval">210K<span>of 3.20M</span></div></div>
+        </div>
+        <div style="font-size:11.5px; color:var(--text-muted); font-style:italic; margin-top:8px;">▸ Bar width = share of top of funnel; red figures = patients lost at each transition</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:13px;">
+        <div class="rail-h">What this means</div>
+        <div class="find"><span class="mk">01</span><span class="tx">The largest controllable loss is the escalation step — a policy and referral gate, not a biology gate.</span></div>
+        <div class="find"><span class="mk">02</span><span class="tx">Median time from diagnosis to advanced therapy is 3.2 years, compounding the drop-off.</span></div>
+        <div class="find"><span class="mk">03</span><span class="tx">Each +5pp lift in the escalation rate adds ~70K branded-eligible patients.</span></div>
+        <div class="statbox"><div class="v">+70K</div><div class="l">Branded-eligible patients added per +5pp escalation lift</div></div>
+      </div>
+    </div>
+    <div class="takeaway"><span class="lab">Takeaway</span><span class="txt">A market-shaping opportunity, not a share-stealing one — value is created by widening the funnel, not fighting incumbents over the existing pool.</span></div>
+  </div>
+  <div class="foot"><div class="src">Source: SEER 2024; IQVIA claims 2022–24; Eugene Zhou patient-flow model · Method: bottom-up, US only · n = 4,210 charts</div><div class="pg">07</div></div>
+</div>
+
+<!-- ============ FRAME B — HORIZONTAL SANKEY-LITE ============ -->
+<div class="frame" style="left:1440px; top:120px;" data-brand="meridian" data-theme="immunology">
+  <div class="optlabel"><b>B · Horizontal flow (Sankey-lite)</b><span class="tag">retained rides the top; losses peel off as wedges</span></div>
+  <div class="badge-tag"><span class="cls">Confidential</span><span class="ex">Exhibit 4</span></div>
+  <div class="pad">
+    <div class="eyebrow">Epidemiology · US Patient Flow</div>
+    <h1 class="h1">Two-thirds of the funnel is lost before advanced therapy — value is in widening it</h1>
+    <p class="sub">Diagnosed patients flow left to right; at each gate the retained cohort stays on the top line while losses branch off. Only 210K of 3.2M reach branded eligibility.</p>
+    <div style="margin-top:14px; flex:1; display:flex; flex-direction:column; min-height:0;">
+      <div class="cap">Patient flow — diagnosed → branded-eligible · patients (US) · band height = cohort size</div>
+      <div style="flex:1; display:flex; align-items:center; min-height:0;">
+        <svg id="sankey" viewBox="0 0 1152 424" style="width:100%; height:100%;" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr auto; gap:20px; align-items:center; margin:6px 0 12px;">
+      <div class="find"><span class="mk">01</span><span class="tx">Biggest controllable loss is the <b style="font-weight:600;">escalation gate</b> — policy &amp; referral, not biology.</span></div>
+      <div class="find"><span class="mk">02</span><span class="tx">Diagnosis→advanced therapy takes a median <b style="font-weight:600;">3.2 years</b>, compounding drop-off.</span></div>
+      <div class="find"><span class="mk">03</span><span class="tx">Each <b style="font-weight:600;">+5pp</b> escalation lift adds <b style="font-weight:600;">~70K</b> branded-eligible.</span></div>
+      <div class="statbox" style="justify-self:end; min-width:120px;"><div class="v">+70K</div><div class="l" style="max-width:150px;">per +5pp escalation lift</div></div>
+    </div>
+    <div class="takeaway"><span class="lab">Takeaway</span><span class="txt">A market-shaping opportunity, not a share-stealing one — the prize is unlocking the escalation gate, not fighting over today's pool.</span></div>
+  </div>
+  <div class="foot"><div class="src">Source: SEER 2024; IQVIA claims 2022–24; Eugene Zhou patient-flow model · Method: bottom-up, US only · n = 4,210 charts</div><div class="pg">07</div></div>
+</div>
+
+<script>
+(function(){
+  const css = getComputedStyle(document.querySelector('[data-theme]'));
+  const seq = ['--seq-6','--seq-5','--seq-4','--seq-3'].map(v=>css.getPropertyValue(v).trim());
+  const inkDark = css.getPropertyValue('--c-ink-900').trim();
+  const stop = css.getPropertyValue('--c-stop-600').trim();
+  const muted = css.getPropertyValue('--text-muted').trim();
+  const sec = css.getPropertyValue('--text-secondary').trim();
+  const prim = css.getPropertyValue('--text-primary').trim();
+  const accent = css.getPropertyValue('--accent').trim();
+  const raised = css.getPropertyValue('--bg-raised').trim();
+  const subtle = css.getPropertyValue('--border-subtle').trim();
+
+  const base = 3.20;
+  const nodes = [
+    { label:'Diagnosed', v:3.20, vl:'3.20M', pct:'100%' },
+    { label:'Systemically treated', v:2.30, vl:'2.30M', pct:'72%' },
+    { label:'Advanced-therapy eligible', v:1.40, vl:'1.40M', pct:'44%' },
+    { label:'Branded-eligible', v:0.21, vl:'210K', pct:'7%' },
+  ];
+  const losses = [
+    { reason:'No systemic treatment', val:'−0.90M' },
+    { reason:'Not escalated to advanced Rx', val:'−0.90M' },
+    { reason:'Access + adoption ceiling', val:'−1.19M' },
+  ];
+
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.getElementById('sankey');
+  const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+  const txt=(x,y,s,a)=>{const e=el('text',Object.assign({x,y},a));e.textContent=s;svg.appendChild(e);return e;};
+
+  const Ttop=44, maxH=232, nw=134;
+  const xs=[0,340,680,1020];
+  const H=v=>v/base*maxH;
+  const minVis=18;
+
+  // retained ribbons (top-aligned) between nodes
+  for(let i=0;i<nodes.length-1;i++){
+    const h=Math.max(H(nodes[i+1].v), minVis);
+    svg.appendChild(el('rect',{x:xs[i]+nw, y:Ttop, width:xs[i+1]-(xs[i]+nw), height:h,
+      fill:accent, 'fill-opacity':'0.14'}));
+  }
+
+  // loss wedges + chips
+  const chipY=322, chipH=42, chipW=150;
+  for(let i=0;i<losses.length;i++){
+    const hiTop = Math.max(H(nodes[i+1].v), minVis);       // retained height (top band)
+    const hiFull = Math.max(H(nodes[i].v), minVis);        // full node height
+    const yTop = Ttop+hiTop, yBot = Ttop+hiFull;           // lost band on node i's right face
+    const xEdge = xs[i]+nw;
+    const xc = xEdge + (xs[i+1]-xEdge)*0.52;
+    const cx0 = xc - chipW/2, cx1 = xc + chipW/2;
+    // trapezoid wedge from node face to chip top
+    const p = el('path',{ d:`M ${xEdge} ${yTop} L ${xEdge} ${yBot} L ${cx1} ${chipY} L ${cx0} ${chipY} Z`,
+      fill: muted, 'fill-opacity':'0.16' });
+    svg.appendChild(p);
+    // chip
+    svg.appendChild(el('rect',{x:cx0, y:chipY, width:chipW, height:chipH, rx:6,
+      fill:raised, stroke:subtle}));
+    txt(xc, chipY+18, losses[i].val, {fill:stop, 'font-family':'var(--font-mono)','font-size':'14','font-weight':'600','text-anchor':'middle'});
+    txt(xc, chipY+34, losses[i].reason, {fill:sec, 'font-family':'var(--font-sans)','font-size':'10.5','text-anchor':'middle'});
+  }
+
+  // nodes + labels
+  nodes.forEach((n,i)=>{
+    const h=Math.max(H(n.v), minVis);
+    svg.appendChild(el('rect',{x:xs[i], y:Ttop, width:nw, height:h, rx:4,
+      fill:seq[i]}));
+    // value + pct above node
+    txt(xs[i], 16, n.vl, {fill:prim,'font-family':'var(--font-mono)','font-size':'20','font-weight':'500'});
+    txt(xs[i]+ (n.vl.length*12)+8, 16, n.pct, {fill:muted,'font-family':'var(--font-mono)','font-size':'12'});
+    txt(xs[i], 33, n.label, {fill:sec,'font-family':'var(--font-sans)','font-size':'12.5','font-weight':'600'});
+    // in-node share for tall nodes
+    if(h>34){
+      txt(xs[i]+nw/2, Ttop+h/2+5, n.pct, {fill: i>=3?inkDark:'#fff','font-family':'var(--font-mono)','font-size':'13','font-weight':'600','text-anchor':'middle','opacity':'0.85'});
+    }
+  });
+})();
+</script>
+</body>
+</html>

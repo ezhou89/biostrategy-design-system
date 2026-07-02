@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Unmet Needs" description="Unmet-need argument — where current options fall short and the gap our asset fills. 4 layouts: Opportunity map, Ranked opportunity, Need → answer, Coverage radar." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-screen-label="Unmet Needs" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <div style="position:absolute; left:64px; right:64px; top:64px; bottom:64px; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);"><span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}</div>
+        <h1 style="font-family:var(--font-display); font-weight:400; font-size:29px; line-height:1.14; letter-spacing:-0.01em; margin:13px 0 0; max-width:54ch; color:var(--text-primary);">{{ title }}</h1>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex:none; padding-top:2px;">
+        <span style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">{{ classification }}</span>
+        <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:0.08em; color:var(--accent-text); padding:3px 9px; border:1px solid var(--accent); border-radius:999px;">{{ exhibitNo }}</span>
+      </div>
+    </div>
+    <p style="font-size:15px; line-height:1.45; color:var(--text-secondary); margin:9px 0 0; max-width:94ch;">{{ support }}</p>
+
+    <sc-if value="{{ isMap }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1; min-height:0; margin-top:12px;">{{ mapChart }}</div>
+    </sc-if>
+    <sc-if value="{{ isRanked }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1; min-height:0; margin-top:14px; display:flex; flex-direction:column; justify-content:center;">{{ rankedChart }}</div>
+    </sc-if>
+    <sc-if value="{{ isAnswer }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1; min-height:0; margin-top:12px; display:flex; flex-direction:column; justify-content:center;">{{ answerChart }}</div>
+    </sc-if>
+    <sc-if value="{{ isRadar }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:1; min-height:0; margin-top:8px;">{{ radarChart }}</div>
+    </sc-if>
+
+    <div style="display:flex; align-items:center; gap:14px; margin-top:12px; background:var(--accent-soft); border-radius:8px; padding:12px 18px;">
+      <span style="font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none;">The gap we fill</span>
+      <span style="font-size:15px; line-height:1.4; color:var(--text-primary); font-weight:500;">{{ takeaway }}</span>
+    </div>
+  </div>
+  <div style="position:absolute; left:64px; right:64px; bottom:26px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--border-subtle); padding-top:10px;">
+    <div style="font-family:var(--font-mono); font-size:10.5px; line-height:1.4; color:var(--text-muted);">{{ footnote }}</div>
+    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); flex:none;">{{ pageNo }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Opportunity map&quot;,&quot;options&quot;:[&quot;Opportunity map&quot;,&quot;Ranked opportunity&quot;,&quot;Need → answer&quot;,&quot;Coverage radar&quot;],&quot;tsType&quot;:&quot;\&quot;Opportunity map\&quot; | \&quot;Ranked opportunity\&quot; | \&quot;Need → answer\&quot; | \&quot;Coverage radar\&quot;&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Unmet Need · Where The Value Sits&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;The severe, poorly-served needs cluster in one corner — and it's the corner we're built for&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;support&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Each need is rated by clinical severity against how well current therapy addresses it.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;classification&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Confidential&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;exhibitNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Exhibit 7&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;takeaway&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;The two largest unmet needs map directly to our asset's Q12W dosing profile.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;footnote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Source: KOL interviews (n=14); physician survey; Eugene Zhou synthesis&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;pageNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;11&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;needs&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ short: string; rl: string; detail: string; sev: number; addr: number; ours: number; answer: string; play: boolean; lpos: \&quot;left\&quot;|\&quot;right\&quot;|\&quot;below\&quot; }[] — sev 1–5; addr/ours 0–100; play = where we compete; lpos = map label placement&quot;,&quot;section&quot;:&quot;Data&quot;}}">
+class Component extends DCLogic {
+  esc(t) { return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  wrap(inner) { return React.createElement("div", { style: { height: "100%", width: "100%" }, dangerouslySetInnerHTML: { __html: inner } }); }
+  svg(w, h, body) { return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%">${body}</svg>`; }
+
+  /* ---------- A · OPPORTUNITY MAP ---------- */
+  buildMap(needs) {
+    const W = 1152, H = 348, m = { l: 118, r: 30, t: 22, b: 52 }, pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const x = a => (m.l + (a / 100) * pw).toFixed(1);
+    const y = s => (m.t + ph - ((s - 1) / 4) * ph).toFixed(1);
+    let s = "";
+    s += `<rect x="${x(0)}" y="${(+y(5) - 6).toFixed(1)}" width="${(+x(50) - +x(0)).toFixed(1)}" height="${(+y(3.5) - +y(5) + 6).toFixed(1)}" fill="var(--accent-soft)" opacity="0.55" rx="6"/>`;
+    s += `<text x="${x(2)}" y="${y(3.66)}" font-size="11" font-weight="700" fill="var(--accent-text)" letter-spacing="0.08em">PRIORITY WHITE SPACE</text>`;
+    s += `<text x="${x(2)}" y="${(+y(3.66) + 15).toFixed(1)}" font-size="10.5" fill="var(--text-muted)">high severity · poorly served</text>`;
+    for (let sv = 1; sv <= 5; sv++) {
+      s += `<line x1="${m.l}" y1="${y(sv)}" x2="${m.l + pw}" y2="${y(sv)}" stroke="var(--border-subtle)" stroke-width="1"/>`;
+      s += `<text x="${m.l - 10}" y="${(+y(sv) + 4).toFixed(1)}" font-size="10.5" fill="var(--text-muted)" text-anchor="end">${sv}</text>`;
+    }
+    for (let a = 0; a <= 100; a += 25) {
+      s += `<line x1="${x(a)}" y1="${m.t}" x2="${x(a)}" y2="${m.t + ph}" stroke="var(--border-subtle)" stroke-width="${a === 0 ? 1.4 : 1}"/>`;
+      s += `<text x="${x(a)}" y="${m.t + ph + 18}" font-size="10.5" fill="var(--text-muted)" text-anchor="middle">${a}%</text>`;
+    }
+    s += `<text x="${m.l + pw / 2}" y="${H - 6}" font-size="11" font-weight="600" fill="var(--text-secondary)" text-anchor="middle" letter-spacing="0.02em">How well addressed today  →</text>`;
+    s += `<text x="18" y="${m.t + ph / 2}" font-size="11" font-weight="600" fill="var(--text-secondary)" text-anchor="middle" transform="rotate(-90 18 ${m.t + ph / 2})">Clinical severity  →</text>`;
+    needs.forEach(n => {
+      const cx = +x(n.addr), cy = +y(n.sev), r = 15;
+      s += `<circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="${n.play ? "var(--accent)" : "var(--text-muted)"}" opacity="${n.play ? 0.16 : 0.09}"/>`;
+      s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${n.play ? "var(--accent)" : "var(--c-mist-100)"}" stroke="${n.play ? "var(--accent)" : "var(--border-strong)"}" stroke-width="${n.play ? 0 : 1.4}"/>`;
+      s += `<text x="${cx}" y="${cy + 4}" font-size="11" font-weight="700" fill="${n.play ? "#fff" : "var(--text-secondary)"}" text-anchor="middle">${n.sev}</text>`;
+      let lx, anchor, ly = cy - 2, ly2 = cy + 13;
+      if (n.lpos === "left") { lx = cx - r - 8; anchor = "end"; }
+      else if (n.lpos === "below") { lx = cx; anchor = "middle"; ly = cy + r + 16; ly2 = cy + r + 30; }
+      else { lx = cx + r + 8; anchor = "start"; }
+      s += `<text x="${lx}" y="${ly}" font-size="12" font-weight="600" fill="var(--text-primary)" text-anchor="${anchor}">${this.esc(n.short)}</text>`;
+      s += `<text x="${lx}" y="${ly2}" font-size="10.5" fill="var(--text-muted)" text-anchor="${anchor}">${this.esc(n.detail)}</text>`;
+    });
+    return this.wrap(this.svg(W, H, s));
+  }
+
+  /* ---------- B · RANKED OPPORTUNITY ---------- */
+  buildRanked(needs) {
+    const rows = needs.map(n => ({ ...n, opp: Math.max(0, n.sev * 20 - n.addr) })).sort((a, b) => b.opp - a.opp);
+    const max = 100, cutoff = 40;
+    let html = "";
+    rows.forEach(n => {
+      const above = n.opp >= cutoff;
+      const dots = Array.from({ length: 5 }, (_, k) => `<span style="width:7px;height:7px;border-radius:999px;background:${k < n.sev ? "var(--accent)" : "var(--c-mist-200)"}"></span>`).join("");
+      html += `<div style="display:grid; grid-template-columns:210px 1fr 92px; gap:14px; align-items:center; padding:9px 0; border-bottom:1px solid var(--border-subtle);">
+        <div>
+          <div style="font-size:13.5px; font-weight:600; color:var(--text-primary);">${this.esc(n.short)}</div>
+          <div style="display:flex; gap:3px; margin-top:4px;">${dots}</div>
+        </div>
+        <div style="position:relative; height:22px; background:var(--c-mist-100); border-radius:5px; overflow:hidden;">
+          <div style="position:absolute; inset:0 auto 0 0; width:${(n.opp / max) * 100}%; background:${above ? "var(--accent)" : "var(--text-muted)"}; opacity:${above ? 1 : 0.5}; border-radius:5px;"></div>
+        </div>
+        <div style="text-align:right;">
+          <span style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:${above ? "var(--accent-text)" : "var(--text-muted)"};">${n.opp}</span>
+          <span style="font-family:var(--font-mono); font-size:9.5px; color:var(--text-muted); display:block; margin-top:1px;">${n.addr}% met</span>
+        </div>
+      </div>`;
+    });
+    html += `<div style="display:flex; align-items:center; gap:8px; margin-top:10px; padding-left:224px;">
+      <span style="font-family:var(--font-mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent-text);">Priority cutoff = ${cutoff}</span>
+      <span style="flex:1; height:1px; background:var(--accent); opacity:0.4;"></span>
+    </div>`;
+    return this.wrap(html);
+  }
+
+  /* ---------- C · NEED → OUR ANSWER ---------- */
+  buildAnswer(needs) {
+    let html = `<div style="display:flex; flex-direction:column; gap:9px;">`;
+    needs.forEach(n => {
+      const op = n.play ? 1 : 0.62;
+      const dots = Array.from({ length: 5 }, (_, k) => `<span style="width:7px;height:7px;border-radius:999px;background:${k < n.sev ? "var(--accent)" : "var(--c-mist-200)"}"></span>`).join("");
+      html += `<div style="display:grid; grid-template-columns:1fr 44px 1fr; align-items:stretch; opacity:${op};">
+        <div style="background:var(--bg-raised); border:1px solid var(--border-subtle); border-radius:8px 0 0 8px; padding:11px 14px; display:flex; align-items:center; gap:12px;">
+          <div style="flex:1;">
+            <div style="font-size:14px; font-weight:600; color:var(--text-primary);">${this.esc(n.short)}</div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:1px;">${this.esc(n.detail)}</div>
+          </div>
+          <div style="display:flex; gap:3px; flex:none;">${dots}</div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:center; background:${n.play ? "var(--accent-soft)" : "var(--c-mist-100)"};">
+          <svg width="20" height="14" viewBox="0 0 20 14"><path d="M1 7 H16 M11 2 L17 7 L11 12" fill="none" stroke="${n.play ? "var(--accent)" : "var(--text-muted)"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div style="background:${n.play ? "var(--accent-soft)" : "var(--bg-raised)"}; border:1px solid ${n.play ? "var(--accent)" : "var(--border-subtle)"}; border-left:none; border-radius:0 8px 8px 0; padding:11px 14px; display:flex; align-items:center;">
+          <div style="font-size:13px; font-weight:${n.play ? 600 : 500}; color:${n.play ? "var(--text-primary)" : "var(--text-muted)"}; line-height:1.35;">${this.esc(n.answer)}</div>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+    return this.wrap(html);
+  }
+
+  /* ---------- D · COVERAGE RADAR ---------- */
+  buildRadar(needs) {
+    const S = 380, cx = S / 2, cy = S / 2, R = 116, N = needs.length;
+    const ang = i => (-Math.PI / 2) + (i / N) * Math.PI * 2;
+    const pt = (i, v) => [cx + Math.cos(ang(i)) * R * (v / 100), cy + Math.sin(ang(i)) * R * (v / 100)];
+    let s = "";
+    [25, 50, 75, 100].forEach(r => {
+      const pts = needs.map((_, i) => pt(i, r).map(v => v.toFixed(1)).join(",")).join(" ");
+      s += `<polygon points="${pts}" fill="none" stroke="var(--border-subtle)" stroke-width="1"/>`;
+    });
+    needs.forEach((n, i) => {
+      const [ex, ey] = pt(i, 100);
+      s += `<line x1="${cx}" y1="${cy}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="var(--border-subtle)" stroke-width="1"/>`;
+      const [lx, ly] = pt(i, 125);
+      const anchor = Math.abs(lx - cx) < 6 ? "middle" : (lx > cx ? "start" : "end");
+      s += `<text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" font-size="10.5" font-weight="600" fill="var(--text-secondary)" text-anchor="${anchor}">${this.esc(n.rl)}</text>`;
+    });
+    const curPts = needs.map((n, i) => pt(i, n.addr).map(v => v.toFixed(1)).join(",")).join(" ");
+    s += `<polygon points="${curPts}" fill="var(--text-muted)" opacity="0.14" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    const ourPts = needs.map((n, i) => pt(i, n.ours).map(v => v.toFixed(1)).join(",")).join(" ");
+    s += `<polygon points="${ourPts}" fill="var(--accent)" opacity="0.20" stroke="var(--accent)" stroke-width="2"/>`;
+    needs.forEach((n, i) => { const [px, py] = pt(i, n.ours); s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="var(--accent)"/>`; });
+    const radarSvg = `<svg viewBox="0 0 ${S} ${S}" preserveAspectRatio="xMidYMid meet" style="display:block;width:100%;height:100%">${s}</svg>`;
+    const legend = `<div style="flex:1; display:flex; flex-direction:column; gap:12px;">
+      <div style="display:flex; align-items:center; gap:10px;"><span style="width:22px;height:0;border-top:2.5px solid var(--accent);flex:none;"></span><div><div style="font-size:13px; font-weight:600; color:var(--text-primary);">Our asset</div><div style="font-size:11px; color:var(--text-muted);">projected coverage from TPP</div></div></div>
+      <div style="display:flex; align-items:center; gap:10px;"><span style="width:22px;height:0;border-top:2.5px dashed var(--text-muted);flex:none;"></span><div><div style="font-size:13px; font-weight:600; color:var(--text-secondary);">Current best therapy</div><div style="font-size:11px; color:var(--text-muted);">% of need met today</div></div></div>
+      <div style="height:1px; background:var(--border-subtle); margin:2px 0;"></div>
+      <div style="font-size:12px; line-height:1.5; color:var(--text-secondary);">The <b style="color:var(--accent-text);">shaded shortfall</b> between the two rings is the addressable gap — widest on the needs we lead with.</div>
+    </div>`;
+    const block = `<div style="height:100%; display:flex; gap:28px; align-items:center;"><div style="flex:none; width:${S}px; height:100%; display:flex; align-items:center;">${radarSvg}</div>${legend}</div>`;
+    return this.wrap(block);
+  }
+
+  renderVals() {
+    const p = this.props || {};
+    const variant = p.variant || "Opportunity map";
+    const needs = (Array.isArray(p.needs) && p.needs.length) ? p.needs : [
+      { short: "Durable maintenance", rl: "Durable", detail: "Sustained clearance without frequent dosing", sev: 5, addr: 35, ours: 88, answer: "Q12W dosing sustains clearance between visits", play: true, lpos: "right" },
+      { short: "Earlier escalation", rl: "Escalation", detail: "Patients stuck on topicals / 2L too long", sev: 5, addr: 25, ours: 82, answer: "First-line-friendly safety enables earlier use", play: true, lpos: "left" },
+      { short: "Comorbid PsA", rl: "Comorbid", detail: "Joint + skin disease in one agent", sev: 4, addr: 55, ours: 74, answer: "Dual skin + joint efficacy in one agent", play: true, lpos: "right" },
+      { short: "Safety / tolerability", rl: "Safety", detail: "Long-term immunomodulation concerns", sev: 4, addr: 75, ours: 80, answer: "Clean, class-competitive — not a differentiator", play: false, lpos: "right" },
+      { short: "Rapid clearance", rl: "Rapid", detail: "Speed to PASI 90", sev: 3, addr: 70, ours: 72, answer: "On par with in-class — table stakes", play: false, lpos: "right" },
+      { short: "Oral convenience", rl: "Oral", detail: "Needle-averse and mild patients", sev: 3, addr: 45, ours: 38, answer: "IV / SC only — deliberately not our play", play: false, lpos: "below" },
+    ];
+    const isMap = variant === "Opportunity map";
+    const isRanked = variant === "Ranked opportunity";
+    const isAnswer = variant === "Need → answer";
+    const isRadar = variant === "Coverage radar";
+    return {
+      theme: p.theme || "immunology",
+      variant, isMap, isRanked, isAnswer, isRadar,
+      eyebrow: p.eyebrow ?? "Unmet Need · Where The Value Sits",
+      title: p.title ?? "The severe, poorly-served needs cluster in one corner — and it's the corner we're built for",
+      classification: p.classification ?? "Confidential",
+      exhibitNo: p.exhibitNo ?? "Exhibit 7",
+      support: p.support ?? "Each need is rated by clinical severity against how well current therapy addresses it. The widest gaps — high severity, poorly served — are the highest-value opportunities, and both of ours sit inside them.",
+      takeaway: p.takeaway ?? "The two largest unmet needs — durable maintenance and earlier escalation — map directly to our asset's Q12W dosing profile.",
+      footnote: p.footnote ?? "Source: KOL interviews (n=14); physician survey; Eugene Zhou synthesis · severity 1–5; addressed = % of need met by current options",
+      pageNo: p.pageNo ?? "11",
+      mapChart: isMap ? this.buildMap(needs) : null,
+      rankedChart: isRanked ? this.buildRanked(needs) : null,
+      answerChart: isAnswer ? this.buildAnswer(needs) : null,
+      radarChart: isRadar ? this.buildRadar(needs) : null,
+    };
+  }
+}
+</script>
+</body>
+</html>

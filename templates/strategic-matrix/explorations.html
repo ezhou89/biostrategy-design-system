@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="design_doc_mode" content="canvas">
+<title>Strategic 2×2 Matrix — Design Explorations</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin:0; background:#20303a; font-family:var(--font-sans); }
+  .frame { position:absolute; width:1280px; height:720px; background:var(--bg-page);
+    color:var(--text-primary); overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.35); }
+  .pad { position:absolute; inset:56px 64px 52px; display:flex; flex-direction:column; }
+  .eyebrow { display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); }
+  .eyebrow::before { content:""; width:24px; height:3px; border-radius:2px; background:var(--accent); }
+  .h1 { font-family:var(--font-display); font-weight:400; font-size:27px; line-height:1.15;
+    letter-spacing:-.01em; margin:11px 0 0; max-width:58ch; }
+  .h1 b { font-weight:600; color:var(--accent-text); }
+  .sub { font-size:14.5px; line-height:1.45; color:var(--text-secondary); margin:7px 0 0; max-width:98ch; }
+  .badge-tag { position:absolute; top:56px; right:64px; font-family:var(--font-mono); font-size:10.5px;
+    font-weight:600; letter-spacing:.08em; color:var(--accent-text); padding:3px 9px;
+    border:1px solid var(--accent); border-radius:999px; }
+  .vlabel { position:absolute; top:-30px; left:0; font-family:var(--font-mono); font-size:13px;
+    color:#9fb0ba; letter-spacing:.04em; }
+  .vnote { position:absolute; top:-30px; left:360px; font-family:var(--font-mono); font-size:12px;
+    color:#6f828d; letter-spacing:.02em; }
+  .takeaway { display:flex; align-items:center; gap:14px; background:var(--accent-soft); border-radius:8px;
+    padding:12px 18px; }
+  .takeaway .lab { font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:.12em;
+    text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none; }
+  .takeaway .txt { font-size:14.5px; line-height:1.4; font-weight:500; }
+  .takeaway .txt b { color:var(--accent-text); }
+  .foot { position:absolute; left:64px; right:64px; bottom:20px; display:flex; justify-content:space-between;
+    align-items:center; border-top:1px solid var(--border-subtle); padding-top:10px; }
+  .foot .src { font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted); }
+  .foot .pg { font-family:var(--font-mono); font-size:11px; color:var(--text-muted); }
+  .mono { font-family:var(--font-mono); }
+  /* shared plot bits */
+  .plot { position:relative; border-left:2px solid var(--border-strong); border-bottom:2px solid var(--border-strong);
+    background:
+      linear-gradient(var(--border-subtle) 1px, transparent 1px) 0 0 / 100% 25%,
+      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px) 0 0 / 25% 100%; }
+  .bub { position:absolute; border-radius:999px; display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:700; box-shadow:var(--shadow-md); transform:translate(-50%,50%); }
+  .quadlab { position:absolute; font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; }
+  .axis-end { position:absolute; font-family:var(--font-mono); font-size:10px; color:var(--text-muted); letter-spacing:.03em; text-transform:uppercase; }
+</style>
+</head>
+<body data-brand="meridian" data-theme="immunology">
+
+<!-- ============ FRAME A — CURRENT, FIXED (bubbles data-driven + axis anchors) ============ -->
+<div class="frame" style="left:80px; top:120px;">
+  <div class="vlabel">A · Current layout — fixed</div>
+  <div class="vnote">bubbles now driven by data; axis anchors added; quad TR tinted</div>
+  <div class="badge-tag">Exhibit 8</div>
+  <div class="pad">
+    <div class="eyebrow">Prioritization · Indication Portfolio</div>
+    <h1 class="h1">Only plaque psoriasis sits in the <b>invest quadrant</b> — attractive and winnable today</h1>
+    <p class="sub">Each indication scored on market attractiveness and right to win. Bubble area = risk-adjusted peak revenue.</p>
+    <div style="flex:1; display:grid; grid-template-columns:1fr 340px; gap:44px; align-items:center; min-height:0; margin-top:12px;">
+      <div id="A_plotwrap"></div>
+      <div id="A_legend"></div>
+    </div>
+    <div class="takeaway" style="margin-top:6px;">
+      <span class="lab">Takeaway</span>
+      <span class="txt">Concentrate investment behind the lead now; hold the adjacency as a <b>data-gated fast-follow</b> and the rest as watch items.</span>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Source: Eugene Zhou scoring model · axes weighted 1–5 composites · bubble = risk-adj. peak revenue</span><span class="pg">21</span></div>
+</div>
+
+<!-- ============ FRAME B — HERO PLOT + SHADED INVEST ZONE ============ -->
+<div class="frame" style="left:1520px; top:120px;">
+  <div class="vlabel">B · Hero plot + shaded invest zone</div>
+  <div class="vnote">plot is the hero; invest quadrant shaded; inline labels; compact chips</div>
+  <div class="badge-tag">Exhibit 8</div>
+  <div class="pad">
+    <div class="eyebrow">Prioritization · Indication Portfolio</div>
+    <h1 class="h1">Only plaque psoriasis sits in the <b>invest quadrant</b> — attractive and winnable today</h1>
+    <div style="flex:1; display:grid; grid-template-columns:1fr 218px; gap:38px; align-items:center; min-height:0; margin-top:14px;">
+      <div id="B_plotwrap"></div>
+      <div id="B_chips"></div>
+    </div>
+    <div class="takeaway" style="margin-top:6px;">
+      <span class="lab">Takeaway</span>
+      <span class="txt">Concentrate investment behind the lead now; hold the adjacency as a <b>data-gated fast-follow</b> and the rest as watch items.</span>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Source: Eugene Zhou scoring model · axes weighted 1–5 composites · bubble = risk-adj. peak revenue</span><span class="pg">21</span></div>
+</div>
+
+<!-- ============ FRAME C — QUADRANT VERDICTS + SEQUENCING ARROW ============ -->
+<div class="frame" style="left:2960px; top:120px;">
+  <div class="vlabel">C · Quadrant verdicts + sequencing</div>
+  <div class="vnote">each quadrant carries an action; arrow shows invest → build → watch order</div>
+  <div class="badge-tag">Exhibit 8</div>
+  <div class="pad">
+    <div class="eyebrow">Prioritization · Indication Portfolio</div>
+    <h1 class="h1">The portfolio has <b>one bet to fund and a sequence behind it</b> — not three parallel plays</h1>
+    <div style="flex:1; display:grid; grid-template-columns:1fr 300px; gap:40px; align-items:center; min-height:0; margin-top:14px;">
+      <div id="C_plotwrap"></div>
+      <div id="C_seq"></div>
+    </div>
+    <div class="takeaway" style="margin-top:6px;">
+      <span class="lab">Takeaway</span>
+      <span class="txt">Fund the invest bet now; the adjacency graduates only on <b>right-to-win evidence</b>; revisit the rest when the market or our position shifts.</span>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Source: Eugene Zhou scoring model · axes weighted 1–5 composites · bubble = risk-adj. peak revenue</span><span class="pg">21</span></div>
+</div>
+
+<!-- ============ FRAME D — MODERATE PLOT + DECOMPOSED EVIDENCE ============ -->
+<div class="frame" style="left:4400px; top:120px;">
+  <div class="vlabel">D · Evidence-rich (score decomposition)</div>
+  <div class="vnote">moderate plot; rail decomposes each position into its driver sub-scores</div>
+  <div class="badge-tag">Exhibit 8</div>
+  <div class="pad">
+    <div class="eyebrow">Prioritization · Indication Portfolio</div>
+    <h1 class="h1">Only plaque psoriasis sits in the <b>invest quadrant</b> — and the sub-scores show why</h1>
+    <div style="flex:1; display:grid; grid-template-columns:430px 1fr; gap:40px; align-items:center; min-height:0; margin-top:12px;">
+      <div id="D_plotwrap"></div>
+      <div id="D_evidence"></div>
+    </div>
+    <div class="takeaway" style="margin-top:6px;">
+      <span class="lab">Takeaway</span>
+      <span class="txt">The lead's edge is <b>differentiation and feasibility</b>; the one soft score (access) is the pre-launch workstream, not a reason to hold.</span>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Source: Eugene Zhou scoring model · axis composite = mean of driver sub-scores (1–5) · bubble = risk-adj. peak revenue</span><span class="pg">21</span></div>
+</div>
+
+<script>
+const CAT = ['var(--cat-1)','var(--cat-2)','var(--cat-7)','var(--cat-3)','var(--cat-4)'];
+const TONE = {
+  go:    ['var(--c-go-100)','var(--c-go-600)','var(--c-go-700)'],
+  caution:['var(--c-caution-100)','var(--c-caution-600)','var(--c-caution-700)'],
+  stop:  ['var(--c-stop-100)','var(--c-stop-600)','var(--c-stop-700)'],
+};
+// x = right to win (0-1), y = market attractiveness (0-1)
+const ITEMS = [
+  { label:"Plaque psoriasis", abbr:"PsO", x:0.80, y:0.78, size:112, verdict:"go",      vlab:"GO",    desc:"High attractiveness, strong right to win on dosing. Lead asset — fund now.", rev:"~$0.9B", att:4.6, rtw:4.4,
+    attDrivers:[["Mkt",5],["Growth",4],["Unmet",5]], rtwDrivers:[["Diff",5],["Feas",5],["Access",3]],
+    driver:"Q12W dosing vs Q8W standard", risk:"Formulary parity, not preferred" },
+  { label:"Psoriatic arthritis", abbr:"PsA", x:0.56, y:0.56, size:78, verdict:"caution", vlab:"COND.", desc:"Adjacent; right to win contingent on the joint-domain readout.", rev:"~$0.5B", att:3.4, rtw:3.2,
+    attDrivers:[["Mkt",3],["Growth",4],["Unmet",3]], rtwDrivers:[["Diff",3],["Feas",4],["Access",3]],
+    driver:"Shared MoA, label extension path", risk:"Joint-domain efficacy unproven" },
+  { label:"IBD", abbr:"IBD", x:0.30, y:0.64, size:90, verdict:"stop",    vlab:"NO-GO", desc:"Attractive market, weak current right to win. Defer until biomarker-defined.", rev:"~$0.7B", att:3.8, rtw:1.9,
+    attDrivers:[["Mkt",5],["Growth",4],["Unmet",3]], rtwDrivers:[["Diff",2],["Feas",2],["Access",2]],
+    driver:"Large, growing market", risk:"No mechanistic edge vs entrenched biologics" },
+];
+ITEMS.forEach((it,i)=> it.color = CAT[i] || 'var(--cat-7)');
+
+/* ---- shared plot builder: renders bubbles from data ---- */
+function buildPlot(host, opts){
+  const o = Object.assign({ h:266, shadeTR:false, quadActions:false, labelMode:'abbr' }, opts||{});
+  const wrap = document.createElement('div');
+  wrap.style.cssText = `position:relative; padding-left:40px; padding-bottom:40px;`;
+  // Y axis title
+  const yt = document.createElement('div');
+  yt.style.cssText='position:absolute; left:-4px; top:50%; transform:rotate(-90deg) translateX(50%); transform-origin:left center; font-size:12.5px; font-weight:600; color:var(--text-secondary); white-space:nowrap;';
+  yt.textContent='Market attractiveness →';
+  wrap.appendChild(yt);
+  // plot
+  const plot = document.createElement('div');
+  plot.className='plot';
+  plot.style.cssText += `height:${o.h}px;`;
+  // shaded invest quadrant (top-right)
+  if(o.shadeTR){
+    const sh=document.createElement('div');
+    sh.style.cssText='position:absolute; left:50%; top:0; right:0; height:50%; background:var(--accent-soft); border-top-right-radius:4px;';
+    plot.appendChild(sh);
+    const ring=document.createElement('div');
+    ring.style.cssText='position:absolute; left:50%; top:0; right:0; height:50%; border-left:1.5px dashed var(--accent); border-bottom:1.5px dashed var(--accent);';
+    plot.appendChild(ring);
+  }
+  // quadrant labels
+  const quads = o.quadActions
+    ? [['SELECTIVE — earn the right','tl','var(--text-muted)'],['INVEST — fund now','tr','var(--accent-text)'],['AVOID','bl','var(--text-muted)'],['BUILD CAPABILITY','br','var(--text-muted)']]
+    : [['SELECTIVE','tl','var(--text-muted)'],['INVEST — lead','tr','var(--accent-text)'],['AVOID','bl','var(--text-muted)'],['BUILD CAPABILITY','br','var(--text-muted)']];
+  quads.forEach(([txt,pos,col])=>{
+    const q=document.createElement('span'); q.className='quadlab'; q.textContent=txt; q.style.color=col;
+    if(pos==='tl'){q.style.top='10px';q.style.left='12px';}
+    if(pos==='tr'){q.style.top='10px';q.style.right='12px';}
+    if(pos==='bl'){q.style.bottom='10px';q.style.left='12px';}
+    if(pos==='br'){q.style.bottom='10px';q.style.right='12px';}
+    plot.appendChild(q);
+  });
+  // bubbles — DATA DRIVEN
+  const PAD=0.10;                            // keep bubbles clear of plot edges
+  const mapC=c=> (PAD + c*(1-2*PAD))*100;    // 0-1 -> %, center-preserving inset (0.5 stays 50%)
+  const SCALE=0.80;
+  ITEMS.forEach(it=>{
+    const sz=Math.round(it.size*SCALE);
+    const b=document.createElement('div'); b.className='bub';
+    b.style.left=mapC(it.x)+'%'; b.style.bottom=mapC(it.y)+'%';
+    b.style.width=sz+'px'; b.style.height=sz+'px'; b.style.background=it.color;
+    b.style.fontSize='13px';
+    if(o.labelMode==='inline'){
+      b.innerHTML=`<div style="text-align:center;line-height:1.1;"><div style="font-size:13px;">${it.abbr}</div></div>`;
+    } else {
+      b.textContent=it.abbr;
+    }
+    plot.appendChild(b);
+    // inline external label (name below bubble) — skip if identical to abbr
+    if(o.labelMode==='inline' && it.label!==it.abbr){
+      const lab=document.createElement('div');
+      lab.style.cssText=`position:absolute; left:${mapC(it.x)}%; bottom:calc(${mapC(it.y)}% - ${sz/2}px - 4px); transform:translate(-50%,100%); font-size:10.5px; font-weight:600; color:var(--text-secondary); white-space:nowrap; text-align:center;`;
+      lab.textContent=it.label;
+      plot.appendChild(lab);
+    }
+  });
+  wrap.appendChild(plot);
+  // X axis title + anchors
+  const xt=document.createElement('div');
+  xt.style.cssText='text-align:center; font-size:12.5px; font-weight:600; color:var(--text-secondary); margin-top:10px; margin-left:40px;';
+  xt.textContent='Right to win →';
+  wrap.appendChild(xt);
+  const lowX=document.createElement('span'); lowX.className='axis-end'; lowX.textContent='low'; lowX.style.cssText+='left:44px; bottom:16px;';
+  const hiX=document.createElement('span'); hiX.className='axis-end'; hiX.textContent='high'; hiX.style.cssText+='right:4px; bottom:16px;';
+  wrap.appendChild(lowX); wrap.appendChild(hiX);
+  host.appendChild(wrap);
+}
+
+/* ---- shared legend rail (full) ---- */
+function buildLegend(host){
+  ITEMS.forEach(it=>{
+    const [vbg,vfg]=TONE[it.verdict];
+    const row=document.createElement('div'); row.style.cssText='margin-bottom:15px;';
+    row.innerHTML=`
+      <div style="font-size:14.5px;font-weight:600;display:flex;align-items:center;gap:10px;">
+        <span style="width:13px;height:13px;border-radius:999px;background:${it.color};flex:none;"></span>${it.label}
+        <span style="margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:${vbg};color:${vfg};">${it.vlab}</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-top:5px;line-height:1.4;padding-left:23px;">${it.desc}</div>
+      <div class="mono" style="font-size:10.5px;color:var(--text-muted);padding-left:23px;margin-top:4px;">Peak ${it.rev} · attractiveness ${it.att} · RTW ${it.rtw}</div>`;
+    host.appendChild(row);
+  });
+}
+
+/* ===================== FRAME A ===================== */
+buildPlot(document.getElementById('A_plotwrap'), { h:252, shadeTR:true, labelMode:'abbr' });
+buildLegend(document.getElementById('A_legend'));
+
+/* ===================== FRAME B — compact chips ===================== */
+buildPlot(document.getElementById('B_plotwrap'), { h:252, shadeTR:true, labelMode:'inline' });
+(function(){
+  const host=document.getElementById('B_chips');
+  const title=document.createElement('div');
+  title.style.cssText='font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;';
+  title.textContent='Verdict';
+  host.appendChild(title);
+  ITEMS.forEach(it=>{
+    const [vbg,vfg,vfg2]=TONE[it.verdict];
+    const chip=document.createElement('div');
+    chip.style.cssText=`display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;background:var(--bg-raised);border:1px solid var(--border-subtle);margin-bottom:9px;`;
+    chip.innerHTML=`
+      <span style="width:12px;height:12px;border-radius:999px;background:${it.color};flex:none;"></span>
+      <div style="min-width:0;">
+        <div style="font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${it.label}</div>
+        <div class="mono" style="font-size:10px;color:var(--text-muted);">Peak ${it.rev}</div>
+      </div>
+      <span style="margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:${vbg};color:${vfg};flex:none;">${it.vlab}</span>`;
+    host.appendChild(chip);
+  });
+})();
+
+/* ===================== FRAME C — quadrant actions + sequencing ===================== */
+buildPlot(document.getElementById('C_plotwrap'), { h:244, shadeTR:true, quadActions:true, labelMode:'inline' });
+(function(){
+  const host=document.getElementById('C_seq');
+  const steps=[
+    { n:'1', verdict:'go', head:'Fund now', body:'Plaque psoriasis — the one invest bet.', when:'This cycle' },
+    { n:'2', verdict:'caution', head:'Gate, then build', body:'Psoriatic arthritis graduates on joint-domain readout.', when:'On evidence' },
+    { n:'3', verdict:'stop', head:'Hold & watch', body:'IBD — revisit when right-to-win improves.', when:'Deferred' },
+  ];
+  const title=document.createElement('div');
+  title.style.cssText='font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;';
+  title.textContent='Sequence';
+  host.appendChild(title);
+  steps.forEach((s,i)=>{
+    const [vbg,vfg]=TONE[s.verdict];
+    const step=document.createElement('div');
+    step.style.cssText='display:grid;grid-template-columns:28px 1fr;gap:12px;position:relative;';
+    const connector = i<steps.length-1 ? `<div style="position:absolute;left:13px;top:28px;bottom:-14px;width:2px;background:var(--border-subtle);"></div>` : '';
+    step.innerHTML=`
+      ${connector}
+      <div style="width:28px;height:28px;border-radius:999px;background:${vbg};color:${vfg};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;font-family:var(--font-mono);flex:none;z-index:1;">${s.n}</div>
+      <div style="padding-bottom:18px;">
+        <div style="font-size:14px;font-weight:600;">${s.head}</div>
+        <div class="mono" style="font-size:9.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-top:2px;">${s.when}</div>
+        <div style="font-size:12px;color:var(--text-secondary);line-height:1.4;margin-top:5px;">${s.body}</div>
+      </div>`;
+    host.appendChild(step);
+  });
+})();
+/* ===================== FRAME D — decomposed evidence ===================== */
+buildPlot(document.getElementById('D_plotwrap'), { h:252, shadeTR:true, labelMode:'inline' });
+(function(){
+  const host=document.getElementById('D_evidence');
+  const pips=(n,accent)=>`<span style="display:inline-flex;gap:3px;color:${accent};">`+Array.from({length:5},(_,k)=>`<span style="width:6px;height:6px;border-radius:999px;background:${k<n?'currentColor':'var(--c-mist-200)'};"></span>`).join('')+`</span>`;
+  const cluster=(arr,accent)=>arr.map(([d,s])=>`<span style="display:inline-flex;align-items:center;gap:5px;"><span style="font-size:9.5px;color:var(--text-muted);">${d}</span>${pips(s,accent)}</span>`).join('<span style="color:var(--border-strong);font-size:9px;">·</span>');
+  const axisRow=(name,val,arr,accent)=>`
+    <div style="display:grid;grid-template-columns:104px 1fr;align-items:center;gap:10px;margin-top:6px;">
+      <span style="font-size:11px;color:var(--text-secondary);white-space:nowrap;">${name} <b class="mono" style="color:var(--text-primary);font-size:12px;">${val}</b></span>
+      <span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">${cluster(arr,accent)}</span>
+    </div>`;
+  ITEMS.forEach(it=>{
+    const [vbg,vfg]=TONE[it.verdict];
+    const card=document.createElement('div');
+    const lead = it.verdict==='go';
+    card.style.cssText=`padding:11px 14px;border-radius:9px;border:1px solid ${lead?'var(--accent)':'var(--border-subtle)'};background:${lead?'var(--accent-soft)':'var(--bg-raised)'};margin-bottom:9px;`;
+    card.innerHTML=`
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="width:12px;height:12px;border-radius:999px;background:${it.color};flex:none;"></span>
+        <span style="font-size:14px;font-weight:600;white-space:nowrap;color:${lead?'var(--accent-text)':'var(--text-primary)'};">${it.label}</span>
+        <span class="mono" style="font-size:10px;color:var(--text-muted);">${it.rev}</span>
+        <span style="margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:${vbg};color:${vfg};flex:none;">${it.vlab}</span>
+      </div>
+      ${axisRow('Attractiveness', it.att, it.attDrivers, 'var(--accent-2)')}
+      ${axisRow('Right to win', it.rtw, it.rtwDrivers, 'var(--accent)')}
+      <div style="display:flex;gap:16px;margin-top:9px;padding-top:7px;border-top:1px solid var(--border-subtle);">
+        <span style="font-size:10.5px;color:var(--text-secondary);"><span style="color:var(--c-go-700);font-weight:600;">▲ Driver:</span> ${it.driver}</span>
+        <span style="font-size:10.5px;color:var(--text-secondary);"><span style="color:var(--c-stop-700);font-weight:600;">▼ Risk:</span> ${it.risk}</span>
+      </div>`;
+    host.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>

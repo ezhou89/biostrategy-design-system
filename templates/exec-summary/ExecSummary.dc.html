@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Executive Summary" description="Answer-first verdict rows with quantified evidence and a portfolio-verdict band. Read-out density." -->
+<helmet>
+  <script src="./ds-base.js"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500;8..60,600&display=swap");
+    body { margin: 0; background: #20303a; }
+  </style>
+</helmet>
+<div data-theme="{{ theme }}" data-screen-label="Executive Summary" style="position:relative; width:1280px; height:720px; background:var(--bg-page); color:var(--text-primary); font-family:var(--font-sans); overflow:hidden; box-sizing:border-box;">
+  <div style="position:absolute; left:64px; right:64px; top:64px; bottom:64px; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px;">
+      <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--accent-text);"><span style="width:24px; height:3px; border-radius:2px; background:var(--accent);"></span>{{ eyebrow }}</div>
+        <h1 style="font-family:var(--font-display); font-weight:400; font-size:30px; line-height:1.14; letter-spacing:-0.01em; margin:14px 0 0; max-width:52ch; color:var(--text-primary);">{{ title }}</h1>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px; flex:none; padding-top:2px;">
+        <span style="font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted);">{{ classification }}</span>
+        <span style="font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:0.08em; color:var(--accent-text); padding:3px 9px; border:1px solid var(--accent); border-radius:999px;">{{ exhibitNo }}</span>
+      </div>
+    </div>
+    <p style="font-size:16px; line-height:1.45; color:var(--text-secondary); margin:9px 0 0; max-width:92ch;">{{ support }}</p>
+
+    <div style="display:grid; grid-template-columns:44px 1fr 296px 152px; gap:22px; margin-top:16px;">
+      <span></span><span></span>
+      <span style="font-size:10.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted);">Supporting evidence</span>
+      <span style="font-size:10.5px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted); justify-self:end;">Verdict</span>
+    </div>
+
+      <div style="display:grid; grid-template-columns:44px 1fr 296px 152px; gap:22px; align-items:center; padding:17px 0; border-top:1px solid var(--border-subtle);">
+        <div style="font-family:var(--font-mono); font-size:23px; font-weight:500; color:var(--accent);">01</div>
+        <div>
+          <div style="font-size:18px; line-height:1.34; color:var(--text-primary);">Plaque psoriasis — largest pool, fastest path, defensible on dosing.</div>
+          <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Phase III-ready · best-in-class Q12W interval</div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
+          <div><div style="font-family:var(--font-mono); font-size:17px; font-weight:600; color:var(--text-primary);">210K</div><div style="font-size:10.5px; color:var(--text-muted); margin-top:2px; line-height:1.2;">branded-eligible</div></div>
+          <div><div style="font-family:var(--font-mono); font-size:17px; font-weight:600; color:var(--text-primary);">$0.9B</div><div style="font-size:10.5px; color:var(--text-muted); margin-top:2px; line-height:1.2;">peak revenue</div></div>
+          <div><div style="font-family:var(--font-mono); font-size:17px; font-weight:600; color:var(--text-primary);">4.5</div><div style="font-size:10.5px; color:var(--text-muted); margin-top:2px; line-height:1.2;">score / 5</div></div>
+        </div>
+        <span style="display:inline-flex; align-items:center; gap:8px; padding:9px 15px; border-radius:999px; font-size:13.5px; font-weight:700; justify-self:end; white-space:nowrap; background:var(--c-go-100); color:var(--c-go-600);"><span style="width:8px; height:8px; border-radius:999px; background:var(--c-go-600);"></span>Go — lead</span>
+      </div>
+      <div style="display:grid; grid-template-columns:44px 1fr 296px 152px; gap:22px; align-items:center; padding:17px 0; border-top:1px solid var(--border-subtle);">
+        <div style="font-family:var(--font-mono); font-size:23px; font-weight:500; color:var(--accent);">02</div>
+        <div>
+          <div style="font-size:18px; line-height:1.34; color:var(--text-primary);">Psoriatic arthritis — attractive adjacency, contingent on the joint-domain signal.</div>
+          <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Trigger fast-follow on a positive readout</div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
+          <div><div style="font-family:var(--font-mono); font-size:17px; font-weight:600; color:var(--text-primary);">96K</div><div style="font-size:10.5px; color:var(--text-muted); margin-top:2px; line-height:1.2;">eligible</div></div>
+          <div><div style="font-family:var(--font-mono); font-size:17px; font-weight:600; color:var(--text-primary);">$0.5B</div><div style="font-size:10.5px; color:var(--text-muted); margin-top:2px; line-height:1.2;">peak revenue</div></div>
+          <div><div style="font-family:var(--font-mono); font-size:17px; font-weight:600; color:var(--text-primary);">H2 '26</div><div style="font-size:10.5px; color:var(--text-muted); margin-top:2px; line-height:1.2;">data gate</div></div>
+        </div>
+        <span style="display:inline-flex; align-items:center; gap:8px; padding:9px 15px; border-radius:999px; font-size:13.5px; font-weight:700; justify-self:end; white-space:nowrap; background:var(--c-caution-100); color:var(--c-caution-600);"><span style="width:8px; height:8px; border-radius:999px; background:var(--c-caution-600);"></span>Conditional</span>
+      </div>
+      <div style="display:grid; grid-template-columns:44px 1fr 296px 152px; gap:22px; align-items:center; padding:17px 0; border-top:1px solid var(--border-subtle);">
+        <div style="font-family:var(--font-mono); font-size:23px; font-weight:500; color:var(--accent);">03</div>
+        <div>
+          <div style="font-size:18px; line-height:1.34; color:var(--text-primary);">Inflammatory bowel disease — crowded class, higher trial cost, weak differentiation.</div>
+          <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px;">Revisit only with a biomarker-defined subset</div>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
+          <div><div style="font-family:var(--font-mono); font-size:17px; font-weight:600; color:var(--text-primary);">$0.7B</div><div style="font-size:10.5px; color:var(--text-muted); margin-top:2px; line-height:1.2;">peak (if won)</div></div>
+          <div><div style="font-family:var(--font-mono); font-size:17px; font-weight:600; color:var(--text-primary);">2.4</div><div style="font-size:10.5px; color:var(--text-muted); margin-top:2px; line-height:1.2;">score / 5</div></div>
+          <div><div style="font-family:var(--font-mono); font-size:17px; font-weight:600; color:var(--text-primary);">High</div><div style="font-size:10.5px; color:var(--text-muted); margin-top:2px; line-height:1.2;">trial cost</div></div>
+        </div>
+        <span style="display:inline-flex; align-items:center; gap:8px; padding:9px 15px; border-radius:999px; font-size:13.5px; font-weight:700; justify-self:end; white-space:nowrap; background:var(--c-stop-100); color:var(--c-stop-600);"><span style="width:8px; height:8px; border-radius:999px; background:var(--c-stop-600);"></span>No-go (now)</span>
+      </div>
+
+    <div style="display:flex; align-items:center; gap:14px; margin-top:auto; background:var(--accent-soft); border-radius:8px; padding:13px 18px;">
+      <span style="font-family:var(--font-mono); font-size:10px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#fff; background:var(--accent); padding:5px 10px; border-radius:5px; flex:none;">{{ takeawayLabel }}</span>
+      <span style="font-size:15.5px; line-height:1.4; color:var(--text-primary); font-weight:500;">{{ takeaway }}</span>
+    </div>
+  </div>
+  <div style="position:absolute; left:64px; right:64px; bottom:26px; display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid var(--border-subtle); padding-top:10px;">
+    <div style="font-family:var(--font-mono); font-size:10.5px; line-height:1.4; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:4px 16px;">{{ footnote }}</div>
+    <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); flex:none;">{{ pageNo }}</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:720},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;immunology&quot;,&quot;oncology&quot;,&quot;rare-disease&quot;,&quot;neuroscience&quot;,&quot;cardiometabolic&quot;,&quot;hematology&quot;],&quot;default&quot;:&quot;immunology&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Design&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Executive Summary · Indication Strategy&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Lead with plaque psoriasis, gate psoriatic arthritis on data, defer IBD&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;support&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Three candidate indications assessed against a six-criteria framework.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;items&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[],&quot;tsType&quot;:&quot;{ num: string; title: string; sub: string; metrics: { v: string; l: string }[]; verdict: \&quot;go\&quot; | \&quot;caution\&quot; | \&quot;stop\&quot;; verdictLabel: string }[]&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;takeawayLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Portfolio verdict&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;takeaway&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;A sequenced single-asset strategy concentrates capital behind the highest risk-adjusted return.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;footnote&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Source: Eugene Zhou model · Method · Scope&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;classification&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Confidential&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;exhibitNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Exhibit 3&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;pageNo&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;03&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props || {};
+    const tone = {
+      go: ["var(--c-go-100)", "var(--c-go-600)"],
+      caution: ["var(--c-caution-100)", "var(--c-caution-600)"],
+      stop: ["var(--c-stop-100)", "var(--c-stop-600)"],
+    };
+    const items = (Array.isArray(p.items) && p.items.length) ? p.items : [
+      { num: "01", title: "Plaque psoriasis — largest pool, fastest path, defensible on dosing.", sub: "Phase III-ready · best-in-class Q12W interval", metrics: [{ v: "210K", l: "branded-eligible" }, { v: "$0.9B", l: "peak revenue" }, { v: "4.5", l: "score / 5" }], verdict: "go", verdictLabel: "Go — lead" },
+      { num: "02", title: "Psoriatic arthritis — attractive adjacency, contingent on the joint-domain signal.", sub: "Trigger fast-follow on a positive readout", metrics: [{ v: "96K", l: "eligible" }, { v: "$0.5B", l: "peak revenue" }, { v: "H2 '26", l: "data gate" }], verdict: "caution", verdictLabel: "Conditional" },
+      { num: "03", title: "Inflammatory bowel disease — crowded class, higher trial cost, weak differentiation.", sub: "Revisit only with a biomarker-defined subset", metrics: [{ v: "$0.7B", l: "peak (if won)" }, { v: "2.4", l: "score / 5" }, { v: "High", l: "trial cost" }], verdict: "stop", verdictLabel: "No-go (now)" },
+    ];
+    return {
+      theme: p.theme || "immunology",
+      eyebrow: p.eyebrow ?? "Executive Summary · Indication Strategy",
+      title: p.title ?? "Lead with plaque psoriasis, gate psoriatic arthritis on data, defer IBD",
+      classification: p.classification ?? "Confidential",
+      exhibitNo: p.exhibitNo ?? "Exhibit 3",
+      support: p.support ?? "Three candidate indications assessed against a six-criteria framework. One clears the bar today; the second is a data-gated fast-follow; the third does not justify investment at current differentiation.",
+      takeawayLabel: p.takeawayLabel ?? "Portfolio verdict",
+      takeaway: p.takeaway ?? "A sequenced single-asset strategy — psoriasis now, PsA on data, IBD on hold — concentrates capital behind the highest risk-adjusted return.",
+      footnote: p.footnote ?? "Source: Eugene Zhou indication-assessment model · Framework: 6 weighted criteria, 1–5 scale · Scope: US, risk-adjusted",
+      pageNo: p.pageNo ?? "03",
+      items: items.map((r) => {
+        const [vbg, vfg] = tone[r.verdict] || tone.go;
+        return { ...r, vbg, vfg };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>
