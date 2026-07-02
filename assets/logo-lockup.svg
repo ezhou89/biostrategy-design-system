@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none" role="img" aria-label="Eugene Zhou Biotech &amp; AI">
+  <g>
+    <path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+    <circle cx="41" cy="12" r="4" fill="var(--accent, #0F7A6B)"></circle>
+  </g>
+  <text x="78" y="34" font-family="&#39;IBM Plex Sans&#39;, sans-serif" font-size="23" font-weight="600" letter-spacing="2.5" fill="currentColor">EUGENE ZHOU</text>
+  <text x="79" y="50" font-family="&#39;IBM Plex Mono&#39;, monospace" font-size="10" font-weight="500" letter-spacing="3.6" fill="var(--accent-text, #0C5F54)">BIOTECH &amp; AI</text>
+</svg>
