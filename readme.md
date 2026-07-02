@@ -184,7 +184,7 @@ decorated UI. The approach:
   This is a separate axis from `data-theme` (the therapeutic-area accent re-skin).
 - `guidelines/*.card.html` — foundation specimen cards (Type, Colors, Spacing, Brand).
 
-**Components (`components/`)** — React primitives, bundled to `window.MeridianBiostrategyDesignSystem_c957ad`.
+**Components (`components/`)** — React primitives, bundled to `window.EugeneZhouBiotechAI`.
 - `core/` — Button, Badge, Pill, Card, SectionLabel, Avatar
 - `data/` — KPIStat, DecisionGauge, PhaseBar, ProgressBar, Legend, DataTable, TrendIndicator
 - `content/` — Callout, Quote, SourceNote, Timeline
@@ -249,7 +249,7 @@ on that platform, since they need its runtime. **Everywhere else, use the `.html
 ```
 For React components, load `_ds_bundle.js` (auto-compiled) and read from the namespace:
 ```js
-const { KPIStat, DecisionGauge } = window.MeridianBiostrategyDesignSystem_c957ad;
+const { KPIStat, DecisionGauge } = window.EugeneZhouBiotechAI;
 ```
 
 ---

@@ -1,5 +1,5 @@
 ---
-name: meridian-biostrategy-design
+name: biostrategy-design-system
 description: Use this skill to generate well-branded biotech-strategy artifacts for Eugene Zhou — consulting decks, go/no-go and strategic frameworks, epidemiology and patient-journey exhibits, and supporting UI — for production or throwaway prototypes/mocks. Contains the design guidelines, colors, type, fonts, assets, a React UI-kit, and a slide library.
 user-invocable: true
 ---
@@ -58,12 +58,12 @@ Callout, Timeline, Quote, Badge, Pill, …) from the compiled bundle in a plain 
 <script src="_ds_bundle.js"></script>   <!-- adjust path to project root -->
 <div id="root"></div>
 <script>
-  const { KPIStat, DecisionGauge } = window.MeridianBiostrategyDesignSystem_c957ad;
+  const { KPIStat, DecisionGauge } = window.EugeneZhouBiotechAI;
   ReactDOM.createRoot(document.getElementById('root'))
     .render(React.createElement(KPIStat, { value: "62%", label: "Diagnosed rate" }));
 </script>
 ```
-The global namespace is `window.MeridianBiostrategyDesignSystem_c957ad`. Each component has a
+The global namespace is `window.EugeneZhouBiotechAI`. Each component has a
 `.d.ts` (props) and `.prompt.md` (usage) beside its source in `components/`.
 
 Copy any `assets/` you reference (logos, marks) into your output folder — don't hotlink across it.

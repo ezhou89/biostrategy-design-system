@@ -15,7 +15,7 @@
 
 - Repo name / dir: `biostrategy-design-system` at `/Users/eugenezhou/Code/biostrategy-design-system`.
 - License: MIT, © 2026 Eugene Zhou. Repo is PUBLIC.
-- DO NOT rename internals: brand-kit names `meridian`/`helix`, and the React namespace `window.MeridianBiostrategyDesignSystem_c957ad`, are baked into the un-recompilable `_ds_bundle.js` and CSS `data-brand` attributes.
+- DO NOT rename internals: brand-kit names `meridian`/`helix`, and the React namespace `window.EugeneZhouBiotechAI`, are baked into the un-recompilable `_ds_bundle.js` and CSS `data-brand` attributes.
 - DO NOT add a top-level `README.md` — macOS is case-insensitive and it collides with the existing `readme.md`. Augment `readme.md` instead. GitHub renders `readme.md` as the homepage.
 - DO NOT push any doc edits back to the Claude Design project (local copies only).
 - Prerendered `.html` output MUST contain no `support.js`, no `_ds_bundle.js`, no React — pure HTML/CSS/SVG linking `../../styles.css` + token sheets.
@@ -55,7 +55,7 @@ Run:
 ```bash
 cd /Users/eugenezhou/Code/biostrategy-design-system
 head -5 styles.css && echo "---" && ls tokens brands && wc -c _ds_bundle.js styles.css
-grep -c "MeridianBiostrategyDesignSystem_c957ad" _ds_bundle.js
+grep -c "EugeneZhouBiotechAI" _ds_bundle.js
 ```
 Expected: `styles.css` shows an `@import` list; 6 token files + 2 brand files present; `_ds_bundle.js` is large (>10KB) and the namespace grep returns ≥1.
 

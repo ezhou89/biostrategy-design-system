@@ -19,7 +19,7 @@ in any browser with no runtime. Start there. In general, author plain static HTM
 - Link **`styles.css`** for all design tokens and **`slides/slide-frame.css`** for the slide frame.
 - Re-skin via `data-brand` (`meridian`|`helix`) and `data-theme` (`immunology`|`oncology`|
   `rare-disease`|`neuroscience`|`cardiometabolic`|`hematology`) on the slide element.
-- React UI components live in **`_ds_bundle.js`** under `window.MeridianBiostrategyDesignSystem_c957ad`.
+- React UI components live in **`_ds_bundle.js`** under `window.EugeneZhouBiotechAI`.
 - Copy any **`assets/`** you use into your output folder.
 
 Everything under `styles.css`, `tokens/`, `brands/`, `slides/`, `components/`, `assets/`, and

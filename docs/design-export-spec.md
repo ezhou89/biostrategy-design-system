@@ -31,7 +31,7 @@ consulting firm — no employer or proprietary material, clean to open-source). 
   (`immunology`|`oncology`|`rare-disease`|`neuroscience`|`cardiometabolic`|`hematology`), plus
   `data-surface="dark"`.
 - **Components (portable):** React primitives compiled to `_ds_bundle.js`, exposed at
-  `window.MeridianBiostrategyDesignSystem_c957ad`. Loaded via React from a CDN `<script>` —
+  `window.EugeneZhouBiotechAI`. Loaded via React from a CDN `<script>` —
   works for any agent. Each has `.jsx` + `.d.ts` + `.prompt.md`.
 - **Sample deck (portable):** `slides/` — 14 curated, self-contained 1280×720 HTML slides +
   `_slide-template.html` (blank skeleton) + `slide-frame.css` (frame + read-out classes) +
@@ -46,7 +46,7 @@ consulting firm — no employer or proprietary material, clean to open-source). 
 
 ### Key constraints discovered
 
-- The React namespace `window.MeridianBiostrategyDesignSystem_c957ad` and brand-kit names
+- The React namespace `window.EugeneZhouBiotechAI` and brand-kit names
   (`meridian`/`helix`) are baked into the compiled `_ds_bundle.js` and CSS `data-brand`
   attributes. **The bundle cannot be recompiled here.** → Do not rename internals. The repo
   name is the only naming choice.
