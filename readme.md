@@ -13,7 +13,33 @@ a psoriasis immunology deck and an oncology deck share identical structure and r
 > **Note on provenance.** No brand, codebase, or Figma file was supplied for this system.
 > "Eugene Zhou" is an **original brand created from scratch** for this purpose — a
 > fictional consulting firm. The name, mark, palette, and type pairing are all proposals,
-> meant to be adjusted to your real firm. See **Caveats & how to iterate** at the end.
+> meant to be adjusted to your real firm. See **How to customize for your firm** at the end.
+
+---
+
+## Open source
+
+MIT licensed (© 2026 Eugene Zhou) — see [`LICENSE`](LICENSE). Fork it, rebrand it, ship decks
+with it. It's **platform-agnostic**: every slide archetype ships as a portable, static
+`.html` seed that renders in any browser with **no runtime and no build step**, so any coding
+agent — Claude Code, Codex, Gemini, Llama, plain shell — can author on-brand exhibits from it.
+
+## Using this as a skill (at work, with any agent)
+
+`SKILL.md` is a `user-invocable` Agent Skill. To make it available to Claude Code:
+
+```bash
+# clone (or symlink) into your Claude skills dir
+git clone https://github.com/<you>/biostrategy-design-system \
+  ~/.claude/skills/biostrategy-design-system
+# — or scope it to one project:
+#   <project>/.claude/skills/biostrategy-design-system
+```
+
+Then invoke it (`/biostrategy-design-system`) or just point any agent at the repo — it reads
+`SKILL.md` → `readme.md` and authors slides using the tokens, components, and templates here.
+For Codex / Gemini / other agents, `AGENTS.md` is the equivalent entry point. Nothing about the
+authoring path is Anthropic-specific (see **Two ways to build** below).
 
 ---
 
@@ -172,11 +198,13 @@ Each component directory has `<Name>.jsx` + `<Name>.d.ts` + `<Name>.prompt.md`, 
 HTML — the portable authoring path any agent can copy and render with no runtime.** See
 `slides/README.md`.
 
-**Template library (`templates/`)** — **22** populate-from-data slide templates (Design
-Components), each with a typed data contract and `theme`/`brand` re-skinning. The primary
-agentic **seed layer** for building real read-outs (consuming projects start from a template,
-not a blank file). **8** carry a `variant` prop switching between genuinely different
-layouts/narratives — see the variant map in `templates/README.md`. Templates: title-slide,
+**Template library (`templates/`)** — **22** populate-from-data slide templates, each with a
+typed data contract and `theme`/`brand` re-skinning. The primary agentic **seed layer** for
+building real read-outs (consuming projects start from a template, not a blank file). Each ships
+in two forms: a `<Name>.dc.html` Design Component (Anthropic-platform only) **and a portable,
+prerendered `<Name>.html` static seed that renders anywhere with no runtime** (plus
+`<Name>.<variant>.html` for the multi-layout ones). **8** carry a `variant` switching between
+genuinely different layouts/narratives — see the variant map in `templates/README.md`. Templates: title-slide,
 section-divider, strategy-slide, exec-summary, mechanism-flow, recommendation,
 disease-backgrounder, treatment-ladder, segmentation, unmet-needs, patient-funnel,
 kpi-statement, voc-quote, competitive-landscape, tpp-comparison, payer-heatmap, scorecard,
@@ -191,15 +219,22 @@ Claude Code / any plain-shell agent).
 
 ## Two ways to build with this system
 
-**On the Anthropic design platform:** start from a `templates/*.dc.html` Design Component —
-populate-from-data, typed props, `theme`/`brand` re-skin. This is the fast path here.
+**Portable static HTML — the default, works everywhere (Codex, Gemini, Claude Code, plain shell).**
+Everything except `*.dc.html` is standard CSS/HTML/React, so pick any of:
+- **Start from a prerendered archetype.** Each template ships a portable static seed next to its
+  `.dc.html`: `templates/<slug>/<Name>.html` (plus `<Name>.<variant>.html` for the multi-layout
+  ones). Copy the `.html` sibling and edit its text/figures — it renders in any browser with **no
+  runtime**, charts already baked to inline SVG.
+- **Start from a blank slide.** Copy `slides/_slide-template.html` (a commented read-out skeleton)
+  or any finished `slides/*.html`, link `styles.css` + `slides/slide-frame.css`, and re-skin via
+  `data-brand`/`data-theme`.
+- Optionally mount React components from `_ds_bundle.js`. See `SKILL.md` and `AGENTS.md` for the
+  full recipe.
 
-**Any other agent (Codex, Gemini, Claude Code, plain shell):** the `.dc.html` templates need the
-platform runtime and won't render for you — **skip them.** Author plain static HTML instead: copy
-`slides/_slide-template.html` (a blank commented read-out slide) or any finished `slides/*.html`,
-link `styles.css` + `slides/slide-frame.css`, re-skin via `data-brand`/`data-theme`, and optionally
-mount React components from `_ds_bundle.js`. Everything except `*.dc.html` is standard CSS/HTML/React.
-See `SKILL.md` and `AGENTS.md` for the full recipe.
+**On the Anthropic design platform (optional fast path).** The `templates/*.dc.html` Design
+Components are populate-from-data with typed props and `theme`/`brand` re-skin — convenient *only*
+on that platform, since they need its runtime. **Everywhere else, use the `.html` sibling instead**
+(it's the same exhibit, already rendered).
 
 ---
 
@@ -219,24 +254,23 @@ const { KPIStat, DecisionGauge } = window.MeridianBiostrategyDesignSystem_c957ad
 
 ---
 
-## CAVEATS & HOW TO ITERATE
+## How to customize for your firm
 
-This was built **from scratch with no supplied brand** — so the biggest decisions are proposals
-awaiting your direction. **Please tell me:**
+This system was built **from scratch with no supplied brand**, so every identity decision is a
+clean, single-token swap. To make it yours:
 
-1. **Brand identity.** Is "Eugene Zhou" a placeholder or close? I can rename the firm,
-   redraw the mark, and reset the wordmark in minutes. **What is the real firm name and logo?**
+1. **Brand identity.** "Eugene Zhou" is a placeholder firm. Rename it and replace the mark
+   (`assets/logo-mark.svg`, `assets/logo-lockup.svg`) and wordmark with your own.
 2. **Fonts.** Source Serif 4 + IBM Plex Sans/Mono load from **Google Fonts** (`tokens/fonts.css`).
-   For offline / production decks these should be **self-hosted `.woff2`** — send me the licensed
-   files (or confirm a different pairing) and I'll swap the `@font-face` rules. *(Flagged
-   substitution: webfonts are CDN-loaded, and Lucide is the proposed icon set.)*
-3. **Accent color.** Viridian is the default brand hue. Prefer a different signature (a blue, a
-   deeper teal, a corporate color)? One token changes it everywhere.
-4. **Therapeutic-area themes.** I shipped six (`immunology, oncology, rare-disease, neuroscience,
-   cardiometabolic, hematology`). Which areas does your portfolio actually span — and what hue
-   should each be?
-5. **Scope.** Want more slide archetypes (TPP, pipeline gantt, payer/access map, deal/BD
-   comparison, sensitivity tornado), more components, or a real branded case study? Say the word.
+   For offline / production decks, self-host licensed `.woff2` files and swap the `@font-face`
+   rules. *(Flagged substitution: webfonts are CDN-loaded, and Lucide is the proposed icon set.)*
+3. **Accent color.** Viridian (`#0F7A6B`) is the default brand hue — change one token
+   (`brands/meridian.css`) to reskin everything.
+4. **Therapeutic-area themes.** Six ship (`immunology, oncology, rare-disease, neuroscience,
+   cardiometabolic, hematology`) in `tokens/themes.css` — add, remove, or recolor to match the
+   areas your portfolio spans.
+5. **Scope.** Add slide archetypes, components, or a branded case study as needed — the templates
+   and components are the pattern to copy.
 
-**My clear ask:** confirm the firm name + logo and the font/color direction, and point me at one
-real (or representative) deck so I can tune voice and exhibits to how *you* actually present.
+> Tip: for a faithful house style, tune the voice and exhibits against one real (or
+> representative) deck from your firm before rolling it out.

@@ -23,16 +23,20 @@ whole foundation; it `@import`s fonts + tokens + brands + themes.
 ## Pick your path — which one depends on where you're running
 
 ### Path A · Portable plain HTML  ← default for Codex, Gemini, Claude Code, any plain shell
-The templates in `templates/` are `.dc.html` Design Components that need the Anthropic design
-platform's runtime — **they will not render in a normal browser or a plain agent environment.**
-Off-platform, ignore them and author plain static HTML instead. It's fully supported and fast:
+Everything except `*.dc.html` is standard CSS/HTML/React and renders in any browser with **zero
+build step**. Three ways to start, best first:
 
-1. **Copy `slides/_slide-template.html`** — a blank, commented read-out slide skeleton. Rename it,
+1. **Copy a prerendered template seed** — every archetype ships a portable static render next to
+   its `.dc.html`: `templates/<slug>/<Name>.html` (plus `<Name>.<variant>.html` for the
+   multi-layout ones, e.g. `templates/patient-funnel/PatientFunnel.sankey-diagram.html`). It's the
+   full, on-brand exhibit with charts already baked to inline SVG and **no runtime** — copy the
+   `.html` sibling, edit its text/figures, done. This is the fast path off-platform. *(The
+   `.dc.html` next to it is Anthropic-platform-only — use the `.html` sibling everywhere else.)*
+2. **Copy `slides/_slide-template.html`** — a blank, commented read-out slide skeleton. Rename it,
    fix the two `<link>` paths (`../styles.css`, `slide-frame.css`) to point at wherever you put the
-   copy, and replace the `⟨PLACEHOLDERS⟩`. It renders in any browser with zero build step.
-2. Or **copy any finished example in `slides/`** (`01-cover.html` … `14-epi-geography.html`) and
-   swap the copy + figures. These are real, self-contained 1280×720 slides — the best reference for
-   how a Eugene Zhou exhibit is built (hand-authored SVG charts, insight rails, sourced footers).
+   copy, and replace the `⟨PLACEHOLDERS⟩`. Or **copy any finished example in `slides/`**
+   (`01-cover.html` … `14-epi-geography.html`) — real, self-contained 1280×720 slides showing how a
+   Eugene Zhou exhibit is built (hand-authored SVG charts, insight rails, sourced footers).
 3. Multiple slides → give each its own file and stitch with `slides/index.html` (an iframe deck
    viewer with arrow-key nav), or just deliver the folder.
 
