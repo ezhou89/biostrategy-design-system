@@ -1,0 +1,65 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Recommendation" subtitle="Dark closing — verdict, sequence, and immediate next steps" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="slide-frame.css">
+<style>
+  body { margin: 0; }
+  .rec-grid { margin-top: 30px; flex: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: start; }
+  .seq { display: flex; flex-direction: column; gap: 14px; }
+  .seq-item { display: grid; grid-template-columns: 84px 1fr; gap: 18px; align-items: center;
+        padding: 16px 18px; border-radius: var(--radius-md); background: rgba(255,255,255,.04);
+        border: 1px solid var(--border-inverse); }
+  .seq-when { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: .08em;
+        text-transform: uppercase; color: var(--accent-strong); }
+  .seq-ind { font-size: 18px; font-weight: 600; color: var(--c-bone); }
+  .seq-note { font-size: 13.5px; color: #A8B4BC; margin-top: 3px; }
+  .next h3 { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+        color: var(--accent-strong); margin: 0 0 16px; }
+  .step { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--border-inverse); }
+  .step:first-of-type { border-top: 0; padding-top: 0; }
+  .step .n { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent-strong); flex: none; width: 22px; }
+  .step .b { font-size: 15px; line-height: 1.42; color: var(--c-bone); }
+  .step .b span { color: #8FA0A9; }
+  .stamp { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: var(--radius-pill);
+        background: var(--c-go-600); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .04em; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <div class="slide slide--dark" data-surface="dark" data-theme="immunology" data-screen-label="Recommendation">
+    <div class="slide-body">
+      <div class="slide-eyebrow">Recommendation</div>
+      <h1 class="slide-h1" style="color:var(--c-bone);max-width:30ch">Lead with plaque psoriasis and sequence the portfolio behind it</h1>
+      <div class="rec-grid">
+        <div class="seq">
+          <div class="seq-item">
+            <span class="seq-when">Now</span>
+            <div><div class="seq-ind">Plaque psoriasis</div><div class="seq-note">Advance to Phase III; build access &amp; payer evidence in parallel.</div></div>
+          </div>
+          <div class="seq-item">
+            <span class="seq-when">Next</span>
+            <div><div class="seq-ind">Psoriatic arthritis</div><div class="seq-note">Trigger fast-follow on a positive H2 2026 joint-domain readout.</div></div>
+          </div>
+          <div class="seq-item">
+            <span class="seq-when">Later</span>
+            <div><div class="seq-ind">IBD</div><div class="seq-note">Hold; revisit only with a biomarker-defined responder subset.</div></div>
+          </div>
+        </div>
+        <div class="next">
+          <h3>Immediate next steps · 90 days</h3>
+          <div class="step"><span class="n">01</span><div class="b">Lock the Phase III plaque psoriasis design ahead of the End-of-Phase-II meeting. <span>Owner: Clinical</span></div></div>
+          <div class="step"><span class="n">02</span><div class="b">Commission EU5 payer research to de-risk the access assumption. <span>Owner: Market Access</span></div></div>
+          <div class="step"><span class="n">03</span><div class="b">Define the PsA go/no-go decision gate and data triggers. <span>Owner: Strategy</span></div></div>
+          <div class="stamp">● PORTFOLIO VERDICT — GO</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span class="slide-footmark" style="color:#7C8B94"><svg viewBox="0 0 64 64" fill="none"><path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="5" fill="var(--accent)"/></svg> Eugene Zhou</span>
+      <span class="slide-pageno">Confidential · 24</span>
+    </div>
+  </div>
+</body>
+</html>

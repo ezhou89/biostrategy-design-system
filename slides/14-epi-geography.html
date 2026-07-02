@@ -1,0 +1,122 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Epidemiology by Geography" subtitle="Diagnosed vs treated by region, with prevalence-trend small multiples" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="slide-frame.css">
+<style>
+  body { margin: 0; }
+  .layout { margin-top: 18px; flex: 1; display: grid; grid-template-rows: 1fr auto; gap: 18px; }
+  .top { display: grid; grid-template-columns: 1.5fr 1fr; gap: 44px; min-height: 0; }
+  svg.chart { display: block; width: 100%; height: 100%; }
+  .ax-lab { font-family: var(--font-mono); font-size: 11px; fill: var(--text-muted); }
+  .gridline { stroke: var(--border-subtle); stroke-width: 1; }
+  .axis { stroke: var(--border-default); stroke-width: 1.5; }
+  .reg-lab { font-family: var(--font-sans); font-size: 13px; font-weight: 600; fill: var(--text-primary); }
+  .bar-val { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; fill: var(--text-secondary); }
+  .leg { display: flex; gap: 16px; margin-bottom: 4px; }
+  .leg span { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-secondary); }
+  .leg i { width: 12px; height: 12px; border-radius: 3px; }
+  .panel-h { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+  .sm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .sm { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 11px 12px; background: var(--bg-raised); }
+  .sm .r { font-size: 12px; font-weight: 600; color: var(--text-primary); }
+  .sm .cagr { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--c-go-600); }
+  .sm svg { width: 100%; height: 40px; display: block; margin-top: 6px; }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat { border-top: 2px solid var(--accent); padding-top: 10px; }
+  .stat .v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 28px; font-weight: 500; }
+  .stat .l { font-size: 12px; color: var(--text-secondary); margin-top: 3px; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="slide" data-theme="immunology" data-screen-label="Epidemiology by Geography">
+    <div class="slide-body">
+      <div class="slide-eyebrow">Epidemiology · Geographic Spread</div>
+      <h1 class="slide-h1" style="max-width:40ch">The treatment gap is widest in the highest-prevalence markets</h1>
+      <div class="layout">
+        <div class="top">
+          <div>
+            <div class="leg">
+              <span><i style="background:var(--seq-5)"></i>Diagnosed (K)</span>
+              <span><i style="background:var(--seq-3)"></i>On advanced therapy (K)</span>
+            </div>
+            <svg class="chart" viewBox="0 0 660 250" preserveAspectRatio="xMidYMid meet" id="bars"></svg>
+          </div>
+          <div>
+            <div class="panel-h">Diagnosed prevalence — indexed trend, 2019–2025</div>
+            <div class="sm-grid" id="sparks"></div>
+          </div>
+        </div>
+        <div class="strip">
+          <div class="stat"><div class="v">7.4M</div><div class="l">Diagnosed across 6 markets</div></div>
+          <div class="stat"><div class="v">38%</div><div class="l">Reach advanced therapy</div></div>
+          <div class="stat"><div class="v" style="color:var(--accent)">4.6M</div><div class="l">Untreated / undertreated</div></div>
+          <div class="stat"><div class="v">+4.1%</div><div class="l">Blended prevalence CAGR</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span class="slide-footmark"><svg viewBox="0 0 64 64" fill="none"><path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="5" fill="var(--accent)"/></svg> Eugene Zhou</span>
+      <span class="slide-pageno">Source: national registries; IQVIA; Eugene Zhou synthesis · 11</span>
+    </div>
+  </div>
+<script>
+  // grouped bars: region, diagnosed(K), treated(K)
+  const regions=[
+    {r:"United States", dx:3200, tx:1410, cagr:"+4.6%", tr:[100,104,109,116,123,128,134]},
+    {r:"Germany",       dx:780,  tx:362,  cagr:"+3.8%", tr:[100,103,107,112,116,120,124]},
+    {r:"France",        dx:640,  tx:268,  cagr:"+3.5%", tr:[100,102,106,110,114,118,121]},
+    {r:"United Kingdom",dx:560,  tx:201,  cagr:"+4.2%", tr:[100,104,108,113,118,123,127]},
+    {r:"Japan",         dx:1320, tx:540,  cagr:"+3.1%", tr:[100,102,105,108,111,114,117]},
+    {r:"Italy",         dx:510,  tx:184,  cagr:"+4.9%", tr:[100,105,110,116,122,128,133]},
+  ];
+
+  // ---- grouped horizontal bars ----
+  (function(){
+    const W=660,H=250, m={t:6,r:48,b:24,l:118};
+    const iw=W-m.l-m.r, ih=H-m.t-m.b;
+    const xMax=3400;
+    const x=v=> m.l + (v/xMax)*iw;
+    const n=regions.length, rowH=ih/n, bh=Math.min(13, rowH*0.30), gap=3;
+    let s='';
+    for(let v=0; v<=3000; v+=1000){
+      const xx=x(v).toFixed(1);
+      s+=`<line class="gridline" x1="${xx}" y1="${m.t}" x2="${xx}" y2="${m.t+ih}"/>`;
+      s+=`<text class="ax-lab" x="${xx}" y="${m.t+ih+16}" text-anchor="middle">${v/1000}M</text>`;
+    }
+    regions.forEach((rg,i)=>{
+      const cy=m.t + i*rowH + rowH/2;
+      s+=`<text class="reg-lab" x="${m.l-12}" y="${(cy+4).toFixed(1)}" text-anchor="end">${rg.r}</text>`;
+      // diagnosed
+      s+=`<rect x="${m.l}" y="${(cy-bh-gap/2).toFixed(1)}" width="${(x(rg.dx)-m.l).toFixed(1)}" height="${bh}" rx="2" fill="var(--seq-5)"/>`;
+      s+=`<text class="bar-val" x="${(x(rg.dx)+6).toFixed(1)}" y="${(cy-gap/2-2).toFixed(1)}">${(rg.dx/1000).toFixed(2)}M</text>`;
+      // treated
+      s+=`<rect x="${m.l}" y="${(cy+gap/2).toFixed(1)}" width="${(x(rg.tx)-m.l).toFixed(1)}" height="${bh}" rx="2" fill="var(--seq-3)"/>`;
+      const pct=Math.round(rg.tx/rg.dx*100);
+      s+=`<text class="bar-val" x="${(x(rg.tx)+6).toFixed(1)}" y="${(cy+gap/2+bh-2).toFixed(1)}">${pct}%</text>`;
+    });
+    s+=`<line class="axis" x1="${m.l}" y1="${m.t}" x2="${m.l}" y2="${m.t+ih}"/>`;
+    document.getElementById('bars').innerHTML=s;
+  })();
+
+  // ---- sparklines ----
+  document.getElementById('sparks').innerHTML = regions.map(rg=>{
+    const w=150,h=40, mn=Math.min(...rg.tr), mx=Math.max(...rg.tr);
+    const xx=i=> (i/(rg.tr.length-1))*w;
+    const yy=v=> h-2 - ((v-mn)/(mx-mn||1))*(h-6);
+    let p=''; rg.tr.forEach((v,i)=> p+=`${i?'L':'M'}${xx(i).toFixed(1)},${yy(v).toFixed(1)} `);
+    let area=p+`L${w},${h} L0,${h} Z`;
+    return `<div class="sm">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span class="r">${rg.r}</span><span class="cagr">${rg.cagr}</span></div>
+      <svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
+        <path d="${area}" fill="var(--accent)" opacity="0.1"/>
+        <path d="${p}" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="${xx(rg.tr.length-1).toFixed(1)}" cy="${yy(rg.tr[rg.tr.length-1]).toFixed(1)}" r="2.6" fill="var(--accent)"/>
+      </svg></div>`;
+  }).join('');
+</script>
+</body>
+</html>

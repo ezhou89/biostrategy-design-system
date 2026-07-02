@@ -1,0 +1,39 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Section Divider" subtitle="Numbered section break with accent field" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="slide-frame.css">
+<style>
+  body { margin: 0; }
+  .accent-field { position: absolute; inset: 0; background: var(--accent); }
+  .accent-field::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(105deg, rgba(0,0,0,.16), transparent 60%); }
+  .sec-num { font-family: var(--font-mono); font-weight: 500; font-size: 22px;
+    color: rgba(255,255,255,.7); letter-spacing: .04em; }
+  .sec-title { font-family: var(--font-display); font-weight: 400; font-size: 64px;
+    line-height: 1.05; letter-spacing: -0.015em; color: #fff; margin: 18px 0 0; max-width: 16ch; }
+  .sec-list { display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap; }
+  .sec-list span { font-size: 14px; color: rgba(255,255,255,.82); padding: 8px 16px;
+    border: 1px solid rgba(255,255,255,.32); border-radius: var(--radius-pill); }
+  .sec-list span.on { background: #fff; color: var(--accent-strong); font-weight: 600; border-color: #fff; }
+</style>
+</head>
+<body>
+  <div class="slide" data-theme="immunology" data-screen-label="Section Divider">
+    <div class="accent-field"></div>
+    <div class="slide-body" style="justify-content:center;align-items:flex-start">
+      <div class="sec-num">02 / 05</div>
+      <h2 class="sec-title">Epidemiology &amp; the addressable pool</h2>
+      <div class="sec-list">
+        <span>Context</span>
+        <span class="on">Epidemiology</span>
+        <span>Competition</span>
+        <span>Sizing</span>
+        <span>Recommendation</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

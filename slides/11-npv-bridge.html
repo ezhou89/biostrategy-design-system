@@ -1,0 +1,143 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="NPV Value Bridge (read-out)" subtitle="Annotated waterfall from cumulative revenue to risk-adjusted NPV with DCF assumptions" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="slide-frame.css">
+<style>
+  body { margin: 0; }
+  .wrap { margin-top: 12px; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .exhibit-cap { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 6px; }
+  .exhibit-cap .unit { font-family: var(--font-mono); font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .chartrow { flex: 1; display: grid; grid-template-columns: 1fr 250px; gap: 36px; min-height: 0; }
+  svg.chart { display: block; width: 100%; height: 100%; }
+  .bar-lab { font-family: var(--font-sans); font-size: 11.5px; fill: var(--text-secondary); font-weight: 500; }
+  .val-lab { font-family: var(--font-mono); font-size: 12px; font-weight: 600; fill: var(--text-primary); }
+  .val-neg { fill: var(--c-stop-600); }
+  .val-pos { fill: var(--c-go-600); }
+  .gridline { stroke: var(--border-subtle); stroke-width: 1; }
+  .ax-lab { font-family: var(--font-mono); font-size: 11px; fill: var(--text-muted); }
+  .conn { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 2 2; opacity: .6; }
+  .leg { display:flex; gap:18px; margin-top:6px; }
+  .leg span { display:inline-flex; align-items:center; gap:7px; font-size:12px; color:var(--text-secondary); }
+  .leg i { width:12px; height:12px; border-radius:3px; }
+  .assum { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+  .assum .ah { background: var(--bg-sunken); font-size: 10.5px; font-weight: 600; letter-spacing: .06em;
+               text-transform: uppercase; color: var(--text-muted); padding: 8px 13px; }
+  .assum .ar { display: flex; justify-content: space-between; gap: 10px; padding: 7px 13px;
+               border-top: 1px solid var(--border-subtle); font-size: 12.5px; }
+  .assum .ar .k { color: var(--text-secondary); } .assum .ar .v { font-family: var(--font-mono); font-weight: 600; color: var(--text-primary); }
+  .railstat { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-raised); padding: 12px 14px; }
+  .railstat .v { font-family: var(--font-mono); font-size: 26px; font-weight: 500; letter-spacing: -.01em; line-height: 1; color: var(--accent); }
+  .railstat .l { font-size: 12px; color: var(--text-secondary); margin-top: 5px; line-height: 1.35; }
+</style>
+</head>
+<body>
+  <div class="slide" data-theme="immunology" data-screen-label="NPV Value Bridge (read-out)">
+    <div class="slide-body">
+      <div class="ro-head">
+        <div>
+          <div class="slide-eyebrow">Valuation · Risk-Adjusted NPV</div>
+          <h1 class="slide-h1 ro-title" style="font-size:30px;max-width:54ch">$6.4B of revenue converts to a $1.8B NPV — a 29% value-capture rate</h1>
+        </div>
+        <div class="ro-class"><span class="tag">Confidential</span><span class="exno">Exhibit 11</span></div>
+      </div>
+      <p class="ro-support">Discounting and probability adjustment remove <b>$2.0B</b> of nominal value; lifecycle expansion adds <b>$0.95B</b> back. The result is robustly positive but <b>sensitive to WACC and PoS</b> — the two largest non-operational deductions.</p>
+
+      <div class="wrap">
+        <div class="exhibit-cap">Value bridge — cumulative revenue to risk-adjusted NPV <span class="unit">· $B</span></div>
+        <div class="chartrow">
+          <svg class="chart" viewBox="0 0 880 330" preserveAspectRatio="xMidYMid meet" id="svg"></svg>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="assum">
+              <div class="ah">DCF assumptions</div>
+              <div class="ar"><span class="k">WACC</span><span class="v">10%</span></div>
+              <div class="ar"><span class="k">Phase III PoS</span><span class="v">68%</span></div>
+              <div class="ar"><span class="k">Terminal / LoE</span><span class="v">2037</span></div>
+              <div class="ar"><span class="k">Tax rate</span><span class="v">21%</span></div>
+            </div>
+            <div class="railstat"><div class="v">29%</div><div class="l">NPV as a share of cumulative revenue — value-capture rate</div></div>
+          </div>
+        </div>
+        <div class="leg">
+          <span><i style="background:var(--c-ink-800)"></i>Anchor</span>
+          <span><i style="background:var(--c-go-600)"></i>Value added</span>
+          <span><i style="background:var(--c-stop-600)"></i>Value lost</span>
+          <span><i style="background:var(--accent)"></i>Net NPV</span>
+        </div>
+      </div>
+
+      <div class="ro-takeaway" style="margin-top:8px;padding:9px 18px">
+        <span class="lab">Takeaway</span>
+        <span class="txt">The asset is <b>value-accretive across the bridge</b>; the levers that most move NPV are <b>WACC and probability of success</b> — accelerating the Phase III readout compounds value faster than any commercial assumption.</span>
+      </div>
+    </div>
+
+    <div class="ro-foot">
+      <div class="src"><span><b>Source:</b> Eugene Zhou DCF model</span><span><b>Method:</b> nominal cash flows, risk-adjusted at 68% PoS, discounted at 10% WACC</span><span><b>Base case · US</b></span></div>
+      <span class="mark"><svg viewBox="0 0 64 64" fill="none"><path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="5" fill="var(--accent)"/></svg> 16</span>
+    </div>
+  </div>
+<script>
+  const steps = [
+    {t:"anchor", l:"Cumulative\nrevenue", v:6.40},
+    {t:"delta",  l:"COGS &\nroyalties", v:-1.45},
+    {t:"delta",  l:"SG&A &\nlaunch", v:-1.20},
+    {t:"delta",  l:"R&D to\nmarket", v:-0.85},
+    {t:"delta",  l:"Lifecycle\nexpansion", v:+0.95},
+    {t:"delta",  l:"Discounting\n(10% WACC)", v:-1.35},
+    {t:"delta",  l:"PoS adj.\n(68%)", v:-0.65},
+    {t:"total",  l:"Risk-adj.\nNPV", v:1.85},
+  ];
+
+  const W=880,H=330, m={t:26,r:12,b:46,l:42};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b, yMax=7;
+  const y=v=> m.t + ih - (v/yMax)*ih;
+  const n=steps.length, gap=14;
+  const bw=(iw - gap*(n-1))/n;
+  const bx=i=> m.l + i*(bw+gap);
+  let s='';
+
+  for(let v=0; v<=7; v+=1){
+    const yy=y(v).toFixed(1);
+    s+=`<line class="gridline" x1="${m.l}" y1="${yy}" x2="${W-m.r}" y2="${yy}"/>`;
+    s+=`<text class="ax-lab" x="${m.l-8}" y="${(+yy+4)}" text-anchor="end">$${v}</text>`;
+  }
+
+  let cum=0;
+  steps.forEach((st,i)=>{
+    let y0,y1,fill;
+    if(st.t==="anchor"){ y0=y(0); y1=y(st.v); cum=st.v; fill="var(--c-ink-800)"; }
+    else if(st.t==="total"){ y0=y(0); y1=y(st.v); fill="var(--accent)"; }
+    else {
+      const start=cum, end=cum+st.v; cum=end;
+      y0=y(Math.min(start,end)); y1=y(Math.max(start,end));
+      fill = st.v>=0 ? "var(--c-go-600)" : "var(--c-stop-600)";
+    }
+    const top=Math.min(y0,y1), h=Math.abs(y1-y0);
+    const xx=bx(i);
+    s+=`<rect x="${xx.toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2,h).toFixed(1)}" rx="2" fill="${fill}"/>`;
+    const vtxt = (st.v>0 && st.t==="delta"? "+" : "") + "$" + st.v.toFixed(2);
+    const cls = st.t==="delta" ? (st.v>=0?"val-lab val-pos":"val-lab val-neg") : "val-lab";
+    s+=`<text class="${cls}" x="${(xx+bw/2).toFixed(1)}" y="${(top-7).toFixed(1)}" text-anchor="middle">${vtxt}</text>`;
+    st.l.split("\n").forEach((ln,k)=>{
+      s+=`<text class="bar-lab" x="${(xx+bw/2).toFixed(1)}" y="${(H-m.b+16+k*13)}" text-anchor="middle">${ln}</text>`;
+    });
+  });
+
+  // connectors at running totals
+  let run=0; let connectors='';
+  steps.forEach((st,i)=>{
+    const xR=bx(i)+bw, xNext=bx(i+1);
+    if(st.t==="anchor") run=st.v; else if(st.t==="delta") run=run+st.v; else run=st.v;
+    if(i<n-1) connectors+=`<line class="conn" x1="${xR.toFixed(1)}" y1="${y(run).toFixed(1)}" x2="${xNext.toFixed(1)}" y2="${y(run).toFixed(1)}"/>`;
+  });
+  s+=connectors;
+  s+=`<line x1="${m.l}" y1="${y(0)}" x2="${W-m.r}" y2="${y(0)}" stroke="var(--border-default)" stroke-width="1.5"/>`;
+
+  document.getElementById('svg').innerHTML=s;
+</script>
+</body>
+</html>

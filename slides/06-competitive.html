@@ -1,0 +1,104 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Competitive Landscape (read-out)" subtitle="Asset table with Eugene Zhou read per competitor and a white-space takeaway" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="slide-frame.css">
+<style>
+  body { margin: 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 14px; }
+  th { text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 600; letter-spacing: .05em;
+       text-transform: uppercase; color: var(--text-muted); border-bottom: 1.5px solid var(--border-strong); }
+  th.r, td.r { text-align: right; }
+  td { padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); color: var(--text-primary); vertical-align: top; }
+  tr.own td { background: var(--accent-soft); }
+  tr.own .asset { color: var(--accent-text); font-weight: 700; }
+  .asset { font-weight: 600; }
+  .asset .mfr { display: block; font-size: 11.5px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .ph { display: inline-block; padding: 3px 9px; border-radius: var(--radius-pill); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .ph3 { background: var(--c-go-100); color: var(--c-go-600); }
+  .ph2 { background: var(--c-caution-100); color: var(--c-caution-600); }
+  .phf { background: var(--accent-soft); color: var(--accent-text); }
+  .read { font-size: 12.5px; line-height: 1.4; color: var(--text-secondary); max-width: 30ch; }
+  .read b { color: var(--text-primary); font-weight: 600; }
+  .threat { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12.5px; }
+  .threat .d { width: 7px; height: 7px; border-radius: 999px; }
+  .t-hi { color: var(--c-stop-600); } .t-hi .d { background: var(--c-stop-600); }
+  .t-md { color: var(--c-caution-600); } .t-md .d { background: var(--c-caution-600); }
+  .t-lo { color: var(--c-go-600); } .t-lo .d { background: var(--c-go-600); }
+  .t-na { color: var(--accent-text); } .t-na .d { background: var(--accent); }
+</style>
+</head>
+<body>
+  <div class="slide" data-theme="immunology" data-screen-label="Competitive Landscape (read-out)">
+    <div class="slide-body">
+      <div class="ro-head">
+        <div>
+          <div class="slide-eyebrow">Competitive Landscape · Advanced Therapy</div>
+          <h1 class="slide-h1 ro-title" style="font-size:30px;max-width:52ch">A crowded class, but an open lane: no approved asset matches MB-101's Q12W dosing</h1>
+        </div>
+        <div class="ro-class"><span class="tag">Confidential</span><span class="exno">Exhibit 6</span></div>
+      </div>
+      <p class="ro-support">Five assets define the competitive set. Incumbents lead on access and speed of clearance, but <b>dosing convenience is unclaimed at the approved tier</b> — the only direct Q12W competitor is two phases behind.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Asset</th><th>Mechanism</th><th>Phase</th><th>Dosing</th>
+            <th class="r">Est. eligible</th><th>Eugene Zhou read</th><th>Threat</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="own">
+            <td><span class="asset">MB-101<span class="mfr">Internal</span></span></td>
+            <td>Anti-IL-23p19</td><td><span class="ph phf">Ph III-ready</span></td>
+            <td><b>Q12W SC</b></td><td class="r mono">210,000</td>
+            <td class="read"><b>Best-in-class dosing interval.</b> Win on convenience + maintenance adherence.</td>
+            <td><span class="threat t-na"><span class="d"></span>Our asset</span></td>
+          </tr>
+          <tr>
+            <td><span class="asset">Incumbent A<span class="mfr">Large-cap</span></span></td>
+            <td>Anti-IL-23p19</td><td><span class="ph phf">Approved</span></td>
+            <td>Q8W SC</td><td class="r mono">185,000</td>
+            <td class="read"><b>The one to beat.</b> Same MoA, entrenched access — head-to-head dosing data will be decisive.</td>
+            <td><span class="threat t-hi"><span class="d"></span>High</span></td>
+          </tr>
+          <tr>
+            <td><span class="asset">Incumbent B<span class="mfr">Large-cap</span></span></td>
+            <td>Anti-IL-17A</td><td><span class="ph phf">Approved</span></td>
+            <td>Q4W SC</td><td class="r mono">240,000</td>
+            <td class="read">Different MoA; rapid clearance appeals to severe patients. Less overlap with our target.</td>
+            <td><span class="threat t-md"><span class="d"></span>Medium</span></td>
+          </tr>
+          <tr>
+            <td><span class="asset">Challenger C<span class="mfr">Biotech</span></span></td>
+            <td>Oral TYK2</td><td><span class="ph ph3">Phase III</span></td>
+            <td>Oral QD</td><td class="r mono">96,000</td>
+            <td class="read">Oral convenience is the real threat vector, but efficacy trails injectables.</td>
+            <td><span class="threat t-md"><span class="d"></span>Medium</span></td>
+          </tr>
+          <tr>
+            <td><span class="asset">Challenger D<span class="mfr">Biotech</span></span></td>
+            <td>Anti-IL-23p19</td><td><span class="ph ph2">Phase II</span></td>
+            <td>Q12W SC</td><td class="r mono">—</td>
+            <td class="read">The only direct dosing rival — but <b>2+ years behind</b>. First-mover window is real.</td>
+            <td><span class="threat t-lo"><span class="d"></span>Low</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="ro-takeaway">
+        <span class="lab">Takeaway</span>
+        <span class="txt">The defensible wedge is <b>dosing convenience</b>: secure it with head-to-head data versus Incumbent A and launch before Challenger D closes the gap — the first-mover window is <b>~2 years</b>.</span>
+      </div>
+    </div>
+
+    <div class="ro-foot">
+      <div class="src"><span><b>Source:</b> Clinicaltrials.gov; company filings &amp; labels; Eugene Zhou analysis</span><span><b>Eligible:</b> US advanced-therapy patients, on-label</span><span><b>As of:</b> Q2 2026</span></div>
+      <span class="mark"><svg viewBox="0 0 64 64" fill="none"><path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="5" fill="var(--accent)"/></svg> 12</span>
+    </div>
+  </div>
+</body>
+</html>

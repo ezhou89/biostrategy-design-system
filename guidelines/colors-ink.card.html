@@ -1,0 +1,35 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Ink & Graphite" subtitle="Cool dark ramp for text, dark surfaces, and structure" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg-page);
+         color: var(--text-primary); padding: 22px 24px; }
+  .row { display: flex; gap: 0; border-radius: var(--radius-md); overflow: hidden;
+         border: 1px solid var(--border-subtle); }
+  .sw { flex: 1; height: 92px; display: flex; flex-direction: column;
+        justify-content: flex-end; padding: 8px 9px; }
+  .name { font-size: 11px; font-weight: 600; }
+  .hex { font-family: var(--font-mono); font-size: 9.5px; opacity: .8; }
+</style>
+</head>
+<body>
+  <div class="row" id="r"></div>
+<script>
+  const items = [
+    ['--c-ink-950','Ink 950'],['--c-ink-900','Ink 900'],['--c-ink-800','Ink 800'],
+    ['--c-ink-700','Ink 700'],['--c-graphite-600','Graph 600'],['--c-graphite-500','Graph 500'],
+    ['--c-slate-400','Slate 400'],['--c-mist-300','Mist 300'],['--c-mist-200','Mist 200'],['--c-mist-100','Mist 100']
+  ];
+  const cs = getComputedStyle(document.documentElement);
+  document.getElementById('r').innerHTML = items.map(([v,n],i)=>{
+    const hex = cs.getPropertyValue(v).trim();
+    const light = i >= 6;
+    return `<div class="sw" style="background:${hex};color:${light?'#0B1A26':'#FCFBF7'}">
+      <div class="name">${n}</div><div class="hex">${hex}</div></div>`;
+  }).join('');
+</script>
+</body>
+</html>

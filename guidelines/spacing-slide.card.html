@@ -1,0 +1,38 @@
+<!-- @dsCard group="Spacing" viewport="700x230" name="Slide Geometry" subtitle="1280×720 canvas · 64px safe margin · 88px header zone" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg-page);
+         color: var(--text-primary); padding: 20px 24px; }
+  .canvas { aspect-ratio: 16/9; width: 360px; background: var(--bg-surface);
+            border: 1px solid var(--border-default); border-radius: var(--radius-sm);
+            position: relative; box-shadow: var(--shadow-sm); }
+  .safe { position: absolute; inset: 11%; border: 1px dashed var(--accent);
+          border-radius: 2px; }
+  .header { position: absolute; left: 11%; right: 11%; top: 11%; height: 22%;
+            border-bottom: 1px solid var(--accent-2); }
+  .eb { position: absolute; left: 13%; top: 13%; font-size: 8px; font-weight: 600;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-text); }
+  .legend { display: inline-block; vertical-align: top; margin-left: 26px; margin-top: 8px; }
+  .legend div { font-size: 12.5px; color: var(--text-secondary); margin-bottom: 8px; }
+  .legend b { color: var(--text-primary); font-weight: 600; }
+  .legend .k { font-family: var(--font-mono); font-size: 11px; color: var(--accent-text); }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="header"></div>
+    <div class="eb">Eyebrow</div>
+    <div class="safe"></div>
+  </div>
+  <div class="legend">
+    <div><b>Canvas</b> <span class="k">1280 × 720</span> — 16:9</div>
+    <div><b>Safe margin</b> <span class="k">64px</span> all sides</div>
+    <div><b>Header zone</b> <span class="k">88px</span> — eyebrow + headline</div>
+    <div><b>Column gutter</b> <span class="k">28px</span></div>
+  </div>
+</body>
+</html>

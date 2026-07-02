@@ -1,0 +1,76 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Patient Funnel (read-out)" subtitle="Self-standing epidemiology funnel — annotated drop-off, insight rail, takeaway" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="slide-frame.css">
+<style>
+  body { margin: 0; }
+  .funnel { display: flex; flex-direction: column; gap: 0; flex: 1; justify-content: center; }
+  .fstep { display: grid; grid-template-columns: 1fr 132px; align-items: center; column-gap: 0; }
+  .fbar { height: 50px; border-radius: var(--radius-sm); display: flex; align-items: center;
+          padding: 0 18px; color: #fff; position: relative; }
+  .fbar .nm { font-size: 15px; font-weight: 600; }
+  .fbar .pct { position: absolute; right: 14px; font-family: var(--font-mono); font-size: 12px; opacity: .8; }
+  .fnum { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 23px;
+          font-weight: 500; text-align: right; white-space: nowrap; }
+  .fnum .of { display: block; font-size: 10.5px; color: var(--text-muted); font-weight: 400; margin-top: 1px; }
+  .fconv { display: grid; grid-template-columns: 1fr 132px; align-items: center; padding: 4px 0; }
+  .fconv .c { display: inline-flex; align-items: center; gap: 9px; padding-left: 18px;
+              font-family: var(--font-mono); font-size: 11.5px; color: var(--text-secondary); }
+  .fconv .c::before { content: "↓"; color: var(--accent); font-weight: 700; font-size: 13px; }
+  .fconv .loss { text-align: right; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--c-stop-600); white-space: nowrap; }
+  .fconv.big .c { color: var(--c-stop-600); font-weight: 600; }
+  .fconv.big .c::before { color: var(--c-stop-600); }
+</style>
+</head>
+<body>
+  <div class="slide" data-theme="immunology" data-screen-label="Patient Funnel (read-out)">
+    <div class="slide-body">
+      <div class="ro-head">
+        <div>
+          <div class="slide-eyebrow">Epidemiology · US Patient Flow</div>
+          <h1 class="slide-h1 ro-title" style="font-size:30px;max-width:46ch">Only 7% of diagnosed patients are realistically branded-eligible today</h1>
+        </div>
+        <div class="ro-class"><span class="tag">Confidential</span><span class="exno">Exhibit 4</span></div>
+      </div>
+      <p class="ro-support">Of <b>3.2M diagnosed</b> US patients, two-thirds fall out before advanced therapy. The largest drop-off is the escalation step — gated by <b>step-therapy rules and referral inertia, not clinical eligibility</b>. The funnel, not share, is the binding constraint.</p>
+
+      <div class="ro-main wide-rail">
+        <div class="ro-exhibit">
+          <div class="ro-exhibit-cap">Patient funnel — diagnosed to branded-eligible <span class="unit">· patients (US, 2024)</span></div>
+          <div class="funnel">
+            <div class="fstep"><div class="fbar" style="width:100%;background:var(--seq-6)"><span class="nm">Diagnosed prevalence</span><span class="pct">100%</span></div><div class="fnum">3.20M<span class="of">of 3.20M</span></div></div>
+            <div class="fconv"><span class="c">72% receive any systemic treatment</span><span class="loss">−0.90M</span></div>
+            <div class="fstep"><div class="fbar" style="width:78%;background:var(--seq-5)"><span class="nm">Systemically treated</span><span class="pct">72%</span></div><div class="fnum">2.30M<span class="of">of 3.20M</span></div></div>
+            <div class="fconv big"><span class="c">61% escalate to advanced-therapy eligibility</span><span class="loss">−0.90M</span></div>
+            <div class="fstep"><div class="fbar" style="width:60%;background:var(--seq-4)"><span class="nm">Advanced-therapy eligible</span><span class="pct">44%</span></div><div class="fnum">1.40M<span class="of">of 3.20M</span></div></div>
+            <div class="fconv"><span class="c">Realistic branded capture ceiling (access + adoption)</span><span class="loss">−1.19M</span></div>
+            <div class="fstep"><div class="fbar" style="width:34%;background:var(--seq-3);color:var(--c-ink-900)"><span class="nm">Branded-eligible (SOM)</span><span class="pct" style="color:var(--c-ink-900)">7%</span></div><div class="fnum">210K<span class="of">of 3.20M</span></div></div>
+          </div>
+          <div class="ro-howto">Bar width = share of diagnosed pool; red figures = patients lost at each transition</div>
+        </div>
+
+        <div class="ro-rail">
+          <div class="ro-rail-h">What this means</div>
+          <div class="ro-finding"><span class="mk">01</span><span class="tx"><b>The escalation step is the binding constraint.</b> The largest controllable loss (−0.90M) is the move into advanced therapy — <span class="q">a policy and referral gate, not a biology gate.</span></span></div>
+          <div class="ro-finding"><span class="mk">02</span><span class="tx"><b>Diagnosis lags badly.</b> Median time from diagnosis to advanced therapy is <b>3.2 years</b>, compounding the drop-off before patients ever qualify.</span></div>
+          <div class="ro-finding"><span class="mk">03</span><span class="tx"><b>The leverage is quantifiable.</b> Each <b>+5pp</b> lift in the escalation rate adds <b>~70K</b> branded-eligible patients — more than tripling the realistic pool is feasible.</span></div>
+          <div class="ro-railstat"><div class="v" style="color:var(--accent)">+70K</div><div class="l">Branded-eligible patients added per +5pp escalation lift</div></div>
+        </div>
+      </div>
+
+      <div class="ro-takeaway">
+        <span class="lab">Takeaway</span>
+        <span class="txt">This is a <b>market-shaping</b> opportunity, not a share-stealing one — value is created by <b>widening the funnel</b>, not by fighting incumbents over the existing 210K.</span>
+      </div>
+    </div>
+
+    <div class="ro-foot">
+      <div class="src"><span><b>Source:</b> SEER 2024; IQVIA claims 2022–24; Eugene Zhou patient-flow model</span><span><b>Method:</b> bottom-up, US only; branded-eligible = advanced-eligible × access ceiling</span><span><b>n</b> = 4,210 charts</span></div>
+      <span class="mark"><svg viewBox="0 0 64 64" fill="none"><path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="5" fill="var(--accent)"/></svg> 07</span>
+    </div>
+  </div>
+</body>
+</html>

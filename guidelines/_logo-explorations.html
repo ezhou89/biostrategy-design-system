@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="design_doc_mode" content="canvas">
+<title>Logo explorations — chromatogram</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin:0; font-family:var(--font-sans); background:#E8E4DA; }
+  .frame { position:absolute; width:440px; background:var(--bg-page); border:1px solid var(--border-subtle);
+           border-radius:6px; overflow:hidden; box-shadow:0 10px 30px rgba(11,26,38,.10); }
+  .frame .cap { padding:14px 20px 4px; }
+  .badge { display:inline-block; font-family:var(--font-mono); font-size:11px; font-weight:600;
+           letter-spacing:.14em; color:var(--accent-text); border:1px solid var(--accent-text);
+           border-radius:3px; padding:2px 7px; }
+  .cap h3 { font-family:var(--font-serif); font-size:19px; margin:9px 0 2px; color:var(--text-primary); }
+  .cap p { font-size:12.5px; line-height:1.45; color:var(--text-secondary); margin:0; }
+  .stage { padding:22px 20px; display:flex; align-items:center; gap:24px; }
+  .stage.ink { background:var(--c-ink-900); }
+  .lockup { display:flex; align-items:center; gap:13px; padding:16px 20px; border-top:1px solid var(--border-subtle); }
+  .lockup.ink { background:var(--c-ink-900); border-top-color:rgba(255,255,255,.08); }
+  .wm-name { font-family:'IBM Plex Sans'; font-size:18px; font-weight:600; letter-spacing:1.5px; line-height:1; white-space:nowrap; }
+  .wm-tag  { font-family:'IBM Plex Mono'; font-size:9.5px; font-weight:500; letter-spacing:3.2px; margin-top:4px; }
+  .row { display:flex; align-items:flex-end; gap:22px; }
+  .tiny { display:flex; flex-direction:column; align-items:center; gap:5px; }
+  .tiny span { font-family:var(--font-mono); font-size:9px; color:var(--text-muted); }
+</style>
+</head>
+<body>
+
+<!-- A: two-peak trace + apex node -->
+<div class="frame" style="left:60px; top:60px;">
+  <div class="cap"><span class="badge">A</span><h3>Two-peak trace · apex node</h3>
+    <p>Baseline with a minor peak and the dominant "hit" peak, marked at its apex in viridian. The core concept, minimal.</p></div>
+  <div class="stage">
+    <svg width="76" height="76" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+      <path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50"
+            stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="41" cy="12" r="4" fill="var(--accent)"/>
+    </svg>
+    <div class="row">
+      <div class="tiny">
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+          <path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50"
+                stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="41" cy="12" r="6" fill="var(--accent)"/>
+        </svg><span>16px</span>
+      </div>
+    </div>
+  </div>
+  <div class="lockup">
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+      <path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50"
+            stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="41" cy="12" r="4" fill="var(--accent)"/>
+    </svg>
+    <div><div class="wm-name" style="color:var(--text-primary)">EUGENE ZHOU</div>
+      <div class="wm-tag" style="color:var(--accent-text)">BIOTECH &amp; AI</div></div>
+  </div>
+  <div class="lockup ink">
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" style="color:var(--c-bone)">
+      <path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50"
+            stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="41" cy="12" r="4" fill="var(--accent)"/>
+    </svg>
+    <div><div class="wm-name" style="color:var(--c-bone)">EUGENE ZHOU</div>
+      <div class="wm-tag" style="color:var(--accent-strong)">BIOTECH &amp; AI</div></div>
+  </div>
+</div>
+
+<!-- B: retention-time marker -->
+<div class="frame" style="left:540px; top:60px;">
+  <div class="cap"><span class="badge">B</span><h3>Peak · retention marker</h3>
+    <p>Adds the dropline from apex to baseline — the retention-time annotation. Reads unmistakably as a chromatogram to anyone who's run one.</p></div>
+  <div class="stage">
+    <svg width="76" height="76" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+      <line x1="41" y1="12" x2="41" y2="50" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="2 2.5"/>
+      <path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50"
+            stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="41" cy="12" r="4" fill="var(--accent)"/>
+    </svg>
+    <div class="tiny">
+      <svg width="20" height="20" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+        <path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50"
+              stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="41" cy="12" r="6" fill="var(--accent)"/>
+      </svg><span>16px</span>
+    </div>
+  </div>
+  <div class="lockup">
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+      <line x1="41" y1="12" x2="41" y2="50" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="2 2.5"/>
+      <path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50"
+            stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="41" cy="12" r="4" fill="var(--accent)"/>
+    </svg>
+    <div><div class="wm-name" style="color:var(--text-primary)">EUGENE ZHOU</div>
+      <div class="wm-tag" style="color:var(--accent-text)">BIOTECH &amp; AI</div></div>
+  </div>
+  <div class="lockup ink">
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" style="color:var(--c-bone)">
+      <line x1="41" y1="12" x2="41" y2="50" stroke="var(--accent-strong)" stroke-width="1.6" stroke-dasharray="2 2.5"/>
+      <path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50"
+            stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="41" cy="12" r="4" fill="var(--accent-strong)"/>
+    </svg>
+    <div><div class="wm-name" style="color:var(--c-bone)">EUGENE ZHOU</div>
+      <div class="wm-tag" style="color:var(--accent-strong)">BIOTECH &amp; AI</div></div>
+  </div>
+</div>
+
+<!-- C: enclosed roundel -->
+<div class="frame" style="left:1020px; top:60px;">
+  <div class="cap"><span class="badge">C</span><h3>Roundel · trace in ring</h3>
+    <p>The trace enclosed in a ring for a badge/seal feel — more institutional, stamp-like. Continuity with a circular mark.</p></div>
+  <div class="stage">
+    <svg width="76" height="76" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+      <circle cx="32" cy="32" r="27" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M12 40 C16 40 18 30 21 30 C24 30 25 40 27 40 C30 40 33 18 37 18 C41 18 43 40 46 40 L52 40"
+            stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="37" cy="18" r="3.4" fill="var(--accent)"/>
+    </svg>
+    <div class="tiny">
+      <svg width="20" height="20" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+        <circle cx="32" cy="32" r="27" stroke="currentColor" stroke-width="3.4"/>
+        <path d="M12 40 C16 40 18 30 21 30 C24 30 25 40 27 40 C30 40 33 18 37 18 C41 18 43 40 46 40 L52 40"
+              stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg><span>16px</span>
+    </div>
+  </div>
+  <div class="lockup">
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+      <circle cx="32" cy="32" r="27" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M12 40 C16 40 18 30 21 30 C24 30 25 40 27 40 C30 40 33 18 37 18 C41 18 43 40 46 40 L52 40"
+            stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="37" cy="18" r="3.4" fill="var(--accent)"/>
+    </svg>
+    <div><div class="wm-name" style="color:var(--text-primary)">EUGENE ZHOU</div>
+      <div class="wm-tag" style="color:var(--accent-text)">BIOTECH &amp; AI</div></div>
+  </div>
+  <div class="lockup ink">
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" style="color:var(--c-bone)">
+      <circle cx="32" cy="32" r="27" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M12 40 C16 40 18 30 21 30 C24 30 25 40 27 40 C30 40 33 18 37 18 C41 18 43 40 46 40 L52 40"
+            stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="37" cy="18" r="3.4" fill="var(--accent-strong)"/>
+    </svg>
+    <div><div class="wm-name" style="color:var(--c-bone)">EUGENE ZHOU</div>
+      <div class="wm-tag" style="color:var(--accent-strong)">BIOTECH &amp; AI</div></div>
+  </div>
+</div>
+
+<!-- D: single dominant peak -->
+<div class="frame" style="left:60px; top:600px;">
+  <div class="cap"><span class="badge">D</span><h3>Single peak · minimal</h3>
+    <p>One clean symmetric peak. Simplest, most favicon-proof — the signal reduced to its essence.</p></div>
+  <div class="stage">
+    <svg width="76" height="76" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+      <path d="M6 50 L20 50 C26 50 27 13 32 13 C37 13 38 50 44 50 L58 50"
+            stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="13" r="4.2" fill="var(--accent)"/>
+    </svg>
+    <div class="tiny">
+      <svg width="20" height="20" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+        <path d="M6 50 L20 50 C26 50 27 13 32 13 C37 13 38 50 44 50 L58 50"
+              stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="32" cy="13" r="6.5" fill="var(--accent)"/>
+      </svg><span>16px</span>
+    </div>
+  </div>
+  <div class="lockup">
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+      <path d="M6 50 L20 50 C26 50 27 13 32 13 C37 13 38 50 44 50 L58 50"
+            stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="13" r="4.2" fill="var(--accent)"/>
+    </svg>
+    <div><div class="wm-name" style="color:var(--text-primary)">EUGENE ZHOU</div>
+      <div class="wm-tag" style="color:var(--accent-text)">BIOTECH &amp; AI</div></div>
+  </div>
+  <div class="lockup ink">
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" style="color:var(--c-bone)">
+      <path d="M6 50 L20 50 C26 50 27 13 32 13 C37 13 38 50 44 50 L58 50"
+            stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="13" r="4.2" fill="var(--accent)"/>
+    </svg>
+    <div><div class="wm-name" style="color:var(--c-bone)">EUGENE ZHOU</div>
+      <div class="wm-tag" style="color:var(--accent-strong)">BIOTECH &amp; AI</div></div>
+  </div>
+</div>
+
+<!-- E: three-peak realistic -->
+<div class="frame" style="left:540px; top:600px;">
+  <div class="cap"><span class="badge">E</span><h3>Three-peak · realistic run</h3>
+    <p>Solvent front plus two analyte peaks — the most literal trace. Richer, but detail thins at small sizes.</p></div>
+  <div class="stage">
+    <svg width="76" height="76" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+      <path d="M4 50 C8 50 9 42 11 42 C13 42 14 50 16 50 C19 50 21 34 24 34 C27 34 28 50 31 50 L33 50 C35 50 38 14 42 14 C46 14 48 50 51 50 L60 50"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="42" cy="14" r="3.8" fill="var(--accent)"/>
+    </svg>
+    <div class="tiny">
+      <svg width="20" height="20" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+        <path d="M4 50 C8 50 9 42 11 42 C13 42 14 50 16 50 C19 50 21 34 24 34 C27 34 28 50 31 50 L33 50 C35 50 38 14 42 14 C46 14 48 50 51 50 L60 50"
+              stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg><span>16px</span>
+    </div>
+  </div>
+  <div class="lockup">
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" style="color:var(--text-primary)">
+      <path d="M4 50 C8 50 9 42 11 42 C13 42 14 50 16 50 C19 50 21 34 24 34 C27 34 28 50 31 50 L33 50 C35 50 38 14 42 14 C46 14 48 50 51 50 L60 50"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="42" cy="14" r="3.8" fill="var(--accent)"/>
+    </svg>
+    <div><div class="wm-name" style="color:var(--text-primary)">EUGENE ZHOU</div>
+      <div class="wm-tag" style="color:var(--accent-text)">BIOTECH &amp; AI</div></div>
+  </div>
+  <div class="lockup ink">
+    <svg width="46" height="46" viewBox="0 0 64 64" fill="none" style="color:var(--c-bone)">
+      <path d="M4 50 C8 50 9 42 11 42 C13 42 14 50 16 50 C19 50 21 34 24 34 C27 34 28 50 31 50 L33 50 C35 50 38 14 42 14 C46 14 48 50 51 50 L60 50"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="42" cy="14" r="3.8" fill="var(--accent-strong)"/>
+    </svg>
+    <div><div class="wm-name" style="color:var(--c-bone)">EUGENE ZHOU</div>
+      <div class="wm-tag" style="color:var(--accent-strong)">BIOTECH &amp; AI</div></div>
+  </div>
+</div>
+
+</body>
+</html>

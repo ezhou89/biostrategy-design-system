@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>.dc.html vs plain HTML — what a browser actually does</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin:0; background:var(--bg-page); color:var(--text-primary);
+    font-family:var(--font-sans); padding:40px 44px 64px; }
+  h1 { font-family:var(--font-display); font-weight:400; font-size:30px; letter-spacing:-.01em; margin:0 0 6px; }
+  .lede { font-size:15px; line-height:1.5; color:var(--text-secondary); max-width:90ch; margin:0 0 30px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .col { min-width:0; }
+  .col-h { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .col-h .badge { font-family:var(--font-mono); font-size:10.5px; font-weight:600; letter-spacing:.06em;
+    text-transform:uppercase; padding:4px 10px; border-radius:999px; }
+  .b-dc { background:var(--c-caution-100); color:var(--c-caution-700); }
+  .b-plain { background:var(--c-go-100); color:var(--c-go-700); }
+  .col-h h2 { font-size:16px; font-weight:600; margin:0; }
+  .step { font-family:var(--font-mono); font-size:11px; color:var(--text-muted); text-transform:uppercase;
+    letter-spacing:.06em; margin:18px 0 7px; }
+  pre { margin:0; background:var(--ink-900); color:#e8edf0; border-radius:var(--radius-md);
+    padding:14px 16px; font-family:var(--font-mono); font-size:11.5px; line-height:1.6; overflow-x:auto;
+    border:1px solid var(--border-strong); }
+  pre .hole { color:#f0b866; background:rgba(240,184,102,.14); border-radius:3px; padding:0 2px; }
+  pre .tag { color:#7fd3a8; }
+  pre .cmt { color:#6f828d; }
+  pre .rt { color:#e05a5a; }
+  /* simulated browser panes */
+  .browser { border:1px solid var(--border-strong); border-radius:var(--radius-md); overflow:hidden;
+    background:var(--bg-page); box-shadow:var(--shadow-sm); }
+  .chrome { display:flex; align-items:center; gap:6px; padding:8px 12px; background:var(--bg-raised);
+    border-bottom:1px solid var(--border-subtle); }
+  .chrome .dot { width:9px; height:9px; border-radius:999px; background:var(--c-mist-300); }
+  .chrome .url { margin-left:8px; font-family:var(--font-mono); font-size:10.5px; color:var(--text-muted); }
+  .viewport { padding:22px; min-height:150px; }
+  /* the "broken" DC render */
+  .raw-holes { font-family:var(--font-sans); }
+  .raw-holes .eyebrow-inert { display:inline-block; color:#b0762b; background:rgba(240,184,102,.16);
+    border:1px dashed var(--c-caution-600); border-radius:4px; padding:2px 7px; font-family:var(--font-mono);
+    font-size:12px; margin-bottom:10px; }
+  .raw-holes .title-inert { font-family:var(--font-mono); font-size:15px; color:#b0762b;
+    background:rgba(240,184,102,.12); border-radius:4px; padding:4px 6px; display:inline-block; }
+  .raw-holes .box-inert { margin-top:14px; border:1px dashed var(--border-strong); border-radius:6px;
+    height:60px; display:flex; align-items:center; justify-content:center; color:var(--text-muted);
+    font-family:var(--font-mono); font-size:11px; }
+  .note { display:flex; gap:9px; align-items:flex-start; margin-top:12px; font-size:12.5px; line-height:1.5;
+    color:var(--text-secondary); }
+  .note .ic { flex:none; width:16px; height:16px; border-radius:999px; display:flex; align-items:center;
+    justify-content:center; font-size:11px; font-weight:700; margin-top:1px; }
+  .note.bad .ic { background:var(--c-caution-100); color:var(--c-caution-700); }
+  .note.good .ic { background:var(--c-go-100); color:var(--c-go-700); }
+  /* mini plain slide */
+  .mini { background:var(--bg-page); }
+  .mini .eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:600;
+    letter-spacing:.14em; text-transform:uppercase; color:var(--accent-text); }
+  .mini .eyebrow::before { content:""; width:18px; height:2.5px; border-radius:2px; background:var(--accent); }
+  .mini h3 { font-family:var(--font-display); font-weight:400; font-size:17px; line-height:1.2;
+    letter-spacing:-.01em; margin:8px 0 8px; color:var(--text-primary); }
+  .mini .row { display:flex; gap:8px; margin-top:10px; }
+  .mini .kpi { flex:1; border:1px solid var(--border-subtle); border-radius:6px; padding:8px 10px; background:var(--bg-raised); }
+  .mini .kpi .v { font-family:var(--font-mono); font-size:18px; font-weight:600; color:var(--accent-text); }
+  .mini .kpi .l { font-size:9.5px; color:var(--text-muted); text-transform:uppercase; letter-spacing:.04em; margin-top:2px; }
+  .foot-line { margin-top:34px; padding-top:16px; border-top:1px solid var(--border-subtle);
+    font-size:13px; line-height:1.55; color:var(--text-secondary); max-width:92ch; }
+  .foot-line b { color:var(--text-primary); }
+</style>
+</head>
+<body>
+  <h1>Same slide, two file types — what a plain browser does with each</h1>
+  <p class="lede">Both describe the identical Eugene Zhou slide and pull from the same <code>styles.css</code>.
+  The difference is only whether a hole-filling <b>runtime</b> is required to produce the final pixels.
+  Left is a <code>.dc.html</code> Design Component; right is plain HTML.</p>
+
+  <div class="grid">
+
+    <!-- ============ LEFT: .dc.html ============ -->
+    <div class="col">
+      <div class="col-h">
+        <span class="badge b-dc">templates/*.dc.html</span>
+        <h2>Design Component — needs the runtime</h2>
+      </div>
+
+      <div class="step">1 · What you author (the source)</div>
+      <pre><span class="cmt">&lt;!-- browser doesn't understand these --&gt;</span>
+<span class="tag">&lt;script</span> src=<span class="rt">"./support.js"</span><span class="tag">&gt;&lt;/script&gt;</span>   <span class="cmt">← the runtime</span>
+<span class="tag">&lt;x-dc&gt;</span>
+  <span class="tag">&lt;div</span> data-theme=<span class="hole">{{ theme }}</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> class="eyebrow"<span class="tag">&gt;</span><span class="hole">{{ eyebrow }}</span><span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;h1&gt;</span><span class="hole">{{ title }}</span><span class="tag">&lt;/h1&gt;</span>
+    <span class="tag">&lt;div&gt;</span><span class="hole">{{ plot }}</span><span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/x-dc&gt;</span>
+<span class="cmt">// + a Component logic class that computes</span>
+<span class="cmt">//   theme, eyebrow, title, plot at runtime</span></pre>
+
+      <div class="step">2 · What a plain browser shows (no runtime)</div>
+      <div class="browser">
+        <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="url">file:///StrategicMatrix.dc.html</span></div>
+        <div class="viewport">
+          <div class="raw-holes">
+            <span class="eyebrow-inert">{{ eyebrow }}</span><br>
+            <span class="title-inert">{{ title }}</span>
+            <div class="box-inert">{{ plot }}</div>
+          </div>
+          <div class="note bad"><span class="ic">✕</span><span>The custom <code>&lt;x-dc&gt;</code> tag is inert and the
+            <code>{{ }}</code> holes print as <b>literal text</b> — because nothing ran the logic class to fill them.
+            <code>support.js</code> (the platform runtime) is what parses this file, executes the logic, and
+            replaces each hole. Off-platform, it isn't there.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ RIGHT: plain HTML ============ -->
+    <div class="col">
+      <div class="col-h">
+        <span class="badge b-plain">slides/*.html</span>
+        <h2>Plain HTML — renders anywhere</h2>
+      </div>
+
+      <div class="step">1 · What you author (the source)</div>
+      <pre><span class="tag">&lt;link</span> rel="stylesheet" href=<span class="rt">"../styles.css"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;div</span> class="slide" data-theme="immunology"<span class="tag">&gt;</span>
+  <span class="tag">&lt;div</span> class="eyebrow"<span class="tag">&gt;</span>Prioritization<span class="tag">&lt;/div&gt;</span>
+  <span class="tag">&lt;h1&gt;</span>Only plaque psoriasis clears
+       the go threshold<span class="tag">&lt;/h1&gt;</span>
+  <span class="tag">&lt;div</span> class="row"<span class="tag">&gt;</span> … real markup … <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span>
+<span class="cmt">// no holes, no custom tags, no logic class,</span>
+<span class="cmt">// no runtime — the content is already here</span></pre>
+
+      <div class="step">2 · What a plain browser shows (no runtime)</div>
+      <div class="browser">
+        <div class="chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="url">file:///08-matrix.html</span></div>
+        <div class="viewport">
+          <div class="mini" data-theme="immunology">
+            <span class="eyebrow">Prioritization · Portfolio</span>
+            <h3>Only plaque psoriasis clears the go threshold</h3>
+            <div class="row">
+              <div class="kpi"><div class="v">4.6</div><div class="l">Attractiveness</div></div>
+              <div class="kpi"><div class="v">4.4</div><div class="l">Right to win</div></div>
+              <div class="kpi"><div class="v">GO</div><div class="l">Verdict</div></div>
+            </div>
+          </div>
+          <div class="note good"><span class="ic">✓</span><span>Standard tags + a normal <code>styles.css</code> link.
+            The browser understands all of it natively, so it renders — <b>same tokens, same brand, same look.</b>
+            This is why it's the path for Codex / Gemini / any plain shell.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot-line">The mental model: a <b>.dc.html is a spreadsheet with live formulas</b> — powerful, but the
+  formulas only compute while the spreadsheet app (the runtime) is open. A <b>plain slide is a printed page</b> —
+  no app required; what you see is what's there. Both are driven by the same <code>styles.css</code> and the same
+  brand rules, so the finished slide looks identical either way.</p>
+</body>
+</html>

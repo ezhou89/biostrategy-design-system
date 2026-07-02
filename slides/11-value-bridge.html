@@ -1,0 +1,77 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Value Bridge" subtitle="Risk-adjusted NPV waterfall from base to recommended scenario" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="slide-frame.css">
+<style>
+  body { margin: 0; }
+  .chartbox { margin-top: 18px; flex: 1; position: relative; }
+  svg.chart { width: 100%; height: 100%; display: block; }
+  .ax-lab { font-family: var(--font-mono); font-size: 11px; fill: var(--text-muted); }
+  .grid-line { stroke: var(--border-subtle); stroke-width: 1; }
+  .bar-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 13px; font-weight: 600; }
+  .bar-lab { font-family: var(--font-sans); font-size: 12.5px; fill: var(--text-secondary); }
+  .connector { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 2 2; }
+</style>
+</head>
+<body>
+  <div class="slide" data-theme="immunology" data-screen-label="Value Bridge">
+    <div class="slide-body">
+      <div class="slide-eyebrow">Valuation · rNPV bridge</div>
+      <h1 class="slide-h1" style="max-width:36ch">Sequencing and access strategy add $310M of risk-adjusted value</h1>
+      <div class="chartbox"><svg class="chart" id="svg" viewBox="0 0 1150 360" preserveAspectRatio="xMidYMid meet"></svg></div>
+    </div>
+    <div class="slide-footer">
+      <span class="slide-footmark"><svg viewBox="0 0 64 64" fill="none"><path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="5" fill="var(--accent)"/></svg> Eugene Zhou</span>
+      <span class="slide-pageno">rNPV, 10% WACC, POS-adjusted · Eugene Zhou model · 29</span>
+    </div>
+  </div>
+<script>
+  // [label, value($M), type]  type: base | up | down | total
+  const data = [
+    ["Base case\nrNPV", 740, "base"],
+    ["Lead-indication\nfocus", 180, "up"],
+    ["PsA\nfast-follow", 120, "up"],
+    ["EU5 access\nde-risking", 90, "up"],
+    ["Trial cost\n& delay", -80, "down"],
+    ["Recommended\nrNPV", 1050, "total"],
+  ];
+  const W=1150,H=360, L=40,R=20,T=24,B=70;
+  const pw=W-L-R, ph=H-T-B;
+  const ymax=1200;
+  const Y=v=> T + (1 - v/ymax)*ph;
+  const n=data.length, gap=26, bw=(pw-(n-1)*gap)/n;
+  const NS="http://www.w3.org/2000/svg";
+  const svg=document.getElementById("svg");
+  function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+  // gridlines
+  for(let g=0; g<=1200; g+=300){
+    svg.appendChild(el("line",{x1:L,y1:Y(g),x2:W-R,y2:Y(g),class:"grid-line"}));
+    svg.appendChild(el("text",{x:L-6,y:Y(g)+4,"text-anchor":"end",class:"ax-lab"},"$"+g));
+  }
+  let cum=0;
+  data.forEach((d,i)=>{
+    const [lab,val,type]=d;
+    const x=L+i*(bw+gap);
+    let y0,y1,fill;
+    if(type==="base"||type==="total"){ y0=Y(0); y1=Y(val); fill=type==="total"?"var(--accent)":"var(--c-graphite-600)"; cum=val; }
+    else if(type==="up"){ y0=Y(cum); cum+=val; y1=Y(cum); fill="var(--c-go-600)"; }
+    else { y0=Y(cum); cum+=val; y1=Y(cum); fill="var(--c-stop-600)"; }
+    const top=Math.min(y0,y1), h=Math.abs(y1-y0);
+    svg.appendChild(el("rect",{x,y:top,width:bw,height:Math.max(h,2),rx:2,fill}));
+    // value label
+    const vt=el("text",{x:x+bw/2,y:top-7,"text-anchor":"middle",class:"bar-val"}, (val>0&&type!=="base"&&type!=="total"?"+":"")+"$"+Math.abs(val));
+    vt.setAttribute("fill", type==="up"?"var(--c-go-600)":type==="down"?"var(--c-stop-600)":type==="total"?"var(--accent-text)":"var(--text-primary)");
+    svg.appendChild(vt);
+    // category labels (two lines)
+    lab.split("\n").forEach((ln,li)=>{
+      svg.appendChild(el("text",{x:x+bw/2,y:H-46+li*15,"text-anchor":"middle",class:"bar-lab","font-weight":(type==="total"||type==="base")?600:400}, ln));
+    });
+    // connector to next
+    if(i<n-1 && type!=="total"){ svg.appendChild(el("line",{x1:x+bw,y1:y1,x2:x+bw+gap,y2:y1,class:"connector"})); }
+  });
+</script>
+</body>
+</html>

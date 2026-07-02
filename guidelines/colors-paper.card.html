@@ -1,0 +1,31 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Paper & Warm Neutrals" subtitle="Warm backgrounds for light slides, banded sections, and cards" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: #fff;
+         color: var(--text-primary); padding: 22px 24px; }
+  .row { display: flex; gap: 12px; }
+  .sw { flex: 1; height: 88px; border-radius: var(--radius-md);
+        border: 1px solid var(--border-default); display: flex; flex-direction: column;
+        justify-content: flex-end; padding: 8px 10px; }
+  .name { font-size: 11.5px; font-weight: 600; }
+  .hex { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+  <div class="row" id="r"></div>
+<script>
+  const items = [['--c-bone','Bone'],['--c-paper','Paper · page'],['--c-paper-2','Paper 2 · band'],
+    ['--c-paper-3','Paper 3 · fill'],['--c-fog-50','Fog 50']];
+  const cs = getComputedStyle(document.documentElement);
+  document.getElementById('r').innerHTML = items.map(([v,n])=>{
+    const hex = cs.getPropertyValue(v).trim();
+    return `<div class="sw" style="background:${hex}">
+      <div class="name">${n}</div><div class="hex">${hex}</div></div>`;
+  }).join('');
+</script>
+</body>
+</html>

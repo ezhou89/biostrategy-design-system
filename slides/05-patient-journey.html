@@ -1,0 +1,73 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Patient Journey (read-out)" subtitle="Stage frictions with intervention levers, drop-off, and takeaway" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="slide-frame.css">
+<style>
+  body { margin: 0; }
+  .journey { margin-top: 22px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .track { display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+  .track::before { content: ""; position: absolute; left: 6%; right: 6%; top: 13px; height: 2px; background: var(--border-default); }
+  .node { text-align: center; position: relative; }
+  .dot { width: 28px; height: 28px; border-radius: 999px; background: var(--bg-page);
+        border: 2px solid var(--accent); margin: 0 auto; display: flex; align-items: center; justify-content: center;
+        font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent-text); position: relative; z-index: 1; }
+  .node.warn .dot { border-color: var(--c-caution-600); color: var(--c-caution-600); }
+  .node.ok .dot { background: var(--accent); color: #fff; }
+  .stage { font-size: 14px; font-weight: 600; margin-top: 12px; color: var(--text-primary); }
+  .time { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+  .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 24px; }
+  .fc { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 13px 13px 0; background: var(--bg-raised); overflow: hidden; }
+  .fc .h { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+  .fc .friction { font-size: 13px; line-height: 1.38; color: var(--text-primary); min-height: 54px; }
+  .fc .drop { margin-top: 9px; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--c-stop-600); }
+  .fc.ok .drop { color: var(--c-go-600); }
+  .fc .lever { margin: 11px -13px 0; padding: 8px 13px; background: var(--accent-soft); font-size: 11.5px; line-height: 1.35; color: var(--accent-text); }
+  .fc .lever b { font-weight: 700; }
+  .fc.ok .lever { background: var(--c-go-100); color: var(--c-go-600); }
+</style>
+</head>
+<body>
+  <div class="slide" data-theme="immunology" data-screen-label="Patient Journey (read-out)">
+    <div class="slide-body">
+      <div class="ro-head">
+        <div>
+          <div class="slide-eyebrow">Patient Journey · Symptom to Advanced Therapy</div>
+          <h1 class="slide-h1 ro-title" style="font-size:30px;max-width:52ch">Friction compounds across five stages — and the largest losses are addressable</h1>
+        </div>
+        <div class="ro-class"><span class="tag">Confidential</span><span class="exno">Exhibit 5</span></div>
+      </div>
+      <p class="ro-support">A median <b>38-month odyssey</b> from symptom onset to advanced therapy. Each stage sheds eligible patients, but four of the five drop-offs are <b>system frictions with identifiable intervention levers</b> — not clinical exclusions.</p>
+
+      <div class="journey">
+        <div class="track">
+          <div class="node"><div class="dot">1</div><div class="stage">Symptom onset</div><div class="time">Month 0</div></div>
+          <div class="node warn"><div class="dot">2</div><div class="stage">Primary care</div><div class="time">+4–9 mo</div></div>
+          <div class="node warn"><div class="dot">3</div><div class="stage">Diagnosis</div><div class="time">+14 mo</div></div>
+          <div class="node"><div class="dot">4</div><div class="stage">First-line systemic</div><div class="time">+18 mo</div></div>
+          <div class="node ok"><div class="dot">5</div><div class="stage">Advanced therapy</div><div class="time">+38 mo</div></div>
+        </div>
+        <div class="cards">
+          <div class="fc"><div class="h">Trigger</div><div class="friction">Symptoms dismissed as cosmetic; patients self-manage for months.</div><div class="drop">−18% never present</div><div class="lever"><b>Lever:</b> DTC disease-awareness</div></div>
+          <div class="fc"><div class="h">Barrier</div><div class="friction">Low specialist referral; topical cycling persists in primary care.</div><div class="drop">−24% mis-routed</div><div class="lever"><b>Lever:</b> PCP referral pathways</div></div>
+          <div class="fc"><div class="h">Barrier</div><div class="friction">Diagnosis confirmed only after repeat visits and mis-steps.</div><div class="drop">3.2 yr median lag</div><div class="lever"><b>Lever:</b> dx decision support</div></div>
+          <div class="fc"><div class="h">Inertia</div><div class="friction">Step-therapy rules delay escalation despite inadequate control.</div><div class="drop">−31% not escalated</div><div class="lever"><b>Lever:</b> payer step-edit reform</div></div>
+          <div class="fc ok"><div class="h">Opportunity</div><div class="friction">Specialist-led decision; highest willingness to adopt new therapy.</div><div class="drop">Branded entry point</div><div class="lever"><b>Focus:</b> specialist activation</div></div>
+        </div>
+      </div>
+
+      <div class="ro-takeaway">
+        <span class="lab">Takeaway</span>
+        <span class="txt">The two biggest losses — <b>referral mis-routing (−24%) and step-therapy inertia (−31%)</b> — are commercial-medical levers, not trial endpoints; an early-stage <b>disease-education and access strategy</b> unlocks more value than incremental efficacy.</span>
+      </div>
+    </div>
+
+    <div class="ro-foot">
+      <div class="src"><span><b>Source:</b> retrospective chart review; KOL &amp; payer interviews</span><span><b>Method:</b> stage drop-off vs diagnosed cohort, US</span><span><b>n</b> = 412 charts · 14 KOLs</span></div>
+      <span class="mark"><svg viewBox="0 0 64 64" fill="none"><path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="5" fill="var(--accent)"/></svg> 09</span>
+    </div>
+  </div>
+</body>
+</html>

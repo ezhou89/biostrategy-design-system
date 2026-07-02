@@ -1,0 +1,33 @@
+<!-- @dsCard group="Brand" viewport="700x190" name="Logo & Wordmark" subtitle="Eugene Zhou Biotech & AI mark — a chromatography trace with the dominant peak flagged at its apex" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg-page);
+         color: var(--text-primary); padding: 0; display: flex; }
+  .panel { flex: 1; padding: 26px 28px; display: flex; align-items: center; gap: 26px; }
+  .dark { background: var(--c-ink-900); color: var(--c-bone); }
+  svg.mark { width: 48px; height: 48px; }
+  svg.lock { height: 46px; width: auto; }
+  .cap { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
+  .dark .cap { color: #7C8B94; }
+</style>
+</head>
+<body>
+  <div class="panel">
+    <svg class="lock" viewBox="0 0 280 64" fill="none">
+      <path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="4" fill="var(--accent)"/>
+      <text x="78" y="34" font-family="'IBM Plex Sans'" font-size="23" font-weight="600" letter-spacing="2.5" fill="currentColor">EUGENE ZHOU</text>
+      <text x="79" y="50" font-family="'IBM Plex Mono'" font-size="10" font-weight="500" letter-spacing="3.6" fill="var(--accent-text)">BIOTECH &amp; AI</text>
+    </svg>
+  </div>
+  <div class="panel dark" data-surface="dark">
+    <svg class="mark" viewBox="0 0 64 64" fill="none">
+      <path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="4" fill="var(--accent)"/>
+    </svg>
+    <span class="cap">on ink · reversed</span>
+  </div>
+</body>
+</html>

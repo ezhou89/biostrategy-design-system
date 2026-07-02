@@ -1,0 +1,33 @@
+<!-- @dsCard group="Spacing" viewport="700x150" name="Radii & Elevation" subtitle="Flat executive surfaces — hairline borders, soft low shadows" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg-page);
+         color: var(--text-primary); padding: 22px 24px; display: flex; gap: 30px; }
+  .group { display: flex; gap: 14px; align-items: flex-end; }
+  .r { width: 58px; height: 58px; background: var(--bg-raised);
+       border: 1px solid var(--border-default); }
+  .s { width: 64px; height: 58px; background: var(--bg-raised); border-radius: var(--radius-md); }
+  .item { text-align: center; }
+  .lab { margin-top: 6px; font-family: var(--font-mono); font-size: 9.5px; color: var(--text-secondary); }
+  .div { width: 1px; background: var(--border-subtle); align-self: stretch; }
+</style>
+</head>
+<body>
+  <div class="group">
+    <div class="item"><div class="r" style="border-radius:var(--radius-sm)"></div><div class="lab">sm 5</div></div>
+    <div class="item"><div class="r" style="border-radius:var(--radius-md)"></div><div class="lab">md 8</div></div>
+    <div class="item"><div class="r" style="border-radius:var(--radius-lg)"></div><div class="lab">lg 12</div></div>
+    <div class="item"><div class="r" style="border-radius:var(--radius-pill)"></div><div class="lab">pill</div></div>
+  </div>
+  <div class="div"></div>
+  <div class="group">
+    <div class="item"><div class="s" style="box-shadow:var(--shadow-sm)"></div><div class="lab">shadow-sm</div></div>
+    <div class="item"><div class="s" style="box-shadow:var(--shadow-md)"></div><div class="lab">shadow-md</div></div>
+    <div class="item"><div class="s" style="box-shadow:var(--shadow-lg)"></div><div class="lab">shadow-lg</div></div>
+  </div>
+</body>
+</html>

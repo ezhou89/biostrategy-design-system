@@ -1,0 +1,83 @@
+<!-- @dsCard group="Components" viewport="700x430" name="Data — Metrics & Decisions" subtitle="KPIStat, DecisionGauge, PhaseBar, ProgressBar, Legend, DataTable" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg-page);
+         color: var(--text-primary); padding: 26px 28px; }
+  .grp { margin-bottom: 24px; }
+  .lbl { font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em;
+         text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 36px; align-items: center; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script type="text/babel" data-presets="react">
+    const NS = window.MeridianBiostrategyDesignSystem_c957ad;
+    const { KPIStat, DecisionGauge, PhaseBar, ProgressBar, Legend, DataTable, TrendIndicator } = NS;
+    function Demo() {
+      return (
+        <div>
+          <div className="grp">
+            <div className="lbl">KPIStat &amp; TrendIndicator</div>
+            <div className="row">
+              <KPIStat value="$4.7B" label="US market, 2030" delta="+12% CAGR" caption="Eugene Zhou model" />
+              <KPIStat value="3.2M" label="Diagnosed prevalence" />
+              <KPIStat value="58%" label="Diagnosed → treated" size="sm" />
+              <div>YoY&nbsp; <TrendIndicator value={12} suffix="%" /> &nbsp; <TrendIndicator value={-3.4} suffix="pp" /></div>
+            </div>
+          </div>
+          <div className="grp">
+            <div className="lbl">DecisionGauge</div>
+            <DecisionGauge verdict="caution" rationale="Strong biology; reimbursement path unproven in EU5." />
+          </div>
+          <div className="grp">
+            <div className="lbl">PhaseBar</div>
+            <PhaseBar current="Phase II" />
+          </div>
+          <div className="grp">
+            <div className="lbl">ProgressBar &amp; Legend</div>
+            <div className="row" style={{ gap: 48, alignItems: "flex-start" }}>
+              <div style={{ width: 280 }}>
+                <ProgressBar label="Peak share" value={22} target={30} />
+                <div style={{ height: 14 }} />
+                <ProgressBar label="Diagnosed → treated" value={58} color="var(--cat-2)" />
+              </div>
+              <Legend direction="column" items={[
+                { label: "Diagnosed", value: "3.2M" },
+                { label: "Treated", value: "1.9M" },
+                { label: "On branded Rx", value: "0.7M" },
+              ]} />
+            </div>
+          </div>
+          <div className="grp">
+            <div className="lbl">DataTable</div>
+            <DataTable
+              emphasizeCol="asset"
+              columns={[
+                { key: "asset", label: "Asset" },
+                { key: "phase", label: "Phase" },
+                { key: "moa", label: "Mechanism" },
+                { key: "pts", label: "Est. patients", align: "right", mono: true },
+              ]}
+              rows={[
+                { asset: "MB-101", phase: "Phase III", moa: "Anti-IL-23", pts: "210,000" },
+                { asset: "Competitor A", phase: "Filed", moa: "JAK1", pts: "185,000" },
+                { asset: "Competitor B", phase: "Phase II", moa: "TYK2", pts: "96,000" },
+              ]}
+            />
+          </div>
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+  </script>
+</body>
+</html>

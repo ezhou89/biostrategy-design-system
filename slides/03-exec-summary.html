@@ -1,0 +1,101 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Executive Summary (read-out)" subtitle="Answer-first portfolio verdicts with quantified evidence and synthesis" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="slide-frame.css">
+<style>
+  body { margin: 0; }
+  .takeaways { margin-top: 18px; display: flex; flex-direction: column; }
+  .ta { display: grid; grid-template-columns: 44px 1fr 296px 152px; gap: 22px; align-items: center;
+        padding: 17px 0; border-top: 1px solid var(--border-subtle); }
+  .ta:last-child { border-bottom: 1px solid var(--border-subtle); }
+  .ta-num { font-family: var(--font-mono); font-size: 23px; font-weight: 500; color: var(--accent); }
+  .ta-text { font-size: 18px; line-height: 1.34; color: var(--text-primary); }
+  .ta-text b { font-weight: 600; }
+  .ta-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .metric .mv { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 600; color: var(--text-primary); }
+  .metric .ml { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.2; }
+  .verdict { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px;
+        border-radius: var(--radius-pill); font-size: 13.5px; font-weight: 700; justify-self: end; white-space: nowrap; }
+  .verdict .dot { width: 8px; height: 8px; border-radius: 999px; }
+  .v-go { background: var(--c-go-100); color: var(--c-go-600); } .v-go .dot { background: var(--c-go-600); }
+  .v-caution { background: var(--c-caution-100); color: var(--c-caution-600); } .v-caution .dot { background: var(--c-caution-600); }
+  .v-stop { background: var(--c-stop-100); color: var(--c-stop-600); } .v-stop .dot { background: var(--c-stop-600); }
+  .col-h { display: grid; grid-template-columns: 44px 1fr 296px 152px; gap: 22px; margin-top: 16px; }
+  .col-h span { font-size: 10.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+  .col-h .c3 { grid-column: 3; } .col-h .c4 { grid-column: 4; justify-self: end; }
+</style>
+</head>
+<body>
+  <div class="slide" data-theme="immunology" data-screen-label="Executive Summary (read-out)">
+    <div class="slide-body">
+      <div class="ro-head">
+        <div>
+          <div class="slide-eyebrow">Executive Summary · Indication Strategy</div>
+          <h1 class="slide-h1 ro-title" style="font-size:30px;max-width:52ch">Lead with plaque psoriasis, gate psoriatic arthritis on data, defer IBD</h1>
+        </div>
+        <div class="ro-class"><span class="tag">Confidential</span><span class="exno">Exhibit 3</span></div>
+      </div>
+      <p class="ro-support">Three candidate indications assessed against a six-criteria framework. <b>One clears the bar today</b>; the second is a data-gated fast-follow; the third does not justify investment at current differentiation.</p>
+
+      <div class="col-h">
+        <span class="c3">Supporting evidence</span><span class="c4">Verdict</span>
+      </div>
+      <div class="takeaways">
+        <div class="ta">
+          <div class="ta-num">01</div>
+          <div>
+            <div class="ta-text"><b>Plaque psoriasis</b> — largest pool, fastest path, defensible on dosing.</div>
+            <div class="ta-sub">Phase III-ready · best-in-class Q12W interval</div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><div class="mv">210K</div><div class="ml">branded-eligible</div></div>
+            <div class="metric"><div class="mv">$0.9B</div><div class="ml">peak revenue</div></div>
+            <div class="metric"><div class="mv">4.5</div><div class="ml">score / 5</div></div>
+          </div>
+          <span class="verdict v-go"><span class="dot"></span>Go — lead</span>
+        </div>
+        <div class="ta">
+          <div class="ta-num">02</div>
+          <div>
+            <div class="ta-text"><b>Psoriatic arthritis</b> — attractive adjacency, contingent on the joint-domain signal.</div>
+            <div class="ta-sub">Trigger fast-follow on a positive readout</div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><div class="mv">96K</div><div class="ml">eligible</div></div>
+            <div class="metric"><div class="mv">$0.5B</div><div class="ml">peak revenue</div></div>
+            <div class="metric"><div class="mv">H2 '26</div><div class="ml">data gate</div></div>
+          </div>
+          <span class="verdict v-caution"><span class="dot"></span>Conditional</span>
+        </div>
+        <div class="ta">
+          <div class="ta-num">03</div>
+          <div>
+            <div class="ta-text"><b>Inflammatory bowel disease</b> — crowded class, higher trial cost, weak differentiation.</div>
+            <div class="ta-sub">Revisit only with a biomarker-defined subset</div>
+          </div>
+          <div class="metrics">
+            <div class="metric"><div class="mv">$0.7B</div><div class="ml">peak (if won)</div></div>
+            <div class="metric"><div class="mv">2.4</div><div class="ml">score / 5</div></div>
+            <div class="metric"><div class="mv">High</div><div class="ml">trial cost</div></div>
+          </div>
+          <span class="verdict v-stop"><span class="dot"></span>No-go (now)</span>
+        </div>
+      </div>
+
+      <div class="ro-takeaway">
+        <span class="lab">Portfolio verdict</span>
+        <span class="txt">A <b>sequenced single-asset strategy</b> — psoriasis now, PsA on data, IBD on hold — concentrates capital behind the highest risk-adjusted return rather than diluting across three parallel bets.</span>
+      </div>
+    </div>
+
+    <div class="ro-foot">
+      <div class="src"><span><b>Source:</b> Eugene Zhou indication-assessment model</span><span><b>Framework:</b> 6 weighted criteria, 1–5 scale (Exhibit 8)</span><span><b>Scope:</b> US, risk-adjusted</span></div>
+      <span class="mark"><svg viewBox="0 0 64 64" fill="none"><path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="5" fill="var(--accent)"/></svg> 03</span>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Go / No-Go Scorecard (read-out)" subtitle="Weighted criteria with composite scores, go threshold, and takeaway" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="slide-frame.css">
+<style>
+  body { margin: 0; }
+  .board { margin-top: 8px; }
+  .scorecard { width: 100%; border-collapse: collapse; }
+  .scorecard th { padding: 0 16px 6px; vertical-align: bottom; }
+  .scorecard th.crit { text-align: left; width: 34%; }
+  .col-h { font-size: 16px; font-weight: 600; color: var(--text-primary); }
+  .col-sub { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); margin-top: 2px; font-weight: 400;
+             text-transform: uppercase; letter-spacing: .04em; }
+  .scorecard td { padding: 3px 16px; border-top: 1px solid var(--border-subtle); }
+  .crit-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .crit-w { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); }
+  .dots { display: inline-flex; gap: 5px; align-items: center; }
+  .dot { width: 11px; height: 11px; border-radius: 999px; border: 1.5px solid var(--accent); }
+  .dot.f { background: var(--accent); }
+  .dot.dim { border-color: var(--c-mist-300); }
+  .dot.dim.f { background: var(--c-mist-300); }
+  .cell { text-align: center; }
+  .cell .sc { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-left: 8px; }
+  .total-row td { border-top: 2px solid var(--border-strong); padding-top: 9px; }
+  .total-row .crit-name { font-size: 14px; }
+  .tot { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 23px; font-weight: 600; }
+  .tot .x { font-size: 13px; color: var(--text-muted); font-weight: 400; }
+  .vrow td { padding-top: 7px; }
+  .vb { display: inline-flex; align-items: center; gap: 7px; padding: 7px 15px; border-radius: var(--radius-pill);
+        font-size: 13px; font-weight: 700; }
+  .vb .d { width: 8px; height: 8px; border-radius: 999px; }
+  .go { background: var(--c-go-100); color: var(--c-go-600); } .go .d { background: var(--c-go-600); } .go .tot { color: var(--c-go-600); }
+  .ca { background: var(--c-caution-100); color: var(--c-caution-600); } .ca .d { background: var(--c-caution-600); } .ca .tot { color: var(--c-caution-600); }
+  .st { background: var(--c-stop-100); color: var(--c-stop-600); } .st .d { background: var(--c-stop-600); } .st .tot { color: var(--c-stop-600); }
+</style>
+</head>
+<body>
+  <div class="slide" data-theme="immunology" data-screen-label="Go / No-Go Scorecard (read-out)">
+    <div class="slide-body">
+      <div class="ro-head">
+        <div>
+          <div class="slide-eyebrow">Decision Framework · Weighted Scoring</div>
+          <h1 class="slide-h1 ro-title" style="font-size:27px;max-width:56ch">Only plaque psoriasis clears the 4.0 go threshold — by a decisive margin</h1>
+        </div>
+        <div class="ro-class"><span class="tag">Confidential</span><span class="exno">Exhibit 7</span></div>
+      </div>
+      <p class="ro-support">Six criteria, weighted to 100% and scored 1–5 by the deal team with KOL validation. The pre-agreed <b>go threshold is a 4.0 composite</b> (conditional 3.0–4.0; no-go below 3.0).</p>
+
+      <div class="board">
+        <table class="scorecard">
+          <thead>
+            <tr>
+              <th class="crit"></th>
+              <th><div class="col-h">Plaque psoriasis</div><div class="col-sub">Lead</div></th>
+              <th><div class="col-h">Psoriatic arthritis</div><div class="col-sub">Fast-follow</div></th>
+              <th><div class="col-h">IBD</div><div class="col-sub">Watch</div></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td><span class="crit-name">Weighted composite</span><div class="crit-w">go threshold ≥ 4.0</div></td>
+              <td class="cell go"><span class="tot">4.5<span class="x"> / 5</span></span></td>
+              <td class="cell ca"><span class="tot">3.5<span class="x"> / 5</span></span></td>
+              <td class="cell st"><span class="tot">2.6<span class="x"> / 5</span></span></td>
+            </tr>
+            <tr class="vrow">
+              <td></td>
+              <td class="cell"><span class="vb go"><span class="d"></span>GO</span></td>
+              <td class="cell"><span class="vb ca"><span class="d"></span>CONDITIONAL</span></td>
+              <td class="cell"><span class="vb st"><span class="d"></span>NO-GO</span></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="ro-takeaway" style="margin-top:6px;padding:8px 18px">
+        <span class="lab">Takeaway</span>
+        <span class="txt">Psoriasis wins on the <b>highest-weight criteria</b> (market 25%, feasibility 20%); IBD fails on competitive intensity and feasibility — <b>no reweighting within reason changes the ranking</b>.</span>
+      </div>
+    </div>
+
+    <div class="ro-foot">
+      <div class="src"><span><b>Source:</b> Eugene Zhou deal-team scoring; KOL validation</span><span><b>Method:</b> 6 criteria × weights (1–5 scale); composite = Σ(score×weight)</span><span><b>Thresholds:</b> Go ≥4.0 · Cond. 3.0–4.0 · No-go &lt;3.0</span></div>
+      <span class="mark"><svg viewBox="0 0 64 64" fill="none"><path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="5" fill="var(--accent)"/></svg> 18</span>
+    </div>
+  </div>
+<script>
+  const rows = [
+    ["Addressable market", "25%", 5, 3, 4],
+    ["Clinical feasibility", "20%", 5, 4, 2],
+    ["Unmet need", "20%", 4, 4, 3],
+    ["Competitive intensity", "15%", 4, 3, 1],
+    ["Access & reimbursement", "12%", 4, 3, 2],
+    ["Strategic fit", "8%", 5, 4, 3],
+  ];
+  function dots(n,dim){ let h='<span class="dots">'; for(let i=1;i<=5;i++) h+=`<span class="dot${dim?' dim':''}${i<=n?' f':''}"></span>`; h+=`<span class="sc">${n}</span>`; return h+'</span>'; }
+  document.getElementById('rows').innerHTML = rows.map(([c,w,a,b,d])=>
+    `<tr><td><div class="crit-name">${c}</div><div class="crit-w">weight ${w}</div></td>
+      <td class="cell">${dots(a,false)}</td><td class="cell">${dots(b,true)}</td><td class="cell">${dots(d,true)}</td></tr>`
+  ).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!-- @dsCard group="Brand" viewport="700x300" name="Brand Kits" subtitle="One [data-brand] scope re-skins the whole library — companies & products stay modular" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: #e9ecf0; padding: 18px; display: grid;
+         grid-template-columns: 1fr 1fr; gap: 16px; }
+  .kit { border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-default);
+         background: var(--bg-page); padding: 20px 22px; }
+  .nm { font-family: var(--font-display); font-weight: 600; font-size: 20px; color: var(--text-primary); }
+  .eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+             color: var(--accent-text); margin-bottom: 10px; }
+  .swatches { display: flex; gap: 6px; margin: 14px 0; }
+  .sw { width: 30px; height: 30px; border-radius: var(--radius-sm); }
+  .head { font-family: var(--font-display); font-size: 22px; font-weight: 400; line-height: 1.1;
+          color: var(--text-primary); margin: 6px 0 6px; letter-spacing: -0.01em; }
+  .body { font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+  .btn { font-size: 12px; font-weight: 600; color: #fff; background: var(--accent);
+         padding: 7px 14px; border-radius: var(--radius-md); }
+  .badge { font-size: 11px; font-weight: 600; color: var(--accent-text); background: var(--accent-soft);
+           padding: 5px 11px; border-radius: 999px; }
+  .mono { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); margin-top: 12px; }
+</style>
+</head>
+<body>
+  <div class="kit" data-brand="meridian">
+    <div class="eyebrow">Brand Kit</div>
+    <div class="nm">Eugene Zhou</div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--accent)"></div>
+      <div class="sw" style="background:var(--accent-soft)"></div>
+      <div class="sw" style="background:var(--bg-surface);border:1px solid var(--border-default)"></div>
+      <div class="sw" style="background:var(--text-primary)"></div>
+    </div>
+    <div class="head">Serif-led, viridian, warm paper</div>
+    <div class="body">Same components, this company's foundations.</div>
+    <div class="row"><span class="btn">Primary</span><span class="badge">Phase II</span></div>
+    <div class="mono">data-brand="meridian"</div>
+  </div>
+  <div class="kit" data-brand="helix">
+    <div class="eyebrow">Brand Kit</div>
+    <div class="nm">Helix Therapeutics</div>
+    <div class="swatches">
+      <div class="sw" style="background:var(--accent)"></div>
+      <div class="sw" style="background:var(--accent-soft)"></div>
+      <div class="sw" style="background:var(--bg-surface);border:1px solid var(--border-default)"></div>
+      <div class="sw" style="background:var(--text-primary)"></div>
+    </div>
+    <div class="head">Sans-led, indigo, cool paper, rounder</div>
+    <div class="body">Same components, a different company's foundations.</div>
+    <div class="row"><span class="btn">Primary</span><span class="badge">Phase II</span></div>
+    <div class="mono">data-brand="helix"</div>
+  </div>
+</body>
+</html>

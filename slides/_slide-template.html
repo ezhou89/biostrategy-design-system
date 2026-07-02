@@ -1,0 +1,99 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="◇ Blank Read-Out Template" subtitle="Copy-paste skeleton — plain HTML, no runtime. Fill the placeholders." -->
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │ EUGENE ZHOU — BLANK READ-OUT SLIDE (portable, no build step, no runtime)     │
+  │                                                                           │
+  │ Any agent (Claude / Codex / Gemini / plain shell) can COPY this file,     │
+  │ rename it, and replace the ⟨PLACEHOLDERS⟩. It renders in any browser.     │
+  │                                                                           │
+  │ Requires only two stylesheets, both already in this design system:        │
+  │   ../styles.css        → every design token (colors, type, spacing)       │
+  │   slide-frame.css      → the 1280×720 frame + read-out slide classes       │
+  │ Adjust the relative paths (../) to wherever you place the copy.            │
+  │                                                                           │
+  │ RE-SKIN with two independent attributes on the .slide element:            │
+  │   data-brand="meridian"      brand kit (or "helix")                       │
+  │   data-theme="immunology"    accent per therapeutic area                  │
+  │      themes: immunology · oncology · rare-disease · neuroscience ·        │
+  │              cardiometabolic · hematology                                  │
+  │   data-surface="dark"  + class "slide--dark"  → dark cover/section slides  │
+  │                                                                           │
+  │ VOICE: the title states the INSIGHT as a full sentence (not the topic);   │
+  │ every exhibit is sourced in the footnote; Go / Conditional / No-Go        │
+  │ vocabulary; sentence case; no emoji.                                      │
+  └─────────────────────────────────────────────────────────────────────────┘
+-->
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="slide-frame.css">
+</head>
+<body style="margin:0; background:#20303a;">
+
+  <div class="slide" data-brand="meridian" data-theme="immunology" data-screen-label="Read-Out">
+    <div class="slide-body">
+
+      <!-- HEADER: kicker (left) · classification + exhibit number (right) -->
+      <div class="ro-head">
+        <div class="slide-eyebrow">⟨Section · Topic⟩</div>
+        <div class="ro-class">
+          <span class="tag">Confidential</span>
+          <span class="exno">Exhibit 0</span>
+        </div>
+      </div>
+
+      <!-- ACTION TITLE: the insight, as a sentence. This is the slide's argument. -->
+      <h1 class="slide-h1 ro-title">⟨State the single insight this slide proves, as a full sentence.⟩</h1>
+
+      <!-- SUPPORT LINE: the "why / how" in one sentence. <b> the load-bearing phrase. -->
+      <p class="ro-support">⟨One sentence of context or method — what the reader is looking at and <b>the key qualifier</b>.⟩</p>
+
+      <!-- MAIN: exhibit (left ~62%) + insight rail (right ~38%). -->
+      <div class="ro-main">
+
+        <!-- EXHIBIT — put the chart / table / diagram here.
+             Build it with tokens (var(--accent), var(--c-go-600), var(--font-mono)…),
+             or drop in a component from _ds_bundle.js (see SKILL.md).
+             The dashed box below is only a placeholder — delete it. -->
+        <div class="ro-exhibit">
+          <div class="ro-exhibit-cap">⟨Exhibit caption⟩ <span class="unit">⟨units⟩</span></div>
+          <div style="flex:1; display:flex; align-items:center; justify-content:center;
+                      border:1.5px dashed var(--border-strong); border-radius:var(--radius-md);
+                      color:var(--text-muted); font-size:14px;">
+            ⟨ chart / table / diagram ⟩
+          </div>
+        </div>
+
+        <!-- INSIGHT RAIL — 2–4 findings that read the exhibit for the audience. -->
+        <div class="ro-rail">
+          <div class="ro-rail-h">What this shows</div>
+          <div class="ro-finding"><span class="mk">01</span><span class="tx"><b>⟨Finding headline.⟩</b> <span class="q">⟨One line of evidence or quantification.⟩</span></span></div>
+          <div class="ro-finding"><span class="mk">02</span><span class="tx"><b>⟨Finding headline.⟩</b> <span class="q">⟨One line of evidence.⟩</span></span></div>
+          <div class="ro-finding"><span class="mk">03</span><span class="tx"><b>⟨Finding headline.⟩</b> <span class="q">⟨One line of evidence.⟩</span></span></div>
+
+          <!-- optional stat block -->
+          <div class="ro-railstat">
+            <div class="v">⟨00%⟩</div>
+            <div class="l">⟨what the number measures⟩</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAKEAWAY: one bold sentence — the "so what". -->
+      <div class="ro-takeaway">
+        <span class="lab">Takeaway</span>
+        <span class="txt">⟨The decision or implication in one sentence — <b>the action it drives</b>.⟩</span>
+      </div>
+    </div>
+
+    <!-- FOOTNOTE: source · methodology · n=. Never ship an unsourced exhibit. -->
+    <div class="ro-foot">
+      <div class="src"><b>Source:</b> ⟨dataset / analysis⟩ · <b>Method:</b> ⟨how derived⟩ · ⟨n = 000⟩</div>
+      <div class="mark">Eugene Zhou</div>
+    </div>
+  </div>
+
+</body>
+</html>

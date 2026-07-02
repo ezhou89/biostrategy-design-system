@@ -1,0 +1,29 @@
+<!-- @dsCard group="Spacing" viewport="700x160" name="Spacing Scale" subtitle="8px base rhythm with two half-steps for dense data" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg-page);
+         color: var(--text-primary); padding: 22px 24px; }
+  .row { display: flex; align-items: flex-end; gap: 14px; }
+  .item { text-align: center; }
+  .bar { background: var(--accent-soft); border: 1px solid var(--accent);
+         border-radius: var(--radius-xs); }
+  .lab { margin-top: 6px; font-family: var(--font-mono); font-size: 10px;
+         color: var(--text-secondary); }
+</style>
+</head>
+<body>
+  <div class="row" id="r"></div>
+<script>
+  const steps=[['1','4px'],['2','8px'],['3','12px'],['4','16px'],['5','24px'],
+    ['6','32px'],['7','48px'],['8','64px']];
+  document.getElementById('r').innerHTML = steps.map(([n,px])=>{
+    return `<div class="item"><div class="bar" style="width:${px};height:${px}"></div>
+      <div class="lab">${n}<br>${px}</div></div>`;
+  }).join('');
+</script>
+</body>
+</html>

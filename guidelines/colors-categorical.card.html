@@ -1,0 +1,30 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Categorical Chart Palette" subtitle="Eight distinguishable hues for segments, cohorts, and epidemiology" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg-page);
+         color: var(--text-primary); padding: 22px 24px; }
+  .row { display: flex; gap: 10px; }
+  .sw { flex: 1; text-align: center; }
+  .chip { height: 64px; border-radius: var(--radius-sm);
+          border: 1px solid rgba(11,26,38,.08); }
+  .lab { margin-top: 7px; font-family: var(--font-mono); font-size: 10px;
+         color: var(--text-secondary); }
+</style>
+</head>
+<body>
+  <div class="row" id="r"></div>
+<script>
+  const names=['Viridian','Azure','Ochre','Plum','Clay','Sky','Slate','Violet'];
+  const cs = getComputedStyle(document.documentElement);
+  document.getElementById('r').innerHTML = names.map((n,i)=>{
+    const v=`--cat-${i+1}`; const hex=cs.getPropertyValue(v).trim();
+    return `<div class="sw"><div class="chip" style="background:${hex}"></div>
+      <div class="lab">cat-${i+1}<br>${hex}</div></div>`;
+  }).join('');
+</script>
+</body>
+</html>

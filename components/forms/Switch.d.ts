@@ -1,0 +1,12 @@
+import React from "react";
+
+export interface SwitchProps {
+  checked?: boolean;
+  onChange?: (next: boolean) => void;
+  label?: React.ReactNode;
+  disabled?: boolean;
+  style?: React.CSSProperties;
+}
+
+/** Boolean toggle switch. */
+export declare function Switch(props: SwitchProps): JSX.Element;

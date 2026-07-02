@@ -1,0 +1,25 @@
+<!-- @dsCard group="Colors" viewport="700x130" name="Sequential Ramp" subtitle="Single-hue viridian scale for heat, intensity, and prevalence maps" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; font-family: var(--font-sans); background: var(--bg-page);
+         color: var(--text-primary); padding: 22px 24px; }
+  .row { display: flex; border-radius: var(--radius-md); overflow: hidden;
+         border: 1px solid var(--border-subtle); }
+  .sw { flex: 1; height: 70px; display: flex; align-items: flex-end; padding: 7px 9px;
+        font-family: var(--font-mono); font-size: 9.5px; }
+</style>
+</head>
+<body>
+  <div class="row" id="r"></div>
+<script>
+  const cs = getComputedStyle(document.documentElement);
+  let h=''; for(let i=1;i<=6;i++){const hex=cs.getPropertyValue('--seq-'+i).trim();
+    h+=`<div class="sw" style="background:${hex};color:${i<=3?'#0B1A26':'#FCFBF7'}">${hex}</div>`;}
+  document.getElementById('r').innerHTML=h;
+</script>
+</body>
+</html>

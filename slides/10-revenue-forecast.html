@@ -1,0 +1,139 @@
+<!-- @dsCard group="Slides" viewport="1280x720" name="Revenue Forecast (read-out)" subtitle="Annotated scenario forecast with assumptions rail and takeaway" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="slide-frame.css">
+<style>
+  body { margin: 0; }
+  .chartwrap { position: relative; flex: 1; min-height: 0; }
+  svg.chart { display: block; width: 100%; height: 100%; }
+  .ax-lab { font-family: var(--font-mono); font-size: 11px; fill: var(--text-muted); }
+  .gridline { stroke: var(--border-subtle); stroke-width: 1; }
+  .axis { stroke: var(--border-default); stroke-width: 1.5; }
+  .ann { font-family: var(--font-sans); font-size: 11px; font-weight: 600; }
+  .leg { display: flex; gap: 16px; margin-top: 6px; }
+  .leg span { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-secondary); }
+  .leg i { width: 13px; height: 13px; border-radius: 3px; display: inline-block; }
+  .assum { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; }
+  .assum .ah { background: var(--bg-sunken); font-size: 10.5px; font-weight: 600; letter-spacing: .06em;
+               text-transform: uppercase; color: var(--text-muted); padding: 8px 13px; }
+  .assum .ar { display: flex; justify-content: space-between; gap: 10px; padding: 8px 13px;
+               border-top: 1px solid var(--border-subtle); font-size: 12.5px; }
+  .assum .ar .k { color: var(--text-secondary); }
+  .assum .ar .v { font-family: var(--font-mono); font-weight: 600; color: var(--text-primary); }
+</style>
+</head>
+<body>
+  <div class="slide" data-theme="immunology" data-screen-label="Revenue Forecast (read-out)">
+    <div class="slide-body">
+      <div class="ro-head">
+        <div>
+          <div class="slide-eyebrow">Market Model · US Net Revenue</div>
+          <h1 class="slide-h1 ro-title" style="font-size:30px;max-width:50ch">Base case peaks at $0.92B in 2032; the bull–bear range spans $0.73B</h1>
+        </div>
+        <div class="ro-class"><span class="tag">Confidential</span><span class="exno">Exhibit 10</span></div>
+      </div>
+      <p class="ro-support">Risk-adjusted to a <b>68% Phase III probability of success</b>. Upside is driven by faster access and higher peak share; downside by a delayed launch and step-therapy restrictions. <b>Patent expiry in 2037</b> caps the visible window.</p>
+
+      <div class="ro-main wide-rail">
+        <div class="ro-exhibit">
+          <div class="ro-exhibit-cap">Net revenue by scenario <span class="unit">· $B, US, risk-adjusted</span></div>
+          <div class="chartwrap">
+            <svg class="chart" viewBox="0 0 740 360" preserveAspectRatio="xMidYMid meet" id="svg"></svg>
+          </div>
+          <div class="leg">
+            <span><i style="background:var(--accent)"></i>Base case</span>
+            <span><i style="background:var(--seq-3)"></i>Bull–bear range</span>
+            <span><i style="background:var(--seq-5);border-radius:1px;width:16px;height:0;border-top:2px dashed var(--seq-5)"></i>Scenario edges</span>
+          </div>
+        </div>
+
+        <div class="ro-rail">
+          <div class="ro-rail-h">Key assumptions</div>
+          <div class="assum">
+            <div class="ah">Base case · risk-adjusted</div>
+            <div class="ar"><span class="k">Peak share (advanced Tx)</span><span class="v">22%</span></div>
+            <div class="ar"><span class="k">Time to broad access</span><span class="v">24 mo</span></div>
+            <div class="ar"><span class="k">Net price / patient / yr</span><span class="v">$38K</span></div>
+            <div class="ar"><span class="k">Phase III PoS</span><span class="v">68%</span></div>
+            <div class="ar"><span class="k">Persistence (yr 2+)</span><span class="v">71%</span></div>
+          </div>
+          <div class="ro-finding"><span class="mk">!</span><span class="tx"><b>The cliff is visible.</b> 2037 loss-of-exclusivity erodes <span class="q">~60% of revenue within two years</span> — lifecycle planning must start pre-launch.</span></div>
+        </div>
+      </div>
+
+      <div class="ro-takeaway">
+        <span class="lab">Takeaway</span>
+        <span class="txt">Even the <b>bear case clears $0.58B peak</b> — the asset is financeable across scenarios; the strategic question is how aggressively to fund <b>access and share capture</b>, the two levers that separate base from bull.</span>
+      </div>
+    </div>
+
+    <div class="ro-foot">
+      <div class="src"><span><b>Source:</b> Eugene Zhou patient-flow &amp; pricing model</span><span><b>Method:</b> bottom-up; risk-adjusted at 68% PoS; nominal USD</span><span><b>Scenarios:</b> P10 / base / P90</span></div>
+      <span class="mark"><svg viewBox="0 0 64 64" fill="none"><path d="M5 50 L15 50 C18 50 19 33 22 33 C25 33 26 50 29 50 L32 50 C34 50 37 12 41 12 C45 12 47 50 49 50 L59 50" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="41" cy="12" r="5" fill="var(--accent)"/></svg> 15</span>
+    </div>
+  </div>
+<script>
+  const years=[2028,2029,2030,2031,2032,2033,2034,2035,2036,2037];
+  const base =[0.04,0.18,0.42,0.71,0.92,0.90,0.86,0.80,0.74,0.30];
+  const bull =[0.06,0.27,0.62,1.02,1.31,1.30,1.26,1.19,1.10,0.46];
+  const bear =[0.02,0.10,0.24,0.41,0.55,0.58,0.56,0.53,0.49,0.20];
+
+  const W=740,H=360, m={t:20,r:18,b:38,l:46};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b, yMax=1.4;
+  const x=i=> m.l + (i/(years.length-1))*iw;
+  const y=v=> m.t + ih - (v/yMax)*ih;
+  let s='';
+
+  for(let v=0; v<=1.4; v+=0.2){
+    const yy=y(v).toFixed(1);
+    s+=`<line class="gridline" x1="${m.l}" y1="${yy}" x2="${W-m.r}" y2="${yy}"/>`;
+    s+=`<text class="ax-lab" x="${m.l-8}" y="${(+yy+4)}" text-anchor="end">$${v.toFixed(1)}</text>`;
+  }
+  years.forEach((yr,i)=> s+=`<text class="ax-lab" x="${x(i)}" y="${H-m.b+18}" text-anchor="middle">'${String(yr).slice(2)}</text>`);
+
+  let band='M';
+  bull.forEach((v,i)=> band+=`${i?'L':''}${x(i).toFixed(1)},${y(v).toFixed(1)} `);
+  for(let i=bear.length-1;i>=0;i--) band+=`L${x(i).toFixed(1)},${y(bear[i]).toFixed(1)} `;
+  band+='Z';
+  s+=`<path d="${band}" fill="var(--seq-3)" opacity="0.40"/>`;
+
+  let area='M'+x(0).toFixed(1)+','+y(0).toFixed(1)+' ';
+  base.forEach((v,i)=> area+=`L${x(i).toFixed(1)},${y(v).toFixed(1)} `);
+  area+=`L${x(base.length-1).toFixed(1)},${y(0).toFixed(1)} Z`;
+  s+=`<path d="${area}" fill="var(--accent)" opacity="0.12"/>`;
+
+  let bl='';bull.forEach((v,i)=> bl+=`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)} `);
+  let br='';bear.forEach((v,i)=> br+=`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)} `);
+  s+=`<path d="${bl}" fill="none" stroke="var(--seq-5)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.8"/>`;
+  s+=`<path d="${br}" fill="none" stroke="var(--seq-5)" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.8"/>`;
+
+  let line='';base.forEach((v,i)=> line+=`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)} `);
+  s+=`<path d="${line}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+
+  // peak marker 2032 idx4
+  const pk=4;
+  s+=`<line x1="${x(pk)}" y1="${y(base[pk])}" x2="${x(pk)}" y2="${y(0)}" stroke="var(--c-azure-600)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  s+=`<circle cx="${x(pk)}" cy="${y(base[pk])}" r="5" fill="var(--c-azure-600)" stroke="#fff" stroke-width="2"/>`;
+  s+=`<rect x="${x(pk)-44}" y="${y(base[pk])-34}" width="88" height="22" rx="4" fill="var(--c-azure-600)"/>`;
+  s+=`<text class="ann" x="${x(pk)}" y="${y(base[pk])-19}" text-anchor="middle" fill="#fff">Peak $0.92B</text>`;
+
+  // bull annotation
+  s+=`<text class="ann" x="${x(4)+6}" y="${y(bull[4])-6}" fill="var(--seq-6)">Bull $1.31B</text>`;
+  // bear annotation
+  s+=`<text class="ann" x="${x(5)}" y="${y(bear[5])+16}" text-anchor="middle" fill="var(--c-stop-600)">Bear $0.58B</text>`;
+
+  // LoE cliff annotation at 2037 idx9
+  const loe=9;
+  s+=`<line x1="${x(loe)}" y1="${m.t}" x2="${x(loe)}" y2="${y(0)}" stroke="var(--c-stop-600)" stroke-width="1.5" stroke-dasharray="2 2" opacity="0.7"/>`;
+  s+=`<rect x="${x(loe)-86}" y="${m.t+2}" width="84" height="34" rx="4" fill="#fff" stroke="var(--c-stop-600)" stroke-width="1"/>`;
+  s+=`<text class="ann" x="${x(loe)-44}" y="${m.t+16}" text-anchor="middle" fill="var(--c-stop-600)">LoE 2037</text>`;
+  s+=`<text x="${x(loe)-44}" y="${m.t+29}" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--text-muted)">−60% in 2 yrs</text>`;
+
+  s+=`<line class="axis" x1="${m.l}" y1="${y(0)}" x2="${W-m.r}" y2="${y(0)}"/>`;
+  document.getElementById('svg').innerHTML=s;
+</script>
+</body>
+</html>
