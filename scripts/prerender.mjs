@@ -53,6 +53,25 @@ export async function prerender(base, page, slug, name, variant) {
   return out;
 }
 
+// Capture the mounted slide as a preview thumbnail (regenerated, not the platform's).
+async function thumbnail(page, slug) {
+  const el = await page.$('#dc-root [data-screen-label]') || await page.$('#dc-root');
+  const out = new URL(`../templates/${slug}/.thumbnail`, import.meta.url).pathname;
+  await el.screenshot({ path: out, type: 'jpeg', quality: 82 });
+}
+
+// SLUG -> exported component name (the <Name> in <Name>.dc.html).
+const TEMPLATES = {
+  'competitive-landscape':'CompetitiveLandscape','disease-backgrounder':'DiseaseBackgrounder',
+  'exec-summary':'ExecSummary','kpi-statement':'KpiStatement','mechanism-flow':'MechanismFlow',
+  'npv-waterfall':'NpvWaterfall','patient-funnel':'PatientFunnel','payer-heatmap':'PayerHeatmap',
+  'pipeline-gantt':'PipelineGantt','recommendation':'Recommendation','revenue-forecast':'RevenueForecast',
+  'scorecard':'Scorecard','section-divider':'SectionDivider','segmentation':'Segmentation',
+  'sensitivity-tornado':'SensitivityTornado','strategic-matrix':'StrategicMatrix','strategy-slide':'StrategySlide',
+  'title-slide':'TitleSlide','tpp-comparison':'TppComparison','treatment-ladder':'TreatmentLadder',
+  'unmet-needs':'UnmetNeeds','voc-quote':'VocQuote',
+};
+
 // PROBE MODE: render only npv-waterfall default, print where it mounted.
 if (process.argv[2] === '--probe') {
   const { port } = await startServer();
@@ -62,4 +81,29 @@ if (process.argv[2] === '--probe') {
   const out = await prerender(base, page, 'npv-waterfall', 'NpvWaterfall');
   console.log('wrote', out);
   await browser.close(); process.exit(0);
+}
+
+// BATCH MODE: render every template (default + each variant) + regenerate thumbnails.
+{
+  const { port } = await startServer();
+  const base = `http://localhost:${port}`;
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  let rendered = 0, variants = 0, thumbs = 0; const skipped = [];
+  for (const [slug, name] of Object.entries(TEMPLATES)) {
+    const dc = new URL(`../templates/${slug}/${name}.dc.html`, import.meta.url).pathname;
+    try {
+      await prerender(base, page, slug, name);            // default (page now shows default)
+      rendered++;
+      try { await thumbnail(page, slug); thumbs++; }
+      catch (e) { skipped.push(`${slug}:thumbnail — ${e.message}`); }
+      for (const v of await variantOptions(dc)) {
+        try { await prerender(base, page, slug, name, v); variants++; }
+        catch (e) { skipped.push(`${slug}:${v} — ${e.message}`); }
+      }
+    } catch (e) { skipped.push(`${slug} — ${e.message}`); }
+  }
+  console.log(`\nrendered ${rendered}/22 defaults, ${variants} variants, ${thumbs} thumbnails, ${skipped.length} skipped`);
+  skipped.forEach(s => console.log('  SKIP', s));
+  await browser.close(); process.exit(skipped.length ? 1 : 0);
 }
