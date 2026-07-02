@@ -153,44 +153,25 @@ git add -A && git commit -q -m "chore: import 22 slide-archetype templates (.dc.
 
 ---
 
-### Task 4: Import binary assets
+### Task 4: Import binary assets  — DONE (revised)
 
 **Files:**
-- Create: `assets/logo-mark.svg`, `assets/logo-lockup.svg` (SVG = text)
-- Create: `templates/*/.thumbnail` (~22, binary PNG), `templates/patient-funnel/_sankey.png`
+- Create: `assets/logo-mark.svg`, `assets/logo-lockup.svg` (SVG = text) ✅
 
-**Interfaces:**
-- Produces: completes the faithful mirror.
+**REVISED SCOPE (2026-07-02):** Byte-faithful transfer of the 22 `.thumbnail` preview
+cards + `patient-funnel/_sankey.png` was **abandoned after failing 4/4 attempts** — the
+design MCP returns binaries as base64 in-context, and hand-reproducing that base64 to disk
+is unreliable (truncates above ~8KB; even chunked, stray transcription slips corrupt the
+file; no way to diff against source). These files are cosmetic and **unreferenced by the
+shipped kit**, so:
+- `.thumbnail` × 22 → **regenerated from prerender screenshots in Task 6** (real, current).
+- `patient-funnel/_sankey.png` → **dropped** (unreferenced scratch image).
+- Only the 2 logo SVGs (short, text, verifiable) were imported here. Committed `dcee367`.
 
-- [ ] **Step 1: Import the SVG logos (text)**
+See memory `reference_designsync_binary_transfer_unreliable`.
 
-`get_file` `assets/logo-mark.svg` + `assets/logo-lockup.svg` → `Write` (content is text, `isBase64:false`).
-
-- [ ] **Step 2: Import binaries via base64 decode**
-
-For each `.thumbnail` and `_sankey.png`: `get_file` returns `isBase64:true`. Write the base64 to a temp file and decode:
-```bash
-# For each binary: write $B64 to /tmp/x.b64 (via Write to scratchpad), then:
-base64 -d < SCRATCH/x.b64 > templates/<slug>/.thumbnail
-```
-(Use the scratchpad dir for the `.b64` intermediates; do NOT route through shell args.)
-
-- [ ] **Step 3: Verify binaries are valid images**
-
-Run:
-```bash
-cd /Users/eugenezhou/Code/biostrategy-design-system
-file assets/logo-mark.svg templates/patient-funnel/_sankey.png $(find templates -name '.thumbnail' | head -3)
-echo "thumbnails: $(find templates -name '.thumbnail' | wc -l)"
-find templates -name '.thumbnail' -size 0 -print   # must print nothing
-```
-Expected: SVG reported as SVG/text, `.thumbnail`/`.png` reported as PNG image data, none zero-byte.
-
-- [ ] **Step 4: Commit**
-
-```bash
-git add -A && git commit -q -m "chore: import binary assets (logos, template thumbnails, sankey png)"
-```
+- [x] **Step 1: Import the SVG logos (text)** — `get_file` → `Write`, validated as well-formed XML.
+- [x] **Step 2: Commit** — `git commit "chore: import logo assets (logo-mark.svg, logo-lockup.svg)"`
 
 ---
 
@@ -423,16 +404,38 @@ grep -rl "support.js\|_ds_bundle.js\|unpkg" templates --include='*.html' | grep 
 ```
 Expected: ≥22 static `.html`; the runtime-reference grep prints `OK`.
 
-- [ ] **Step 4: Fidelity spot-check (3 diverse archetypes)**
+- [ ] **Step 4: Regenerate template `.thumbnail` previews from the prerenders**
+
+(Replaces the abandoned faithful-binary import — see Task 4.) In the batch runner, right after
+the **default** `prerender(...)` for each slug, capture a downscaled screenshot of the mounted
+`#dc-root` slide and write it to `templates/<slug>/.thumbnail`:
+```js
+// inside the loop, after the successful default prerender for `slug`:
+const el = await page.$('#dc-root');
+const thumb = new URL(`../templates/${slug}/.thumbnail`, import.meta.url).pathname;
+await el.screenshot({ path: thumb, type: 'jpeg', quality: 82 });   // real, current preview
+```
+Then downscale in place to keep the repo light (previews only):
+```bash
+cd /Users/eugenezhou/Code/biostrategy-design-system
+for t in templates/*/.thumbnail; do sips -Z 512 -s format jpeg "$t" >/dev/null; done
+echo "thumbnails: $(find templates -name '.thumbnail' | wc -l)"            # expect 22
+find templates -name '.thumbnail' -size 0 -print                          # must print nothing
+file $(find templates -name '.thumbnail' | head -3)                       # JPEG image data
+```
+Expected: 22 non-empty `.thumbnail` JPEGs, none zero-byte. These are our own rendered previews
+(not the platform's original WebP cards); nothing in the kit references them, so format is free.
+
+- [ ] **Step 5: Fidelity spot-check (3 diverse archetypes)**
 
 Screenshot at 1280×720 (Playwright/Chrome MCP) three outputs spanning the rendering styles: a pure-chart one (`sensitivity-tornado/SensitivityTornado.html`), a `sc-for` list one (`patient-funnel/PatientFunnel.html` and its `.sankey-diagram` variant), and a copy-driven one (`segmentation/Segmentation.html`). Confirm each matches its on-platform default: correct layout, baked charts, themed accent, footer.
 Expected: all three visually correct.
 
-- [ ] **Step 5: Commit**
+- [ ] **Step 6: Commit**
 
 ```bash
 git add scripts/prerender.mjs templates
-git commit -q -m "feat: prerender all 22 archetypes + variants to portable static HTML"
+git commit -q -m "feat: prerender all 22 archetypes + variants to portable static HTML (+ regenerated thumbnails)"
 ```
 
 ---
