@@ -1,0 +1,33 @@
+/* ===========================================================================
+   EUGENE ZHOU — SPACING & LAYOUT
+   8px base rhythm with two half-steps for dense data layouts.
+   Slide canvas is authored at 1280×720 (16:9).
+   =========================================================================== */
+
+:root {
+  /* --- spacing scale ---------------------------------------------------- */
+  --space-0:   0;
+  --space-px:  1px;
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   24px;
+  --space-6:   32px;
+  --space-7:   48px;
+  --space-8:   64px;
+  --space-9:   96px;
+  --space-10:  128px;
+
+  /* --- slide geometry --------------------------------------------------- */
+  --slide-w:        1280px;
+  --slide-h:        720px;
+  --slide-margin:   64px;   /* outer safe margin on a slide                 */
+  --slide-gutter:   28px;   /* gap between columns                          */
+  --slide-header-h: 88px;   /* eyebrow + headline zone                      */
+
+  /* --- containers / measure -------------------------------------------- */
+  --measure-prose:  62ch;   /* readable line length for body copy          */
+  --col-gap:        24px;
+  --row-gap:        16px;
+}

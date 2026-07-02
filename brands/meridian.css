@@ -1,0 +1,39 @@
+/* ===========================================================================
+   BRAND KIT — Eugene Zhou (default)
+   A brand kit overrides only the FOUNDATIONS (palette, neutrals, fonts, radii,
+   shadow feel) via a [data-brand] scope. Components reference semantic tokens
+   only, so setting data-brand re-skins the entire library with no markup change.
+   This kit mirrors :root, so it can be selected explicitly. Serif-led, viridian,
+   warm paper.
+   =========================================================================== */
+
+[data-brand="meridian"] {
+  --brand-name: "Eugene Zhou"; /* @kind other */
+
+  --accent:        var(--c-viridian-600);
+  --accent-strong: var(--c-viridian-700);
+  --accent-soft:   var(--c-viridian-100);
+  --accent-text:   var(--c-viridian-700);
+  --accent-2:      var(--c-azure-600);
+
+  --bg-page:    var(--c-paper);
+  --bg-surface: var(--c-bone);
+  --bg-raised:  #FFFFFF;
+  --bg-sunken:  var(--c-paper-2);
+
+  --text-primary:   var(--c-ink-900);
+  --text-secondary: var(--c-graphite-500);
+  --text-muted:     var(--c-slate-400);
+
+  --border-subtle:  var(--c-mist-100);
+  --border-default: var(--c-mist-200);
+  --border-strong:  var(--c-graphite-600);
+
+  --font-display: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --font-sans:    "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}

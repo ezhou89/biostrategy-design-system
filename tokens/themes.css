@@ -1,0 +1,88 @@
+/* ===========================================================================
+   EUGENE ZHOU — MODULAR THERAPEUTIC-AREA THEMES
+   The system is portfolio-modular: a single deck or kit can be re-skinned to a
+   therapeutic area by setting [data-theme] on any container. Each theme only
+   remaps the --accent family + categorical lead hue; the rest of the system
+   (ink, paper, type, spacing) stays constant so structure reads the same.
+
+   Usage:  <section data-theme="oncology"> … </section>
+   Default (no attribute) = Immunology / viridian.
+   =========================================================================== */
+
+/* Immunology — default viridian (explicit scope for completeness) */
+[data-theme="immunology"] {
+  --accent:        var(--c-viridian-600);
+  --accent-strong: var(--c-viridian-700);
+  --accent-soft:   var(--c-viridian-100);
+  --accent-text:   var(--c-viridian-700);
+  --accent-2:      var(--c-azure-600);
+  --cat-1:         #0F7A6B;
+}
+
+/* Oncology — plum / magenta */
+[data-theme="oncology"] {
+  --accent:        #9A2E73;
+  --accent-strong: #7C2A5E;
+  --accent-soft:   #F3E0EC;
+  --accent-text:   #7C2A5E;
+  --accent-2:      #1C5DA5;
+  --cat-1:         #9A2E73;
+}
+
+/* Rare Disease — indigo */
+[data-theme="rare-disease"] {
+  --accent:        #3B3FA0;
+  --accent-strong: #2E3180;
+  --accent-soft:   #E2E3F4;
+  --accent-text:   #2E3180;
+  --accent-2:      #0F7A6B;
+  --cat-1:         #3B3FA0;
+}
+
+/* Neuroscience — violet */
+[data-theme="neuroscience"] {
+  --accent:        #6A4DB0;
+  --accent-strong: #543C90;
+  --accent-soft:   #EBE5F6;
+  --accent-text:   #543C90;
+  --accent-2:      #1C5DA5;
+  --cat-1:         #6A4DB0;
+}
+
+/* Cardiometabolic — clay red */
+[data-theme="cardiometabolic"] {
+  --accent:        #B2453A;
+  --accent-strong: #8F362E;
+  --accent-soft:   #F5DEDB;
+  --accent-text:   #8F362E;
+  --accent-2:      #1C5DA5;
+  --cat-1:         #B2453A;
+}
+
+/* Hematology — deep crimson/burgundy */
+[data-theme="hematology"] {
+  --accent:        #8A2540;
+  --accent-strong: #6E1D33;
+  --accent-soft:   #F2DCE2;
+  --accent-text:   #6E1D33;
+  --accent-2:      #C0871A;
+  --cat-1:         #8A2540;
+}
+
+/* ---------------------------------------------------------------------------
+   INVERSE / DARK SURFACE
+   Apply [data-surface="dark"] to flip text + borders for full-bleed dark
+   slides while keeping the active accent. Set background separately.
+   --------------------------------------------------------------------------- */
+[data-surface="dark"] {
+  --bg-page:        var(--c-ink-900);
+  --bg-surface:     var(--c-ink-800);
+  --bg-raised:      var(--c-ink-800);
+  --bg-sunken:      var(--c-ink-950);
+  --text-primary:   var(--c-bone);
+  --text-secondary: #A8B4BC;
+  --text-muted:     #7C8B94;
+  --border-subtle:  var(--c-ink-700);
+  --border-default: #2B4250;
+  --border-strong:  #3C4F5B;
+}

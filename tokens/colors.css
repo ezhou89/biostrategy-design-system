@@ -1,0 +1,103 @@
+/* ===========================================================================
+   EUGENE ZHOU — COLOR SYSTEM
+   Base palette + semantic aliases. Executive, scientific, restrained.
+   Cool graphite inks against warm paper, with a viridian clinical brand mark.
+   =========================================================================== */
+
+:root {
+  /* --- Ink / graphite ramp (cool, slightly blue) --------------------------- */
+  --c-ink-950:  #07121A;   /* deepest — full-bleed dark slides            */
+  --c-ink-900:  #0B1A26;   /* primary ink / dark surface                  */
+  --c-ink-800:  #142733;   /* raised dark surface                         */
+  --c-ink-700:  #213845;   /* borders on dark, tertiary dark              */
+  --c-graphite-600: #3C4F5B;
+  --c-graphite-500: #586A75;  /* muted body on light                      */
+  --c-slate-400:    #7C8B94;  /* secondary text on light                  */
+  --c-mist-300:     #AAB6BD;
+  --c-mist-200:     #CBD3D8;  /* default hairline border                  */
+  --c-mist-100:     #E2E7EA;  /* subtle border / divider                  */
+  --c-fog-50:       #EEF1F2;  /* faint fill                               */
+
+  /* --- Paper / warm neutrals ---------------------------------------------- */
+  --c-bone:     #FCFBF7;   /* brightest paper / raised card on paper      */
+  --c-paper:    #F7F5EF;   /* default page background                     */
+  --c-paper-2:  #EFEBE1;   /* alternate / banded section background       */
+  --c-paper-3:  #E6E1D4;   /* warm fill, table zebra                      */
+
+  /* --- Brand: Viridian (primary clinical mark) ---------------------------- */
+  --c-viridian-800: #094A41;
+  --c-viridian-700: #0C5F54;
+  --c-viridian-600: #0F7A6B;   /* PRIMARY BRAND                           */
+  --c-viridian-500: #189A86;
+  --c-viridian-300: #6FC3B4;
+  --c-viridian-100: #DCEFEA;   /* brand tint surface                      */
+
+  /* --- Secondary: Azure (data, links, structure) -------------------------- */
+  --c-azure-800: #103F73;
+  --c-azure-700: #134E8F;
+  --c-azure-600: #1C5DA5;
+  --c-azure-300: #7FA9D4;
+  --c-azure-100: #DCE8F5;
+
+  /* --- Signal: go / caution / stop (decision colors) ---------------------- */
+  --c-go-600:      #1F8A5B;  --c-go-100:      #DCEFE3;
+  --c-caution-600: #C0871A;  --c-caution-100: #F6EBCF;
+  --c-stop-600:    #B23A3A;  --c-stop-100:    #F4DCDA;
+
+  /* --- Categorical chart palette (epidemiology, segments) ----------------- */
+  --cat-1: #0F7A6B;  /* viridian */
+  --cat-2: #1C5DA5;  /* azure    */
+  --cat-3: #C0871A;  /* ochre    */
+  --cat-4: #8E3F77;  /* plum     */
+  --cat-5: #B2453A;  /* clay     */
+  --cat-6: #3E8FA0;  /* teal-sky */
+  --cat-7: #586A75;  /* slate    */
+  --cat-8: #6A4DB0;  /* violet   */
+
+  /* --- Sequential ramp (single-hue heat / intensity) ---------------------- */
+  --seq-1: #DCEFEA;  --seq-2: #A9D7CC;  --seq-3: #6FC3B4;
+  --seq-4: #2FA48F;  --seq-5: #0F7A6B;  --seq-6: #0A5448;
+
+  /* =========================================================================
+     SEMANTIC ALIASES — reference these in components, not raw values above.
+     ========================================================================= */
+
+  /* surfaces */
+  --bg-page:      var(--c-paper);
+  --bg-surface:   var(--c-bone);
+  --bg-raised:    #FFFFFF;
+  --bg-sunken:    var(--c-paper-2);
+  --bg-inverse:   var(--c-ink-900);
+  --bg-brand:     var(--c-viridian-600);
+  --bg-brand-tint:var(--c-viridian-100);
+
+  /* text */
+  --text-primary:   var(--c-ink-900);
+  --text-secondary: var(--c-graphite-500);
+  --text-muted:     var(--c-slate-400);
+  --text-inverse:   var(--c-bone);
+  --text-brand:     var(--c-viridian-700);
+  --text-link:      var(--c-azure-700);
+
+  /* borders */
+  --border-subtle:  var(--c-mist-100);
+  --border-default: var(--c-mist-200);
+  --border-strong:  var(--c-graphite-600);
+  --border-brand:   var(--c-viridian-600);
+  --border-inverse: var(--c-ink-700);
+
+  /* accent (REMAPPED by theme scopes in themes.css) */
+  --accent:        var(--c-viridian-600);
+  --accent-strong: var(--c-viridian-700);
+  --accent-soft:   var(--c-viridian-100);
+  --accent-text:   var(--c-viridian-700);
+  --accent-2:      var(--c-azure-600);
+
+  /* decision semantics */
+  --decision-go:      var(--c-go-600);
+  --decision-caution: var(--c-caution-600);
+  --decision-stop:    var(--c-stop-600);
+
+  /* focus ring */
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
